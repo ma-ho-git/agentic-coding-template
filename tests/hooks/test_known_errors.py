@@ -6,12 +6,17 @@ command carries `error`, a failure hidden by a pipe carries `tool_response`.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 import time
 
 import pytest
 
 from hook_runner import REPO_ROOT, run_hook
+
+sys.path.insert(0, REPO_ROOT + "/.claude/hooks")
+import git_guard  # noqa: E402
 
 HEREDOC = "Deutsche Anführungszeichen brechen Python-Heredocs"
 WIKILINK = "Wikilink über Zeilenumbruch wird nicht erkannt"
@@ -195,14 +200,75 @@ def test_refusal_survives_a_broken_vault(tmp_path):
     refusal("cat <<X\n" + PUSH_MAIN + "\nX", tmp_path)
 
 
-def test_refusal_survives_a_failing_lookup(monkeypatch):
-    """A crash in the comfort feature must never open the rigid guardrail."""
-    sys.path.insert(0, REPO_ROOT + "/.claude/hooks")
-    import _recall
-    import git_guard
+def test_refusal_survives_a_blocking_note(tmp_path):
+    """Opening a FIFO waits forever; past the hook timeout the command would run."""
+    folder = tmp_path / "knowledge" / "30-troubleshooting"
+    folder.mkdir(parents=True)
+    os.mkfifo(str(folder / "x.md"))
+    started = time.monotonic()
+    refusal("cat <<'X'\n" + PUSH_MAIN + "\nX", tmp_path)
+    assert time.monotonic() - started < 5
 
-    def explode(*_args):
-        raise RuntimeError("boom")
 
-    monkeypatch.setattr(_recall, "find_solutions", explode)
-    assert git_guard.known_solution("text", "command") == ""
+@pytest.mark.parametrize("error", [
+    subprocess.TimeoutExpired("x", 1), OSError("no interpreter")], ids=["slow", "missing"])
+def test_refusal_survives_a_failing_lookup(monkeypatch, error):
+    """Whatever the lookup does, the rigid guardrail answers."""
+    def explode(*_args, **_kwargs):
+        raise error
+
+    monkeypatch.setattr(git_guard.subprocess, "run", explode)
+    assert git_guard.known_solution("text", "cat <<'X'\n" + PUSH_MAIN + "\nX") == ""
+
+
+@pytest.mark.parametrize("filler", [
+    "cat <<'a'\n" * 20000, "<<'a'" * 20000, "cat <<'a'\n" + "\n" * 60000,
+], ids=["openers", "one-line", "blank-lines"])
+def test_refusal_is_quick_for_long_commands(filler):
+    """A slow pattern before the refusal opens the guard just like a hanging read."""
+    started = time.monotonic()
+    refusal(filler + "\n" + PUSH_MAIN)
+    assert time.monotonic() - started < 5
+
+
+def test_unterminated_heredoc_gives_no_workaround():
+    assert GUARD not in refusal("cat <<'X'\n" + PUSH_MAIN)
+
+
+def test_garbled_lookup_answer_is_ignored(monkeypatch):
+    answer = subprocess.CompletedProcess("x", 0, stdout="kein JSON", stderr="")
+    monkeypatch.setattr(git_guard.subprocess, "run", lambda *_a, **_k: answer)
+    assert git_guard.known_solution("text", "cat <<'X'\n" + PUSH_MAIN + "\nX") == ""
+
+
+@pytest.mark.parametrize("command", [
+    "cat > n.txt <<'EOF'\nText\nEOF\n" + PUSH_MAIN,
+    PUSH_MAIN + " <<< ''",
+    "echo $((1<<3)); " + PUSH_MAIN,
+    "bash <<'X'\n" + PUSH_MAIN + "\nX",
+    "cat <<'X' | sh\n" + PUSH_MAIN + "\nX",
+    "cat <<X\n$(" + PUSH_MAIN + ")\nX",
+], ids=["after-heredoc", "herestring", "shift", "bash", "piped-to-sh", "substitution"])
+def test_executed_push_gives_no_workaround(command):
+    assert GUARD not in refusal(command)
+
+
+# --- found by the reviews of T-0045 ---
+
+def test_block_list_is_read(tmp_path):
+    """Obsidian rewrites list properties in this form."""
+    write_note(tmp_path, "Block", "\n  - \"very specific failure\"\n  - plain other failure")
+    assert "Block" in hint(failed("very specific failure"), tmp_path)
+    assert "Block" in hint(failed("plain other failure"), tmp_path)
+
+
+def test_printing_part_of_a_note_stays_silent():
+    body = "remote: access denied by the git proxy: a/b"
+    assert hint(succeeded(body, "sed 1,14d knowledge/30-troubleshooting/Git*.md")) == ""
+
+
+@pytest.mark.parametrize("path", [
+    "tools/check_vault.py", ".claude/hooks/session_brief.py", ".claude/hooks/git_guard.py"])
+def test_printing_the_source_stays_silent(path):
+    with open(os.path.join(REPO_ROOT, path), encoding="utf-8") as handle:
+        assert hint(succeeded(handle.read(), "cat <<X; cat " + path)) == ""

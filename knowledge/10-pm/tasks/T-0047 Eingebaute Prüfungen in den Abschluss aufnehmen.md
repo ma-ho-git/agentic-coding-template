@@ -3,7 +3,7 @@ id: T-0047
 title: Eingebaute Prüfungen in den Abschluss aufnehmen
 type: task
 implements: ["[[REQ-0029 Eingebaute Prüfungen gehören zum Abschluss]]"]
-status: doing
+status: review
 priority: mittel
 agent: claude-code
 owner: claude-code
@@ -26,10 +26,10 @@ Eine Codeaufgabe wird erst nach drei benannten Prüfungen abgeschlossen, und das
 
 ## Akzeptanzkriterien
 
-- [ ] Definition of Done und `/task-done` nennen alle drei Prüfungen mit Zuständigkeit
-- [ ] Die Aufgabenvorlage hat einen Abschnitt „Prüfung"
-- [ ] Fehlende Prüfung und Ersatzweg sind geregelt
-- [ ] An den Codeaufgaben T-0045 und T-0046 vorgeführt
+- [x] Definition of Done und `/task-done` nennen alle drei Prüfungen mit Zuständigkeit
+- [x] Die Aufgabenvorlage hat einen Abschnitt „Prüfung"
+- [x] Fehlende Prüfung und Ersatzweg sind geregelt
+- [x] An den Codeaufgaben T-0045 und T-0046 vorgeführt
 
 ## Kontext
 
@@ -39,6 +39,11 @@ Eine Codeaufgabe wird erst nach drei benannten Prüfungen abgeschlossen, und das
 ## Agent
 
 `claude-code` — Code, Hooks und Tests.
+
+## Prüfung
+
+Selbst nur Regeln und Vorlagen, aber im gemeinsamen Diff mitgeprüft. Was gelaufen ist und was
+daraus wurde: [[T-0045 Notiz beim Fehlschlag einspielen]], [[T-0046 Wissen zur Aufgabe auflisten]].
 
 ## Abhängigkeiten
 

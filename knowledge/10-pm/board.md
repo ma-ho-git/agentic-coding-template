@@ -10,10 +10,9 @@ kanban-plugin: board
 
 ## Doing
 
-- [ ] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
-
 ## Review
 
+- [ ] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
 - [ ] [[T-0046 Wissen zur Aufgabe auflisten]]
 - [ ] [[T-0045 Notiz beim Fehlschlag einspielen]]
 

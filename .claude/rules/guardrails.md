@@ -125,7 +125,7 @@ The known bypasses, written down instead of wished away:
   for the agent. A human can still remove `.git/hooks/pre-commit` by hand - deliberately,
   visibly, on their own machine. That is the human overriding a rule, which is their right.
 - **A fresh clone is not armed.** Git hooks live in `.git/hooks/`, which no clone carries.
-  Measured, not assumed: a real clone reports six of seven armed, the commit anchor missing.
+  Measured, not assumed: a real clone reports every hook armed and the commit anchor missing.
   `/bootstrap` installs it and then proves it. The same applies to the template's own state -
   `tools/handover.py` resets the two gate markers a clone would otherwise inherit.
 - **A crashed or missing interpreter fails open** at the tool-call anchor. `/bootstrap`

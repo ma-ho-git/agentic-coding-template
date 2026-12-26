@@ -7,7 +7,7 @@ created: 2026-08-19
 updated: 2026-12-26
 review_after: 2026-11-19
 occurrences: 1
-error_text: ["BOOTSTRAP REQUIRED: no verified entry"]
+error_text: ["Project state (from*BOOTSTRAP REQUIRED: no verified entry"]
 related: ["[[Umgebungs-Manifest]]", "[[T-0007 Selbstverifikation des Templates]]"]
 ---
 

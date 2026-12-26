@@ -42,7 +42,8 @@ eine frühere Entscheidung zur Aufgabe existiert, hängt davon ab, ob jemand dar
 
 ## Präzisierungen
 
-- keine
+- 2026-12-26: Eine Datei, die mehr als fünf Notizen nennen, zählt nicht als Grund. Sie wird mit
+  der Zahl der Notizen genannt, statt still wegzufallen
 
 ## Offene Fragen
 

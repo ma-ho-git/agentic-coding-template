@@ -1,6 +1,7 @@
 # @contract
 # provides:   find_context(root, task_id) -> [{title, path, reason}], strongest reason first;
 #             raises LookupError when no such task exists;
+#             common_files(root, task_id) -> {file: note count}, the files too common to list;
 #             main() CLI: task_context.py T-XXXX - exit 0 found or none, 1 unknown, 2 usage
 # depends-on: tools/check_vault.py#LINK and #note_names,
 #             tools/check_traceability.py#wikilinks and #scalar,
@@ -35,7 +36,7 @@ SOURCES = (os.path.join("knowledge", "20-knowledge"),
            os.path.join("knowledge", "30-troubleshooting"),
            os.path.join("knowledge", "10-pm", "decisions"))
 TASK_ID = re.compile(r"T-\d{4}")
-FILE_NAME = re.compile(r"`(?:[\w.-]+/)*([\w-][\w.-]*\.[a-z]{2,5})`")
+FILE_NAME = re.compile(r"`((?:[\w.-]+/)*[\w-][\w.-]*\.[a-z]{2,5})`")
 
 
 def read_folder(root, folder):
@@ -69,14 +70,29 @@ def requirement_links(root, names):
                          if note_names(path, text) & names))
 
 
+def same_file(one, other):
+    """True when one path is the other, or its tail - a bare name fits any folder."""
+    return ("/" + one).endswith("/" + other) or ("/" + other).endswith("/" + one)
+
+
+def file_mentions(task, notes):
+    """File the task names -> paths of the notes naming it too."""
+    named = {path: FILE_NAME.findall(text) for path, text in notes.items()}
+    return {name: {path for path, others in named.items()
+                   if any(same_file(name, other) for other in others)}
+            for name in set(FILE_NAME.findall(task))}
+
+
 def shared_files(task, notes):
     """Notes naming a file the task names, unless too many do to mean anything."""
-    hits = set()
-    for name in set(FILE_NAME.findall(task)):
-        naming = {path for path, text in notes.items() if name in FILE_NAME.findall(text)}
-        if len(naming) <= LIMIT:
-            hits |= naming
-    return hits
+    return set().union(*(paths for paths in file_mentions(task, notes).values()
+                         if len(paths) <= LIMIT))
+
+
+def common_files(root, task_id):
+    """File -> number of notes, for the files shared_files leaves out."""
+    mentions = file_mentions(task_text(root, task_id), read_sources(root))
+    return {name: len(paths) for name, paths in sorted(mentions.items()) if len(paths) > LIMIT}
 
 
 def linked(notes, targets):
@@ -84,11 +100,16 @@ def linked(notes, targets):
     return {path for path, text in notes.items() if note_names(path, text) & targets}
 
 
+def read_sources(root):
+    """Every note and decision still valid: path -> text."""
+    return {path: text for folder in SOURCES for path, text in read_folder(root, folder).items()
+            if scalar(text, "status") != "deprecated"}
+
+
 def find_context(root, task_id):
     """Notes and decisions belonging to the task, each under its strongest reason."""
     task = task_text(root, task_id)
-    notes = {path: text for folder in SOURCES for path, text in read_folder(root, folder).items()
-             if scalar(text, "status") != "deprecated"}
+    notes = read_sources(root)
     required = set(wikilinks(task, "implements"))
     ranked = (
         ("linked in the task", linked(notes, links(task))),
@@ -126,6 +147,9 @@ def main():
         print(error, file=sys.stderr)
         sys.exit(1)
     report(sys.argv[1], entries)
+    for name, count in common_files(os.getcwd(), sys.argv[1]).items():
+        print("Not listed: {0} is named in {1} notes, too many to mean anything here."
+              .format(name, count))
 
 
 if __name__ == "__main__":

@@ -76,6 +76,16 @@ def test_widely_named_file_is_no_reason(tmp_path):
     for index in range(task_context.LIMIT + 1):
         note(tmp_path, "Notiz {0}".format(index), "`config.json`")
     assert found(tmp_path) == []
+    result = run(tmp_path, "T-0001")
+    assert "config.json" in result.stdout and "6 notes" in result.stdout
+
+
+def test_same_name_elsewhere_is_no_reason(tmp_path):
+    make_vault(tmp_path, "`skills/task-next/SKILL.md`")
+    note(tmp_path, "Fremd", "`examples/pdf/SKILL.md`")
+    note(tmp_path, "Kurz", "`SKILL.md`")
+    note(tmp_path, "Lang", "`.claude/skills/task-next/SKILL.md`")
+    assert [title for title, _reason in found(tmp_path)] == ["Kurz", "Lang"]
 
 
 def test_file_name_must_match_whole(tmp_path):

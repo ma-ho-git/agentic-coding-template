@@ -39,7 +39,10 @@ Body order: **Kurz** → **Kernpunkte** → **Details** (only if needed) → **Q
 retrieval dates.
 
 In a troubleshooting note, copy the error message **verbatim** into `Symptom`. That exact
-string is what a future search will match on.
+string is what a future search will match on. Then put its invariant part - no paths, no line
+numbers, at least 10 characters - into the frontmatter field `error_text`, as a list. Claude
+Code hands the note to the agent when a command fails with that text; without the field the
+note is never found that way. No message at all: `error_text: []`.
 
 ## 5. Wire it in
 

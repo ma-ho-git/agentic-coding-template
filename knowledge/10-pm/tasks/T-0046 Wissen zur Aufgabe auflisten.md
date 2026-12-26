@@ -26,10 +26,10 @@ related: ["[[Hook-Ereignisse bei fehlgeschlagenen Befehlen]]"]
 
 ## Akzeptanzkriterien
 
-- [ ] `tools/task_context.py` liefert höchstens fünf Einträge mit Grund
-- [ ] Leeres Ergebnis und unbekannte Aufgabe sind unterscheidbar
-- [ ] An allen vorhandenen Aufgaben gemessen
-- [ ] `/task-next` ruft das Werkzeug auf
+- [x] `tools/task_context.py` liefert höchstens fünf Einträge mit Grund
+- [x] Leeres Ergebnis und unbekannte Aufgabe sind unterscheidbar
+- [x] An allen vorhandenen Aufgaben gemessen
+- [x] `/task-next` ruft das Werkzeug auf
 
 ## Kontext
 
@@ -39,6 +39,22 @@ related: ["[[Hook-Ereignisse bei fehlgeschlagenen Befehlen]]"]
 ## Agent
 
 `claude-code` — Code, Hooks und Tests.
+
+## Prüfung
+
+Gelaufen am 2026-12-26 über den gemeinsamen Diff von T-0045, T-0046 und T-0047.
+
+- `code-reviewer`: gelaufen
+- `/code-review`: gelaufen
+- `/security-review`: im ersten Anlauf gescheitert, `origin/HEAD` fehlte
+  ([[security-review scheitert ohne origin-HEAD]]), danach gelaufen. Statt einer eigenen
+  Gegenprüfung des Befunds wurde er nachgestellt
+
+Behoben, jeweils mit Test:
+
+- Dateien, die sehr viele Notizen nennen, fielen ohne Meldung weg. Sie werden jetzt mit Anzahl
+  genannt
+- Dateien wurden nur am Namen verglichen, nicht am Pfad
 
 ## Abhängigkeiten
 

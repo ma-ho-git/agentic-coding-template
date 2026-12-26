@@ -47,6 +47,8 @@ Abruf über **exakten Text und vorhandene Verlinkung**, ohne Index und ohne Ähn
   `broken wikilink` traf auch einen Link auf eine schlicht fehlende Notiz. Behoben an der
   Quelle, der Prüfer unterscheidet beide Fälle jetzt in der Meldung
 - `git_guard` trägt den Hinweis selbst, weil eine Ablehnung kein Folgeereignis auslöst. Der
-  Abruf ist dort so abgesichert, dass sein Ausfall die Ablehnung nie aufhebt
+  Abruf läuft dort in einem eigenen Prozess mit drei Sekunden Zeitlimit. Eine Ausnahme abzufangen
+  genügte nicht: Ein Abruf, der hängt, überlebt das Zeitlimit des Hooks, und dann gibt es keine
+  Ablehnung mehr. Gefunden durch die Prüfungen aus [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
 - Neu bewerten, wenn der Vault mehrere hundert Notizen hat oder passende Notizen erkennbar
   nicht gefunden werden

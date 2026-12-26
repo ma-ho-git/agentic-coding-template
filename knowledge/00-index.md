@@ -93,6 +93,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[SessionStart meldet BOOTSTRAP REQUIRED trotz aktuellem Manifest]]
 - [[matches_any() exemption trifft falsche Pfade]]
 - [[Wikilink über Zeilenumbruch wird nicht erkannt]]
+- [[security-review scheitert ohne origin-HEAD]] — eine lokale Referenz fehlt
 - [[git_guard verwechselt Erwähnung mit Gebrauch]]
 - [[Deutsche Anführungszeichen brechen Python-Heredocs]]
 

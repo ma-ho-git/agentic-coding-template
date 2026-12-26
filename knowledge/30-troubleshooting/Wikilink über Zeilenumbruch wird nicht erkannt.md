@@ -6,7 +6,7 @@ status: active
 created: 2026-08-20
 updated: 2026-12-26
 review_after: 2027-08-20
-error_text: ["wikilink wrapped across lines"]
+error_text: ["ERROR *wikilink wrapped across lines"]
 related: ["[[Konventionen der Wissensdatenbank]]", "[[00-index]]"]
 ---
 

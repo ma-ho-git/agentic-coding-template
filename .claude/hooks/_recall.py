@@ -8,11 +8,13 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 
 NOTES = os.path.join("knowledge", "30-troubleshooting")
 MIN_LENGTH = 10          # shorter strings match half of all output
 MAX_NOTES = 2
 MAX_SOLUTION = 700
+MAX_NOTE = 100_000       # characters read per note
 MAX_OUTPUT = 200_000     # tail only: the error sits at the end
 WILDCARD = "*"           # "<<*failed": "<<" in the command or output, later "failed"
 
@@ -23,13 +25,20 @@ def frontmatter(text):
     return match.group(1) if match else ""
 
 
+def block_items(block):
+    """Entries of a YAML block list - the form Obsidian writes."""
+    items = [item.strip() for item in re.findall(r"^[ \t]*- (.*)$", block, re.M)]
+    return [json.loads(item) if item.startswith('"') else item.strip("'") for item in items]
+
+
 def error_texts(text):
     """Strings this note is recognised by; None when the field is missing or broken."""
-    match = re.search(r"^error_text:\s*(.*)$", frontmatter(text), re.M)
+    match = re.search(r"^error_text:[ \t]*(.*)((?:\n[ \t]*- .*)*)", frontmatter(text), re.M)
     if not match:
         return None
+    inline, block = match.groups()
     try:
-        entries = json.loads(match.group(1))
+        entries = block_items(block) if block and not inline else json.loads(inline)
     except json.JSONDecodeError:
         return None
     usable = isinstance(entries, list) and all(
@@ -61,11 +70,12 @@ def read_notes(root):
     folder = os.path.join(root, NOTES)
     notes = []
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if not name.endswith(".md"):
-            continue
+        path = os.path.join(folder, name)
+        if not name.endswith(".md") or not os.path.isfile(path):
+            continue  # a pipe or device would block or never end
         try:
-            with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as handle:
-                notes.append((name, handle.read()))
+            with open(path, encoding="utf-8", errors="replace") as handle:
+                notes.append((name, handle.read(MAX_NOTE)))
         except OSError:
             continue  # one unreadable note must not hide the others
     return notes
@@ -100,3 +110,8 @@ def find_solutions(root, command, output):
         if hit and not is_quoted(name, output):
             found.append(describe(name, text))
     return found[:MAX_NOTES]
+
+
+if __name__ == "__main__":
+    # child process of git_guard.py: [command, output] on stdin, notes as JSON on stdout
+    print(json.dumps(find_solutions(sys.argv[1], *json.load(sys.stdin))))
