@@ -8,10 +8,10 @@ stufe:
 quelle: Marcus (Auftraggeber), Projektvorgabe vom 2026-08-19 ("die Wissensdatenbank ... sollte aber auch schon für dieses Projekt angelegt und genutzt werden") — "[[Szenario]]"
 nachweis: test
 status: vereinbart
-tasks: ["[[T-0007 Selbstverifikation des Templates]]"]
+tasks: ["[[T-0007 Selbstverifikation des Templates]]", "[[T-0044 Test mit festem Datum läuft ab]]"]
 tags: [topic/requirements, topic/meta]
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-26
 review_after: 2027-08-20
 related: ["[[Rahmen und Startgate]]"]
 ---

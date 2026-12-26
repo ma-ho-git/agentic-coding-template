@@ -28,6 +28,7 @@ Prüfkriterien: `.claude/rules/agent-conduct.md`.
 | 2026-08-19 | Regeldateien und Hooks im Template schreiben | — | nein | Erfordert den vollen Gesprächskontext und iterative Abstimmung mit dem Nutzer | inline erledigt, richtig so |
 | 2026-08-19 | Review einer Änderung gegen die Projektregeln | `code-reviewer` | ja | Eigener Kontext erzwingt frischen Blick; Ergebnis ist ohne Nacharbeit prüfbar | offen |
 | 2026-08-20 | Suche nach bestehenden Lösungen (`/solution-scan`) | `researcher` | ja | Viele abgerufene Projektseiten füllen sonst den Hauptkontext; das Ergebnis ist je Kandidat gegen die REQ-IDs prüfbar. **Die Bewertung bleibt beim Hauptagenten** — delegiert wird das Abrufen, nicht das Urteil | offen |
+| 2026-12-26 | Recherche zu externer Doku: Hook-Ereignisse und eingebaute Befehle | `web-fetch` | ja | Gleiche Art wie der Eintrag vom 2026-08-19 | gelohnt: falsche Annahme zum Hook-Ereignis vor dem Bauen gefunden; Teile nur als Zusammenfassung belegt |
 
 ## Daumenregeln (aus den bisherigen Fällen)
 

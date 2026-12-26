@@ -6,7 +6,7 @@ tags: [topic/requirements]
 status: active
 baseline_status: vereinbart
 created: 2026-08-19
-updated: 2026-08-20
+updated: 2026-12-26
 review_after: 2026-11-20
 related: ["[[ADR-0005 Anforderungen als Pflicht vor dem Code]]", "[[ADR-0007 Projektzuschnitt skaliert nur die Dokumentation]]", "[[Projektvision]]", "[[00-index]]"]
 ---
@@ -127,6 +127,16 @@ Das holt [[T-0033 Anpassbarkeit nachweisen]] nach. Die Anforderung bleibt bis da
 `vereinbart`, nicht `umgesetzt` — für das Startgate genügt das, denn das Gate fragt nach dem
 vereinbarten Rahmen, nicht nach erbrachten Nachweisen.
 - [[REQ-0023 Fehler- und Ausfallverhalten wird bewusst entschieden]]
+
+## Detailanforderungen
+
+Kommen je Entwicklungsstufe dazu und ändern den vereinbarten Rahmen nicht.
+
+**Stufe „Wissensabruf und Prüfung"** — vorgelegt am 2026-12-26, noch nicht bestätigt:
+
+- [[REQ-0027 Bekannte Lösungen erscheinen beim Fehlschlag]]
+- [[REQ-0028 Der Aufgabenbeginn nennt das vorhandene Wissen]]
+- [[REQ-0029 Eingebaute Prüfungen gehören zum Abschluss]]
 
 ## Freigabe
 

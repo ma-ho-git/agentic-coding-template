@@ -4,7 +4,7 @@ type: knowledge
 tags: [topic/meta]
 status: active
 created: 2026-08-19
-updated: 2026-08-20
+updated: 2026-12-26
 review_after: 2027-02-19
 related: ["[[Konventionen der Wissensdatenbank]]"]
 ---
@@ -40,7 +40,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 
 - [[board|Kanban-Board]] — aktueller Stand aller Aufgaben
 - Aufgaben: `10-pm/tasks/` — eine Datei je Task, Wahrheit ist das `status`-Feld
-- Fortschritt: [[2026-08|Fortschritt 2026-08]]
+- Fortschritt: [[2026-12|Fortschritt 2026-12]] · [[2026-08|Fortschritt 2026-08]]
 
 ### Entscheidungen (ADR)
 
@@ -64,6 +64,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[Konfigurationsebenen von Claude Code]] — welche Ebene lädt wann, und was das kostet
 - [[Durchsetzungsschicht - Ankerpunkte und bekannte Umgehungen]] — warum Hooks allein nicht
   tragen, und was Commit und CI zusätzlich halten
+- [[Hook-Ereignisse bei fehlgeschlagenen Befehlen]] — welches Ereignis einen Fehlschlag sieht
 - [[Cowork liest die Repo-Konfiguration nicht]] — die zentrale Einschränkung für das Routing
 - [[Spec-Driven-Development - was andere Projekte machen]] — Marktumschau und Abgrenzung
 

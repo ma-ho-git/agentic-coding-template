@@ -21,6 +21,7 @@ kanban-plugin: board
 
 ## Done
 
+- [x] [[T-0044 Test mit festem Datum läuft ab]]
 - [x] [[T-0043 Erste Schritte nennen den Template-Knopf]]
 - [x] [[T-0042 README auf den gebauten Stand bringen]]
 - [x] [[T-0041 Testnamen von der Wortgrenze ausnehmen]]

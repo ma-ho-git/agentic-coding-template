@@ -1,6 +1,7 @@
 """Positive/negative cases for session_brief.py (SessionStart briefing)."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 
 from hook_runner import run_hook
@@ -20,7 +21,7 @@ def make_project(tmp_path, verified_date):
 
 
 def test_fresh_manifest_has_no_bootstrap_flag(tmp_path):
-    make_project(tmp_path, "2026-08-19")
+    make_project(tmp_path, dt.date.today().isoformat())
     code, out, _err = run_hook("session_brief.py", project_dir=tmp_path)
     context = json.loads(out)["hookSpecificOutput"]["additionalContext"]
     assert code == 0
