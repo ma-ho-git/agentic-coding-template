@@ -4,8 +4,9 @@ type: troubleshooting
 tags: [topic/meta, stack/python]
 status: active
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-26
 review_after: 2027-08-20
+error_text: ["<<*unterminated string literal", "<<*was never closed"]
 related: ["[[git_guard verwechselt Erwähnung mit Gebrauch]]", "[[00-index]]"]
 ---
 

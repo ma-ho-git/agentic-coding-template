@@ -8,16 +8,15 @@ kanban-plugin: board
 
 ## Ready
 
-
-
-
-
+- [ ] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
 
 ## Doing
 
-
+- [ ] [[T-0046 Wissen zur Aufgabe auflisten]]
 
 ## Review
+
+- [ ] [[T-0045 Notiz beim Fehlschlag einspielen]]
 
 ## Done
 

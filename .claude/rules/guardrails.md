@@ -53,6 +53,7 @@ a wrongly flexible one costs quality.
 | Nesting depth, file length | flexible | `check_quality.py`, hint |
 | Exception dropped without a reason | flexible | `check_quality.py`, hint |
 | Stale `updated:` in a contract block | flexible | `check_contract.py`, hint |
+| Failed command whose solution is already noted | flexible | `known_errors.py`, hint |
 
 Thresholds for the flexible ones live in `.claude/hooks/config.json` and are meant to be
 tuned per project. The rigid ones are not thresholds; they are boundaries.

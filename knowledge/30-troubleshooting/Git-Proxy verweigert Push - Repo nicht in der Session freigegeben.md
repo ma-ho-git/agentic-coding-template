@@ -4,9 +4,10 @@ type: troubleshooting
 tags: [topic/meta, stack/github, stack/claude-code]
 status: active
 created: 2026-08-19
-updated: 2026-08-19
+updated: 2026-12-26
 review_after: 2026-11-19
 occurrences: 1
+error_text: ["access denied by the git proxy", "GitHub access to this repository is not enabled for this session"]
 related: ["[[T-0008 Schreibzugriff auf das GitHub-Repo]]", "[[00-index]]"]
 ---
 

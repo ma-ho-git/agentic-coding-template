@@ -7,8 +7,8 @@ prioritaet: muss
 stufe: Wissensabruf und Prüfung
 quelle: Vorschlag des Agenten vom 2026-10-02 auf Nachfrage von Marcus (Auftraggeber), beauftragt am 2026-12-26 — "[[Szenario]]"
 nachweis: test
-status: entwurf
-tasks: []
+status: vereinbart
+tasks: ["[[T-0045 Notiz beim Fehlschlag einspielen]]"]
 tags: [topic/requirements, topic/agents]
 created: 2026-12-26
 updated: 2026-12-26
@@ -56,7 +56,12 @@ Lösung darunter fällt, ist Auslegung des Agenten.
 
 ## Präzisierungen
 
-- keine
+- 2026-12-26: Manche Probleme haben keine Fehlermeldung (`matches_any() exemption` ließ still
+  zu viel durch). Dann steht im Feld ausdrücklich eine leere Liste; `check_vault.py` warnt nur,
+  wenn das Feld fehlt oder unbrauchbar ist
+- 2026-12-26: Bei Ablehnungen durch `git_guard` erscheint die Notiz nur, wenn ein Heredoc
+  beteiligt ist. Sie erklärt, wie man gesperrte Texte zerlegt; bei einem echten Force-Push
+  wäre das eine Anleitung zum Umgehen
 
 ## Offene Fragen
 

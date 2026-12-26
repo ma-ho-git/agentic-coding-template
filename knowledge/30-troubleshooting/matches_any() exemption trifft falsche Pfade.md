@@ -4,9 +4,10 @@ type: troubleshooting
 tags: [topic/agents, stack/python]
 status: active
 created: 2026-08-19
-updated: 2026-08-19
+updated: 2026-12-26
 review_after: 2026-11-19
 occurrences: 1
+error_text: []
 related: ["[[T-0002 Hooks zur Durchsetzung der Vorgaben]]", "[[T-0011 matches_any() Pfadabgleich reparieren]]"]
 ---
 

@@ -132,7 +132,7 @@ vereinbarten Rahmen, nicht nach erbrachten Nachweisen.
 
 Kommen je Entwicklungsstufe dazu und ändern den vereinbarten Rahmen nicht.
 
-**Stufe „Wissensabruf und Prüfung"** — vorgelegt am 2026-12-26, noch nicht bestätigt:
+**Stufe „Wissensabruf und Prüfung"** — vorgelegt und von Marcus (Auftraggeber) vereinbart am 2026-12-26:
 
 - [[REQ-0027 Bekannte Lösungen erscheinen beim Fehlschlag]]
 - [[REQ-0028 Der Aufgabenbeginn nennt das vorhandene Wissen]]

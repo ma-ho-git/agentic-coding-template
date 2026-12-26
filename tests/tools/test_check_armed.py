@@ -37,3 +37,7 @@ def test_precommit_missing_is_reported(tmp_path):
 def test_foreign_precommit_not_counted(tmp_path):
     (tmp_path / "pre-commit").write_text("#!/bin/sh\necho other\n")
     assert not check_armed.precommit_installed(str(tmp_path))
+
+
+def test_known_errors_has_a_canary(tmp_path):
+    assert "known_errors.py" in dict(check_armed.hook_canaries(str(tmp_path)))

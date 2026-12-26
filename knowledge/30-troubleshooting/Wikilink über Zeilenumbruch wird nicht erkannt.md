@@ -4,8 +4,9 @@ type: troubleshooting
 tags: [topic/meta, stack/obsidian]
 status: active
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-26
 review_after: 2027-08-20
+error_text: ["wikilink wrapped across lines"]
 related: ["[[Konventionen der Wissensdatenbank]]", "[[00-index]]"]
 ---
 
@@ -13,16 +14,17 @@ related: ["[[Konventionen der Wissensdatenbank]]", "[[00-index]]"]
 
 ## Kurz
 
-`check_vault.py` meldet einen kaputten Wikilink, obwohl die Zielnotiz existiert und der Name
-stimmt. Ursache ist fast immer ein Zeilenumbruch **innerhalb** der Klammern.
+`check_vault.py` lehnt einen Wikilink ab, obwohl die Zielnotiz existiert und der Name stimmt.
+Ursache ist ein Zeilenumbruch **innerhalb** der Klammern.
 
 ## Symptom
 
 ```
-ERROR 2026-08.md: broken wikilink [[REQ-0007 Grenzen für Funktionsgröße und
+ERROR 2026-08.md: wikilink wrapped across lines [[REQ-0007 Grenzen für Funktionsgröße und Benennung]]
 ```
 
-Die Fehlermeldung bricht mitten im Namen ab — das ist der Hinweis.
+Bis 2026-12-26 stand hier `broken wikilink`, und die Meldung brach mitten im Namen ab. Diese
+Meldung bedeutet jetzt nur noch: Die Zielnotiz gibt es nicht.
 
 ## Kontext
 

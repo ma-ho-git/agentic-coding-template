@@ -7,7 +7,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import deny, read_event  # noqa: E402
+from _common import deny, project_dir, read_event  # noqa: E402
 
 DENIED = [
     (r"\bgit\s+push\b[^|;&]*\s(?:--force\b|-f\b)",
@@ -42,15 +42,29 @@ def find_violation(command):
     return None
 
 
+def known_solution(message, command):
+    """Matching troubleshooting note, empty when there is none.
+
+    A refused command fires no PostToolUse event, so known_errors.py never sees it.
+    """
+    try:
+        from _recall import find_solutions
+        found = find_solutions(project_dir(), command, message)
+    except Exception:  # comfort feature: whatever breaks here must not lift the refusal
+        return ""
+    return "\n\n" + "\n\n".join(found) if found else ""
+
+
 def main():
     event = read_event()
     command = (event.get("tool_input") or {}).get("command") or ""
     reason = find_violation(command)
     if reason:
-        deny("Blocked by .claude/rules/agent-conduct.md: {0}.\n"
+        message = "Blocked by .claude/rules/agent-conduct.md: {0}.".format(reason)
+        deny("{0}\n"
              "Command: {1}\n"
-             "If this really is needed, explain why and let the user run it."
-             .format(reason, command.strip()[:200]))
+             "If this really is needed, explain why and let the user run it.{2}"
+             .format(message, command.strip()[:200], known_solution(message, command)))
     sys.exit(0)
 
 

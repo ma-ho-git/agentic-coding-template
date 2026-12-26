@@ -66,6 +66,30 @@
             "statusMessage": "Checking requirement traceability..."
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/known_errors.py",
+            "timeout": 10,
+            "statusMessage": "Looking for a known solution..."
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/known_errors.py",
+            "timeout": 10,
+            "statusMessage": "Looking for a known solution..."
+          }
+        ]
       }
     ]
   },

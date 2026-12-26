@@ -50,6 +50,9 @@ Templates: `knowledge/90-meta/templates/`.
 
 The most valuable notes in the vault. Structure is fixed:
 
+- **`error_text`** (frontmatter) — the invariant part of the message, as a list. This is the
+  read path: when a command fails with that text, the note and its solution reach the agent
+  unasked. `check_vault.py` warns when it is missing; `[]` says there is no message.
 - **Symptom** — the exact error message or observed behaviour. Copy it verbatim; this is
   what a future search will match on.
 - **Kontext** — versions, OS, stack, what was being attempted.

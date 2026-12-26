@@ -29,9 +29,10 @@ Fehler reagieren soll.
 
 ## Belastbarkeit
 
-Die Trennung der beiden Ereignisse steht wörtlich in der Doku. Die Feldnamen und das Verhalten
-bei Ablehnung stammen aus einer Zusammenfassung der Seite und sind **noch nicht** in einer
-echten Sitzung nachgewiesen.
+Am 2026-12-26 mit Claude Code 2.1.358 in einer echten Sitzung nachgewiesen: beide Ereignisse,
+die Feldnamen, und dass der Hinweis beim Agenten ankommt. Bei `PostToolUseFailure` steht die
+Ausgabe in `error` (beginnt mit `Exit code N`), bei `PostToolUse` in `tool_response.stdout` und
+`.stderr`. Dass eine Ablehnung kein Folgeereignis auslöst, stammt nur aus der Doku.
 
 ## Quellen
 

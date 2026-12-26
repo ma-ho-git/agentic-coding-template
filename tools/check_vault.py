@@ -1,9 +1,10 @@
 # @contract
 # provides:   CLI check of the knowledge vault; exit 1 on error, 0 otherwise
-# depends-on: knowledge/90-meta/conventions.md (frontmatter and linking rules)
-# consumers:  none (invoked manually and from CI)
+# depends-on: knowledge/90-meta/conventions.md (frontmatter and linking rules),
+#             .claude/hooks/_recall.py#error_texts
+# consumers:  tools/check_all.py (CLI)
 # invariants: read-only; never writes to the vault; warnings never fail the run
-# updated:    2026-08-19
+# updated:    2026-12-26
 
 #!/usr/bin/env python3
 """Validate the knowledge vault: frontmatter, wikilinks, orphans, reachability.
@@ -16,6 +17,10 @@ from __future__ import annotations
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", ".claude", "hooks"))
+from _recall import error_texts  # noqa: E402
 
 VAULT = "knowledge"
 INDEX = "00-index.md"
@@ -80,12 +85,26 @@ def check_frontmatter(path, text, errors):
             errors.append("{0}: type '{1}' requires {2}".format(stem, kind.group(1), key))
 
 
+def check_error_text(path, text, warnings):
+    """A troubleshooting note without error_text never surfaces when its error does."""
+    if re.search(r"^type:\s*troubleshooting", text, re.M) and error_texts(text) is None:
+        warnings.append("{0}: error_text missing or unusable - the note will not be found "
+                        "when its error occurs; use [] if there is no message"
+                        .format(os.path.basename(path)))
+
+
+def link_error(stem, target):
+    """Wrapped and missing look alike in Obsidian but need different repairs."""
+    if "\n" in target:
+        return "{0}: wikilink wrapped across lines [[{1}]]".format(stem, " ".join(target.split()))
+    return "{0}: broken wikilink [[{1}]]".format(stem, target)
+
+
 def check_links(path, text, titles):
     """Return (targets, errors, warnings) for one note's outgoing wikilinks."""
     stem = os.path.basename(path)
     targets = {match.group(1).strip() for match in LINK.finditer(prose(text))}
-    errors = ["{0}: broken wikilink [[{1}]]".format(stem, target)
-              for target in sorted(targets) if target not in titles]
+    errors = [link_error(stem, target) for target in sorted(targets) if target not in titles]
     # The index and the board carry no prose links: the index is the hub, the
     # board carries cards, and an empty board is a new project's normal start.
     exempt = stem == INDEX or stem in PLUGIN_OWNED
@@ -133,6 +152,7 @@ def main():
     errors, warnings, linked = [], [], set()
     for path, text in sources.items():
         check_frontmatter(path, text, errors)
+        check_error_text(path, text, warnings)
         targets, link_errors, link_warnings = check_links(path, text, titles)
         linked |= targets
         errors.extend(link_errors)

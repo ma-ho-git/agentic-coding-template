@@ -7,8 +7,8 @@ prioritaet: soll
 stufe: Wissensabruf und Prüfung
 quelle: Vorschlag des Agenten vom 2026-10-02 auf Nachfrage von Marcus (Auftraggeber), beauftragt am 2026-12-26 — "[[Szenario]]"
 nachweis: review
-status: entwurf
-tasks: []
+status: vereinbart
+tasks: ["[[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]"]
 tags: [topic/requirements, topic/agents]
 created: 2026-12-26
 updated: 2026-12-26
@@ -51,9 +51,9 @@ ernsthaft durchgeführt wurde; sichtbar wird nur, ob sie festgehalten ist.
 
 ## Präzisierungen
 
-- keine
+- 2026-12-26: Der Auftraggeber hat den Preis gesehen und so vereinbart: alle drei Prüfungen bei
+  **jeder** Codeaufgabe, ohne Größenschwelle, weil eine Schwelle zum Umgehen einlädt.
 
 ## Offene Fragen
 
-- Der Preis: Drei Prüfungen kosten bei **jeder** Codeaufgabe Zeit und Nutzungskontingent.
-  Vorschlag ist trotzdem jede, ohne Größenschwelle, weil eine Schwelle zum Umgehen einlädt.
+- keine

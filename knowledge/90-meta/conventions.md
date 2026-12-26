@@ -66,7 +66,18 @@ Pflichtfelder in **jeder** Notiz:
 | `related` | Liste von Wikilinks, mindestens einer |
 
 Zusätzlich bei `deprecated`: `deprecated_on`, `deprecated_reason`, optional `superseded_by`.
-Zusätzlich bei Troubleshooting: `occurrences` (hochzählen bei Wiederauftreten).
+
+Zusätzlich bei Troubleshooting:
+
+- `occurrences` — hochzählen bei Wiederauftreten
+- `error_text` — Liste der Textstellen, an denen die Notiz erkannt wird, z. B.
+  `["connection refused by the registry"]`. Scheitert ein Befehl mit so einem Text, bekommt der
+  Agent die Notiz samt Lösung vorgelegt
+  - Den **unveränderlichen** Teil der Meldung nehmen, ohne Pfade und Zeilennummern, mindestens
+    10 Zeichen
+  - Mit `*` eine Bedingung voranstellen, die auch im Befehl stehen darf:
+    `["docker push*connection refused by the registry"]`
+  - `[]` heißt ausdrücklich: Es gibt keine Meldung
 
 ### Ausnahme: Notizen mit eigenem Lebenszyklus
 

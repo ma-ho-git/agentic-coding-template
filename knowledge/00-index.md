@@ -56,6 +56,8 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[ADR-0010 Eigene Umsetzung statt Fremdbasis]]
 - [[ADR-0011 Das Startgate hat zwei Bedingungen]]
 - [[ADR-0012 Durchsetzung an drei Ankerpunkten]]
+- [[ADR-0013 Testnamen sind Verhaltenssätze, keine Bezeichner]]
+- [[ADR-0014 Wissen über Fehlertext und Links finden]]
 
 ## Projektwissen
 

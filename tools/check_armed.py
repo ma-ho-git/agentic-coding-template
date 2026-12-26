@@ -6,7 +6,7 @@
 # invariants: read-only outside its own temp directory; canary literals are assembled
 #             at runtime so scanners never mistake mention for use; a hook that
 #             crashes counts as FAILED, never as armed (fail closed)
-# updated:    2026-08-20
+# updated:    2026-12-26
 
 #!/usr/bin/env python3
 """Prove the guardrails fire. Run from the repository root after /bootstrap.
@@ -114,6 +114,14 @@ def guard_armed(root):
     return denies(run_hook("git_guard.py", event, root))
 
 
+def recall_armed(root):
+    """A failure whose note exists must bring that note along."""
+    write_canary(root, os.path.join("knowledge", "30-troubleshooting", "Probe.md"),
+                 '---\ntype: troubleshooting\nerror_text: ["canary failure text"]\n---\n')
+    event = {"hook_event_name": "PostToolUseFailure", "error": "canary failure text"}
+    return advises(run_hook("known_errors.py", event, root))
+
+
 def hook_canaries(root):
     """Every guardrail against its canary, inside the given scratch root."""
     return [
@@ -123,6 +131,7 @@ def hook_canaries(root):
         ("check_task.py", task_armed(root)),
         ("check_quality.py", quality_armed(root)),
         ("git_guard.py", guard_armed(root)),
+        ("known_errors.py", recall_armed(root)),
     ]
 
 

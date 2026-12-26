@@ -34,7 +34,10 @@ Frontmatter is mandatory: `title`, `type`, `tags`, `status: active`, `created`, 
 Body order: **Kurz** → **Kernpunkte** → **Details** (only if needed) → **Quellen** (with date).
 
 For troubleshooting notes keep the fixed sections and copy the error message **verbatim**
-into `Symptom` — that string is what a future search will match on.
+into `Symptom`. Then put its invariant part - no paths, no line numbers, at least 10
+characters - into the frontmatter field `error_text`: when a command fails with that text,
+`known_errors.py` hands the note to the agent. Too generic is worse than missing: check that
+the text would not match an unrelated failure. No message at all → `error_text: []`.
 
 ## 4. Wire it in
 

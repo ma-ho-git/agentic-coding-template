@@ -125,3 +125,14 @@ def advise(message):
         }
     }))
     sys.exit(0)
+
+
+def inform(event_name, message):
+    """Offer knowledge, not a finding: nothing was exceeded, nothing needs justifying."""
+    print(json.dumps({
+        "hookSpecificOutput": {
+            "hookEventName": event_name,
+            "additionalContext": "{0} {1}".format(FLEXIBLE, message),
+        }
+    }))
+    sys.exit(0)

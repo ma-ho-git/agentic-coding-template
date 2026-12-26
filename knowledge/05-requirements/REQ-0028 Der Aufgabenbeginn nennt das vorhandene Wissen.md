@@ -7,8 +7,8 @@ prioritaet: soll
 stufe: Wissensabruf und Prüfung
 quelle: Vorschlag des Agenten vom 2026-10-02 auf Nachfrage von Marcus (Auftraggeber), beauftragt am 2026-12-26
 nachweis: test
-status: entwurf
-tasks: []
+status: vereinbart
+tasks: ["[[T-0046 Wissen zur Aufgabe auflisten]]"]
 tags: [topic/requirements, topic/agents]
 created: 2026-12-26
 updated: 2026-12-26

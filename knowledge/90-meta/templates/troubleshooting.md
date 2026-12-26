@@ -7,6 +7,7 @@ created: JJJJ-MM-TT
 updated: JJJJ-MM-TT
 review_after: JJJJ-MM-TT
 occurrences: 1
+error_text: ["<unverwechselbarer Teil der Meldung, mind. 10 Zeichen; [] wenn es keine gibt>"]
 related: []
 ---
 

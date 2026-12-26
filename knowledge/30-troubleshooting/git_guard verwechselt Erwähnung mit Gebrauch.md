@@ -4,8 +4,9 @@ type: troubleshooting
 tags: [topic/agents, stack/claude-code]
 status: active
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-26
 review_after: 2027-02-20
+error_text: ["<<*Blocked by .claude/rules/agent-conduct.md"]
 related: ["[[ADR-0012 Durchsetzung an drei Ankerpunkten]]", "[[00-index]]"]
 ---
 
