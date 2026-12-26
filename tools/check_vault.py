@@ -1,8 +1,9 @@
 # @contract
-# provides:   CLI check of the knowledge vault; exit 1 on error, 0 otherwise
+# provides:   CLI check of the knowledge vault; exit 1 on error, 0 otherwise;
+#             LINK; note_names(path, text) -> {name}
 # depends-on: knowledge/90-meta/conventions.md (frontmatter and linking rules),
 #             .claude/hooks/_recall.py#error_texts
-# consumers:  tools/check_all.py (CLI)
+# consumers:  tools/check_all.py (CLI), tools/task_context.py#find_context
 # invariants: read-only; never writes to the vault; warnings never fail the run
 # updated:    2026-12-26
 

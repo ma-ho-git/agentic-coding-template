@@ -87,13 +87,34 @@ A task may only move to `Done` when all of these hold:
    Every error path the change **handles** has a test that triggers it — a handled failure
    without a test is an assumption (`.claude/rules/robustness.md`).
 4. Linter and type checker (per the active stack profile) report no new findings.
-5. `@contract` blocks of every touched file are accurate and dated today.
-6. Every consumer affected by a contract change is either updated, or has a follow-up
+5. For every task that changed source code, whatever its size, the three reviews below have
+   run and every finding is answered. Documentation-only tasks are exempt.
+6. `@contract` blocks of every touched file are accurate and dated today.
+7. Every consumer affected by a contract change is either updated, or has a follow-up
    task in `Ready` linked from this task. Never `Backlog` — contract debt is urgent.
-7. `tools/check_traceability.py` reports no errors, and the requirement moves to
+8. `tools/check_traceability.py` reports no errors, and the requirement moves to
    `umgesetzt` once all of its tasks are done.
-8. Anything learned that is worth knowing again is in `knowledge/` (see `knowledge-base.md`).
-9. Progress log entry appended in `knowledge/10-pm/progress/`.
+9. Anything learned that is worth knowing again is in `knowledge/` (see `knowledge-base.md`).
+10. Progress log entry appended in `knowledge/10-pm/progress/`.
+
+### The three reviews
+
+| Review | Looks for | Does not know |
+| --- | --- | --- |
+| `code-reviewer` (this repo's subagent) | violations of the project rules: contracts, test-first traces, limits, robustness | - |
+| `/code-review` (built in) | bugs in general | the project rules |
+| `/security-review` (built in) | vulnerabilities in the branch's changes | the project rules |
+
+Record in the task file under `Prüfung` what ran and what became of each finding: fixed, or
+left standing with the reason. One round is enough; re-review only what a fix changed
+substantially.
+
+A built-in review may be missing - an older Claude Code, or Cowork. Then write exactly that
+into the task and walk the checklist in `.claude/rules/security.md` by hand instead. Never
+report a review as done that did not run.
+
+`[FLEXIBLE]`, and honestly so: no script can tell a real review from a claimed one. What is
+visible is whether the record exists.
 
 ## Parallel work
 

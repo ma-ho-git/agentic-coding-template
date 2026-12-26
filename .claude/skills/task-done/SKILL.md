@@ -1,6 +1,6 @@
 ---
 description: Close a task properly - verify the Definition of Done, update the board and task file, capture what was learned in the knowledge base, and log progress. Use when the work on a task looks finished.
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash, Skill, Agent
 ---
 
 # Finish a task
@@ -18,11 +18,16 @@ Walk the list in `.claude/rules/workflow.md` and state the result of each item:
    over it.
 3. Tests: run the full suite from `stacks/active.md`. Green, no skips added.
 4. Linter and type checker: no new findings.
-5. `@contract` blocks of all touched files accurate and dated today.
-6. Contract consumers: updated, or a follow-up task exists in `Ready` and is linked.
-7. Traceability: `tools/check_traceability.py` reports no errors.
-8. Knowledge captured (step 2 below).
-9. Progress logged (step 4 below).
+5. Reviews, when source code changed: run the `code-reviewer` subagent, `/code-review` and
+   `/security-review` over the change. Answer every finding - fix it, or write down why it
+   stays - and record all of it under `Prüfung` in the task file. Missing in this
+   environment? Say so there and walk `.claude/rules/security.md` instead. What did not run
+   is never reported as run. Who looks for what: `.claude/rules/workflow.md`.
+6. `@contract` blocks of all touched files accurate and dated today.
+7. Contract consumers: updated, or a follow-up task exists in `Ready` and is linked.
+8. Traceability: `tools/check_traceability.py` reports no errors.
+9. Knowledge captured (step 2 below).
+10. Progress logged (step 4 below).
 
 Any failure → fix it, or move the card to `Review` with a note. Not to `Done`.
 

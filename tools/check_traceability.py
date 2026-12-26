@@ -1,10 +1,11 @@
 # @contract
-# provides:   CLI check of the scenario <-> requirement <-> task chain; exit 1 on error
+# provides:   CLI check of the scenario <-> requirement <-> task chain; exit 1 on error;
+#             scalar(text, name) -> str; wikilinks(text, name) -> [name]
 # depends-on: knowledge/05-requirements/ (REQ notes, szenario.md), knowledge/10-pm/tasks/,
 #             .claude/rules/requirements.md (the rules being enforced)
-# consumers:  .github/workflows/rules.yml
+# consumers:  .github/workflows/rules.yml, tools/task_context.py#find_context
 # invariants: read-only; never writes to the vault; warnings never fail the run
-# updated:    2026-08-20
+# updated:    2026-12-26
 
 #!/usr/bin/env python3
 """Validate traceability: every task serves a requirement, and both sides agree.

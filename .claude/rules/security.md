@@ -35,7 +35,8 @@ or a reviewer with a security habit would catch it in one read.
 
 ## Review checklist
 
-Before a task leaves `Review`, walk this list against the diff:
+Before a task leaves `Review`, run `/security-review` - and walk this list against the diff,
+which is also the substitute where the command is missing:
 
 1. Where does untrusted input enter, and where is it validated?
 2. What identity is this code running as, and does it need that much?

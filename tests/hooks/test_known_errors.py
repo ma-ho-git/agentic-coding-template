@@ -48,6 +48,7 @@ def hint(event, project_dir=None):
     return answer["additionalContext"]
 
 
+# Over the three-parameter limit: each one is a part of the note being written.
 def write_note(root, name, error_text, extra="status: active", body="Neu starten."):
     folder = root / "knowledge" / "30-troubleshooting"
     folder.mkdir(parents=True, exist_ok=True)

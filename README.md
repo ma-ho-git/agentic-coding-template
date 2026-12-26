@@ -20,7 +20,8 @@ nur zu empfehlen.
 | **Regeln** | TDD verpflichtend, harte Größen- und Namensgrenzen, Design-Pattern-Prüfung vor dem Schreiben, Sicherheitsvorgaben |
 | **Fehler- und Ausfallverhalten** | Der Agent handelt als erfahrener Entwickler: Für jede Eingabe, jede Ausnahme und jedes angebundene System wird entschieden, was im Fehlerfall passiert — und zwar für alle drei Arten von Ausfall getrennt: *nicht erreichbar*, *zu langsam*, *falsche Antwort*. Jeder behandelte Fehlerpfad braucht einen Test, der ihn auslöst |
 | **Contract-Kommentare** | Jede Quelldatei nennt ihre Abhängigkeiten und ihre bekannten Aufrufer — der Wirkungsradius einer Änderung ist am Code ablesbar, ohne die Codebasis zu durchsuchen |
-| **Wissensdatenbank** | Obsidian-Vault: Projektmanagement, Kanban-Board, Recherchewissen, Troubleshooting, ADRs — inklusive Deprecation-Workflow für veraltetes Wissen |
+| **Wissensdatenbank** | Obsidian-Vault: Projektmanagement, Kanban-Board, Recherchewissen, Troubleshooting, ADRs — inklusive Deprecation-Workflow für veraltetes Wissen. Das Wissen meldet sich selbst: Scheitert ein Befehl mit einem bekannten Fehler, bekommt der Agent die passende Notiz samt Lösung, und zu Beginn einer Aufgabe die dazugehörigen Entscheidungen |
+| **Prüfung vor dem Abschluss** | Geänderter Code durchläuft drei Prüfungen: die eigene auf Projektregeln sowie `/code-review` und `/security-review` aus Claude Code. Jeder Befund wird behoben oder mit Grund festgehalten. Das ist eine flexible Leitplanke — sie kostet bei jeder Codeaufgabe Zeit und Nutzungskontingent |
 | **Leitplanken in zwei Klassen** | **Starre** Leitplanken sind maschinell durchgesetzt und für den Agenten nicht übersteuerbar: Geheimnisse, fehlende Contract-Blöcke, Aufgaben ohne Anforderung, zerstörerische Git-Kommandos, das Startgate. **Flexible** blockieren nie, sondern verlangen bei bewusster Abweichung eine Begründung im Code. Jede Meldung nennt ihre Klasse — sonst kann man eine Wand nicht von einem Hinweis unterscheiden |
 | **Durchsetzung an drei Stellen** | Beim **Werkzeugaufruf** (Hooks), beim **Commit** (`pre-commit`, von `/bootstrap` installiert) und in der **CI** (jeder Push) — überall dieselben Prüfungen. Der Commit ist der Punkt, den jeder Schreibweg passiert, auch einer, den kein Hook gesehen hat |
 | **Agenten-Routing** | Für jede Aufgabe wird entschieden, ob Claude Code oder Cowork besser passt |
@@ -147,7 +148,7 @@ Die Agenten arbeiten, entscheiden aber nicht. Das bleibt bei dir:
 | `knowledge/` | Obsidian-Vault, deutschsprachig |
 | `stacks/` | Stack-Profile (Python, TypeScript, Vorlage) |
 | `cowork/` | Einrichtung für Claude Cowork |
-| `tools/` | Prüfskripte: `check_all.py` (führt alle aus), `check_vault.py`, `check_traceability.py`, `check_licenses.py`, `check_placeholders.py`, `check_armed.py`, `handover.py`, `install_hooks.py` |
+| `tools/` | Prüfskripte: `check_all.py` (führt alle aus), `check_vault.py`, `check_traceability.py`, `check_licenses.py`, `check_placeholders.py`, `check_armed.py`, `handover.py`, `install_hooks.py`; dazu `task_context.py`, das vorhandenes Wissen zu einer Aufgabe auflistet |
 | `licenses/` | Lizenztexte übernommener Fremdkomponenten (hier leer, siehe unten) |
 | `tests/` | Tests für die Hooks und Tools selbst |
 | `.github/workflows/` | CI: prüft Pull Requests mit denselben Skripten wie die Hooks |

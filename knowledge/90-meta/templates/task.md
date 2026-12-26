@@ -43,6 +43,15 @@ related: []
 
 - <blockierende Tasks als Wikilinks, oder "keine">
 
+## Prüfung
+
+<Nur bei geändertem Quellcode. Je Prüfung: gelaufen am, Befunde, und was daraus wurde.
+ Nicht gelaufen? Genau das hinschreiben, mit Grund.>
+
+- `code-reviewer`:
+- `/code-review`:
+- `/security-review`:
+
 ## Notizen
 
 <Verlauf, Entscheidungen, Sackgassen — während der Arbeit ergänzen>

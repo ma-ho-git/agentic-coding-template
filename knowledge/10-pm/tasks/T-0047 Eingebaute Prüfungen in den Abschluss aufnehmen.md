@@ -3,12 +3,12 @@ id: T-0047
 title: Eingebaute Prüfungen in den Abschluss aufnehmen
 type: task
 implements: ["[[REQ-0029 Eingebaute Prüfungen gehören zum Abschluss]]"]
-status: ready
+status: doing
 priority: mittel
 agent: claude-code
-owner: 
+owner: claude-code
 created: 2026-12-26
-started: 
+started: 2026-12-26
 finished:
 tags: [topic/agents, stack/claude-code]
 related: ["[[Hook-Ereignisse bei fehlgeschlagenen Befehlen]]"]

@@ -13,6 +13,9 @@ You review. You do not fix — you report, precisely enough that fixing is mecha
 `.claude/rules/` — code-quality, tdd, contracts, security, robustness. Those are the standard.
 Not your general taste, not the conventions of some other project.
 
+You are one of three reviews (`.claude/rules/workflow.md`). The built-in ones hunt for general
+bugs and vulnerabilities; you are the only one who knows these rules. Spend your effort there.
+
 ## The pass
 
 Go through the diff once per lens. Do not merge the lenses; you will miss things.
