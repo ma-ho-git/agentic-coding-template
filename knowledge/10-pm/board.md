@@ -8,12 +8,15 @@ kanban-plugin: board
 
 ## Ready
 
+- [ ] [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
+
 ## Doing
 
 ## Review
 
 ## Done
 
+- [x] [[T-0051 Überfällige Wissensnotizen prüfen]]
 - [x] [[T-0050 Regelsatz für ruff festschreiben]]
 - [x] [[T-0049 Starre Hooks geschlossen versagen lassen]]
 - [x] [[T-0048 Annahmen des Templates neu prüfen]]

@@ -4,7 +4,7 @@ type: decision
 tags: [topic/meta, topic/requirements]
 status: active
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-27
 review_after: 2027-02-20
 related: ["[[Spec-Driven-Development - was andere Projekte machen]]", "[[ADR-0002 Prüfbare Vorgaben in Hooks statt in Prosa]]", "[[Fremdlösungen]]", "[[REQ-0024 Vorhandene Lösungen werden vor dem Codieren geprüft]]"]
 ---
@@ -14,6 +14,11 @@ related: ["[[Spec-Driven-Development - was andere Projekte machen]]", "[[ADR-000
 ## Status
 
 angenommen
+
+> **Zur Überprüfung fällig seit 2026-12-27:** Die erste Bedingung unter „Revidieren wenn“ ist erfüllt. Zu
+> Spec Kit gibt es Erweiterungen mit maschineller Durchsetzung, siehe
+> [[Spec-Driven-Development - was andere Projekte machen]]. Bis zur Entscheidung in
+> [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]] gilt der ADR weiter
 
 > **Nachträglich festgehalten.** Die Entscheidung fiel faktisch beim Aufbau des Templates;
 > die Pflicht, sie als ADR zu führen, entstand erst mit

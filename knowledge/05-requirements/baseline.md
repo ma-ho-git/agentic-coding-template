@@ -6,8 +6,8 @@ tags: [topic/requirements]
 status: active
 baseline_status: vereinbart
 created: 2026-08-19
-updated: 2026-12-26
-review_after: 2026-11-20
+updated: 2026-12-27
+review_after: 2027-03-27
 related: ["[[ADR-0005 Anforderungen als Pflicht vor dem Code]]", "[[ADR-0007 Projektzuschnitt skaliert nur die Dokumentation]]", "[[Projektvision]]", "[[00-index]]"]
 ---
 
@@ -98,6 +98,8 @@ Bei einer späteren Änderung: neue Begründung hier ergänzen, die alte stehen 
 - [[REQ-0008 Contract-Kommentar macht den Wirkungsradius lesbar]]
 - [[REQ-0018 Das Template hält seine eigenen Vorgaben ein]]
 - [[REQ-0020 Für unerfahrene Anwender nutzbar]]
+- [[REQ-0023 Fehler- und Ausfallverhalten wird bewusst entschieden]]
+- [[REQ-0026 Anpassbarkeit ohne Umschreiben der Regeln]]
 
 #### Qualitätsmerkmale im Einzelnen
 
@@ -122,11 +124,12 @@ Einzeldurchgang der Qualitätsmerkmale; unter der einen Frage „wie gut, wie sc
 bedienbar" fiel es nicht auf. Ergänzt und am selben Tag bestätigt als
 [[REQ-0026 Anpassbarkeit ohne Umschreiben der Regeln]].
 
-Der **Nachweis** steht noch aus: Die Anpassungsstellen existieren, vorgeführt wurde keine.
-Das holt [[T-0033 Anpassbarkeit nachweisen]] nach. Die Anforderung bleibt bis dahin
-`vereinbart`, nicht `umgesetzt` — für das Startgate genügt das, denn das Gate fragt nach dem
-vereinbarten Rahmen, nicht nach erbrachten Nachweisen.
-- [[REQ-0023 Fehler- und Ausfallverhalten wird bewusst entschieden]]
+Der **Nachweis** ist erbracht: [[T-0033 Anpassbarkeit nachweisen]] hat die Anpassungsstellen
+vorgeführt, die Anforderung ist `umgesetzt`.
+
+> Korrigiert am 2026-12-27: Der Nachweis stand hier noch als offen. REQ-0023 war ans Ende
+> dieses Abschnitts verrutscht, REQ-0026 fehlte in der Liste oben. Am vereinbarten Rahmen
+> ändert das nichts.
 
 ## Detailanforderungen
 

@@ -4,8 +4,8 @@ type: decision
 tags: [topic/agents, stack/cowork]
 status: active
 created: 2026-08-19
-updated: 2026-08-19
-review_after: 2026-11-19
+updated: 2026-12-27
+review_after: 2027-03-27
 related: ["[[Cowork liest die Repo-Konfiguration nicht]]", "[[T-0005 Cowork-Onboarding-Paket]]"]
 ---
 
@@ -45,6 +45,9 @@ Leichtes Paket, nach Absprache mit dem Nutzer:
 - Deshalb gehört Codearbeit nach Claude Code, Cowork übernimmt Recherche und Dokumente
 - Jeder Nutzer muss die Einrichtung einmal manuell durchführen
 - Bei Regeländerungen müssen die Cowork-Artefakte nachgezogen werden — Gefahr des Auseinanderlaufens
+
+> Geprüft am 2026-12-27, Entscheidung trägt weiter: Cowork lädt nach wie vor nur Skills aus dem
+> claude.ai-Konto, siehe [[Cowork liest die Repo-Konfiguration nicht]]
 
 ## Revidieren wenn
 

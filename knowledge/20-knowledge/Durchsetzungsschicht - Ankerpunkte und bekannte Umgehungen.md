@@ -5,7 +5,7 @@ tags: [topic/agents, stack/claude-code]
 status: active
 created: 2026-08-20
 updated: 2026-12-27
-review_after: 2026-11-20
+review_after: 2027-03-27
 related: ["[[ADR-0012 Durchsetzung an drei Ankerpunkten]]", "[[ADR-0006 Zwei Klassen von Leitplanken]]", "[[00-index]]"]
 ---
 
@@ -27,7 +27,9 @@ Durchsetzung „vereinfacht".
   Überspring-Schalter mitgeben kann.
 - **Die dokumentierte Standard-Umgehung ist der Überspring-Schalter beim Commit** (lang und
   kurz). git_guard verweigert beide für den Agenten, ebenso das Umbiegen des Hook-Pfads.
-- **Deny-Regeln schützen die Hook-Dateien selbst nicht zuverlässig** (Issue #11226).
+- **Deny-Regeln schützen die Hook-Dateien selbst nicht zuverlässig.** Laut Doku gelten sie für die
+  Dateiwerkzeuge und für erkannte Shell-Befehle (`sed`, `tee`, Umleitungen), nicht aber für ein
+  Python- oder Node-Skript, das die Datei selbst öffnet. Dagegen hilft nur die Sandbox.
   Konsequenz hier: nicht verhindern, sondern laut machen — CI warnt je geänderter
   Enforcement-Datei.
 - **Vor dem Aufruf versagen die Hooks geschlossen, danach offen** (seit 2026-12-27,
@@ -35,6 +37,8 @@ Durchsetzung „vereinfacht".
   abstürzen, fehlen oder zu lange brauchen. Die Prüfungen nach dem Schreiben versagen weiter
   offen, dort fangen Commit und CI den Rest. Claude Code vor v2.1.295 kennt `onFailure` nicht:
   Dort bleiben fehlender Interpreter und Zeitüberschreitung offen
+  > Korrigiert am 2026-12-27: Als Grund stand hier nur Issue #11226 (Deny-Regeln greifen bei
+  > Edit/Write nicht). Die Doku beschreibt die Lücke heute enger, die Folgerung bleibt gleich
 - **Der Nachweis bleibt nötig:** `check_armed.py` feuert jede Leitplanke mit einem
   Kanarienvogel und erwartet ARMED — `/bootstrap` protokolliert das im Manifest.
 - **Manche Cloud-Sitzungen laden gar keine Hooks** (Stand 2026-12-27): solche mit mehreren
@@ -60,9 +64,9 @@ Durchsetzung „vereinfacht".
 
 | Anker | Sieht | Sieht nicht |
 | --- | --- | --- |
-| Tool-Aufruf (Hooks) | Write/Edit des Agenten | Bash-Schreibvorgänge, fremde Editoren |
+| Tool-Aufruf (Hooks) | Write/Edit des Agenten | Bash-Schreibvorgänge, fremde Editoren, Sitzungen ohne Hooks |
 | Commit (pre-commit) | jede gestagte Änderung, egal woher | nie Committetes; entfernten Hook |
-| CI (jeder Push) | alles, was die Maschine verlässt | was nie gepusht wird |
+| CI (jeder Push) | alles, was die Maschine verlässt; zusätzlich `ruff` | was nie gepusht wird |
 
 Garantie der drei zusammen: Ein Verstoß kommt nicht leise weit. Nicht mehr — und das steht
 so auch in `.claude/rules/guardrails.md`.
@@ -72,7 +76,9 @@ so auch in `.claude/rules/guardrails.md`.
 Recherche vom 2026-08-20; Suchzusammenfassungen, Seitenabrufe vom Egress-Proxy blockiert:
 
 - Hooks-Referenz (Matcher je Tool) — https://code.claude.com/docs/en/hooks-guide
-- Deny-Regeln schützen Hook-Dateien nicht — https://github.com/anthropics/claude-code/issues/11226
+- Reichweite der Deny-Regeln — https://code.claude.com/docs/en/permissions, abgerufen 2026-12-27
+- Ursprünglicher Bericht — https://github.com/anthropics/claude-code/issues/11226 (geschlossen;
+  am 2026-12-27 nur über die Websuche einsehbar)
 - Agenten und der Überspring-Schalter, Schichtenmodell mit CI-Rückhalt —
   https://pydevtools.com/handbook/how-to/how-to-stop-ai-agents-from-bypassing-pre-commit-hooks/
 - Pre-commit vs. CI, was wohin gehört — https://tildalice.io/pre-commit-hooks-vs-ci-when-to-skip-local-checks/

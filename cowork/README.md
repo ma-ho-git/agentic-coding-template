@@ -12,7 +12,8 @@ than a plugin.
 **1. Create a Cowork project for this repository**
 
 Give it the repository folder as its context folder, so Cowork can read the rules and the
-knowledge base directly from disk.
+knowledge base directly from disk. Use the Desktop app: the project itself lives in your
+claude.ai account, but its folder stays on your computer.
 
 **2. Paste the project instructions**
 

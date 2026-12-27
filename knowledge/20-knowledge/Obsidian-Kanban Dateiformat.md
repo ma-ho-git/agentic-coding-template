@@ -4,8 +4,8 @@ type: knowledge
 tags: [topic/meta, stack/obsidian]
 status: active
 created: 2026-08-19
-updated: 2026-08-19
-review_after: 2026-11-19
+updated: 2026-12-27
+review_after: 2027-01-27
 related: ["[[ADR-0003 Kanban-Board mit Wikilink-Karten]]", "[[Konventionen der Wissensdatenbank]]", "[[00-index]]"]
 ---
 
@@ -52,7 +52,8 @@ kanban-plugin: board
 
 ## Plugin-Name in Obsidian
 
-- Community-Plugin **"Kanban"** von mgmeyers
+- Community-Plugin **"Kanban"**, im Verzeichnis geführt unter „Obsidian Community Archive“
+  (ursprünglich von mgmeyers), Version 2.0.51
 - Installation: Einstellungen → Community-Plugins → Durchsuchen → "Kanban"
 - **Optional.** Kein Code im Repo hängt am Plugin — siehe nächster Abschnitt.
 
@@ -78,17 +79,27 @@ kanban-plugin: board
   `mgmeyers/obsidian-kanban` und `obsidian-community/obsidian-kanban` leiten beide dorthin
   um — die alte Angabe „Fortführung als `obsidian-community/…`" war falsch.
 - Nicht formal archiviert (`archived: false`), aber Organisationsname ist `community-archive`
-- Letzter Push **2026-03-06**, 599 offene Issues, 4476 Sterne
+- Stand 2026-08-19: letzter Push **2026-03-06**, 599 offene Issues, 4476 Sterne
+  > Nicht verifizierbar am 2026-12-27: Die GitHub-API ist aus dieser Sitzung nur für das eigene Repo
+  > offen. Format, Repo und Maintainer-Suche sind bestätigt
 - README: „The Kanban plugin is looking for new maintainers"
 - Risiko trotzdem gering: das Board bleibt ohne Plugin normales, lesbares Markdown
 
-## Aktivere Alternative (beobachten, nicht umgestellt)
+## Alternativen (beobachten, nicht umgestellt)
 
-- `xiwcx/obsidian-bases-kanban` — „Kanban Bases View", MIT, letzter Push 2026-06-26
+**Eingebaut:** Obsidian hat ab 1.14 eine eigene Kanban-Ansicht in Bases. Sie gruppiert nach einem
+Feld wie `status:` und braucht kein Plugin. Das ist seit 2026-12-27 der naheliegendere Weg, falls
+umgestellt wird.
+
+> Ergänzt am 2026-12-27: Die eingebaute Ansicht fehlte hier
+
+**Plugin:**
+
+- `xiwcx/obsidian-bases-kanban` — „Kanban Bases View", MIT, Version 0.12.0, braucht Obsidian ab 1.10.2
 - Baut auf Obsidian *Bases* auf, gruppiert Notizen nach einer Property
 - Würde Lanes direkt aus dem `status:`-Feld der Task-Dateien bilden → **keine `board.md`
   mehr nötig**, Divergenzproblem an der Wurzel gelöst
-- Dagegen: deutlich kleineres Projekt (139 Sterne), und es wäre ein Umbau von
+- Dagegen: deutlich kleineres Projekt (139 Sterne im August), und es wäre ein Umbau von
   [[ADR-0003 Kanban-Board mit Wikilink-Karten]], `session_brief.py` und `/board-sync`
 
 ## Quellen
@@ -96,4 +107,5 @@ kanban-plugin: board
 - `src/parsers/formats/list.ts` in https://github.com/community-archive/obsidian-kanban — abgerufen 2026-08-19
 - GitHub-Such-API, Query `obsidian-kanban in:name` (Felder `full_name`, `archived`,
   `pushed_at`, `open_issues_count`) — abgerufen 2026-08-19
-- https://github.com/xiwcx/obsidian-bases-kanban — abgerufen 2026-08-19
+- https://github.com/xiwcx/obsidian-bases-kanban — README und `manifest.json`, abgerufen 2026-12-27
+- `en/Bases/Views.md` in https://github.com/obsidianmd/obsidian-help — abgerufen 2026-12-27

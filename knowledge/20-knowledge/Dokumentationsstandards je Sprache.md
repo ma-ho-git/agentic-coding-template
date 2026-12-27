@@ -4,8 +4,8 @@ type: knowledge
 tags: [topic/meta, stack/python, stack/typescript]
 status: active
 created: 2026-08-19
-updated: 2026-08-19
-review_after: 2026-11-19
+updated: 2026-12-27
+review_after: 2027-03-27
 related: ["[[Konventionen der Wissensdatenbank]]", "[[T-0004 Stack-Profile und Doku-Schema]]", "[[00-index]]"]
 ---
 
@@ -28,13 +28,16 @@ und anwenden. Diese Notiz hält den Stand fest — samt der Einschränkung, wie 
 
 | Sprache | Standard | Warum | Werkzeug |
 | --- | --- | --- | --- |
-| Python | Google-Style-Docstrings | am besten lesbar ohne Rendering, breit unterstützt | Sphinx + napoleon, pydocstyle |
+| Python | Google-Style-Docstrings | am besten lesbar ohne Rendering, breit unterstützt | Sphinx + napoleon, `ruff` mit Regelsatz `D` |
 | TypeScript | TSDoc | von Microsoft spezifiziert, TypeScript-spezifisch statt JSDoc-Erbe | TypeDoc, `eslint-plugin-tsdoc` |
 | JavaScript | JSDoc | de facto Standard, Typinformation im Kommentar | JSDoc, TypeDoc |
 | Go | Doc Comments nach `go doc` | von der Toolchain vorgegeben, keine echte Alternative | `go doc`, pkg.go.dev |
 | Rust | `///` Doc-Comments mit Markdown | von `rustdoc` vorgegeben, Beispiele werden getestet | `cargo doc` |
 | Java | Javadoc | seit jeher Standard | `javadoc` |
 | C# | XML-Dokumentationskommentare | vom Compiler unterstützt | DocFX |
+
+> Korrigiert am 2026-12-27: Für Python stand hier `pydocstyle`. Das Projekt ist offiziell
+> eingestellt und verweist selbst auf `ruff`. Hier läuft `ruff` bereits in der CI (`ruff.toml`)
 
 ## Python: die drei Kandidaten
 
@@ -53,6 +56,8 @@ Schema: `.claude/rules/contracts.md`.
 
 ## Quellen
 
-- https://tsdoc.org/ — abgerufen 2026-08-19
+- https://github.com/PyCQA/pydocstyle — Hinweis auf die Einstellung im README, abgerufen 2026-12-27
+- https://registry.npmjs.org/eslint-plugin-tsdoc — 0.5.4 vom 2026-09-29, wird gepflegt
+- https://tsdoc.org/ — abgerufen 2026-08-19; am 2026-12-27 nur über die Websuche bestätigt, Host gesperrt
 - https://typedoc.org/documents/Doc_Comments.TSDoc_Support.html — abgerufen 2026-08-19
 - Vergleichsartikel zu Python-Docstring-Stilen (Real Python u. a.) — abgerufen 2026-08-19, ohne Datenbasis

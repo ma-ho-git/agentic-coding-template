@@ -8,10 +8,10 @@ stufe:
 quelle: Marcus (Auftraggeber), Ergänzung vom 2026-08-20
 nachweis: review
 status: vereinbart
-tasks: ["[[T-0027 Bestehende Lösungen vor dem Codieren prüfen]]", "[[T-0028 Startgate verlangt die Fremdlösungs-Entscheidung]]"]
+tasks: ["[[T-0027 Bestehende Lösungen vor dem Codieren prüfen]]", "[[T-0028 Startgate verlangt die Fremdlösungs-Entscheidung]]", "[[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]"]
 tags: [topic/requirements, topic/meta]
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-27
 review_after: 2027-02-20
 related: ["[[REQ-0017 Anforderungserhebung vor der Entwicklung]]", "[[REQ-0025 Übernommene Fremdkomponenten sind rechtlich geklärt]]", "[[Rahmen und Startgate]]"]
 ---

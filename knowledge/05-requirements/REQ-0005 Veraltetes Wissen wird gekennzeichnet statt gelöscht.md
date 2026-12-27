@@ -8,10 +8,10 @@ stufe:
 quelle: Marcus (Auftraggeber), Projektvorgabe vom 2026-08-19
 nachweis: review
 status: vereinbart
-tasks: ["[[T-0003 Wissensdatenbank aufsetzen]]"]
+tasks: ["[[T-0003 Wissensdatenbank aufsetzen]]", "[[T-0051 Überfällige Wissensnotizen prüfen]]"]
 tags: [topic/requirements, topic/meta]
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-27
 review_after: 2027-08-20
 related: ["[[Rahmen und Startgate]]"]
 ---

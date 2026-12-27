@@ -4,8 +4,8 @@ type: troubleshooting
 tags: [topic/meta, stack/github, stack/claude-code]
 status: active
 created: 2026-08-19
-updated: 2026-12-26
-review_after: 2026-11-19
+updated: 2026-12-27
+review_after: 2027-03-27
 occurrences: 1
 error_text: ["access denied by the git proxy", "GitHub access to this repository is not enabled for this session"]
 related: ["[[T-0008 Schreibzugriff auf das GitHub-Repo]]", "[[00-index]]"]
@@ -41,7 +41,10 @@ Nicht fehlende Anmeldedaten, sondern **fehlende Autorisierung**.
 
 Die Session enthält kein echtes GitHub-Token. Ein vorgeschalteter Proxy injiziert Credentials
 zur Laufzeit, aber nur für Repositories, die der Session ausdrücklich zugeordnet sind.
-Öffentliches Lesen umgeht den Proxy-Check, Schreiben nicht.
+Klonen öffentlicher Repos und `raw.githubusercontent.com` gehen ohne Freigabe. Push, GitHub-API und
+Archiv-Downloads (`/archive/`, `codeload.github.com`) brauchen sie auch bei öffentlichen Repos.
+
+> Korrigiert am 2026-12-27: Hier stand, öffentliches Lesen gehe immer. Für API und Archive gilt das nicht
 
 ## Lösung
 
@@ -50,7 +53,13 @@ zur Laufzeit, aber nur für Repositories, die der Session ausdrücklich zugeordn
    - oder in der Claude Code CLI `/web-setup` ausführen (synchronisiert den lokalen `gh`-Token)
 2. Das Repository der Session bzw. dem Projekt als **Source** hinzufügen
    (Oberfläche: „+" → GitHub → Repo wählen oder URL einfügen)
+   Oder den Agenten bitten, es mit `add_repo` zur laufenden Sitzung hinzuzufügen. **Nebenwirkung:** Danach
+   laden die Hooks aus `.claude/settings.json` nicht mehr, siehe
+   [[Durchsetzungsschicht - Ankerpunkte und bekannte Umgehungen]]. Neue Sitzung mit nur diesem Repo ist besser
 3. Push erneut versuchen
+
+Nur lesen wollen? Dann ist keine Freigabe nötig: `git clone` oder die Datei über
+`raw.githubusercontent.com` holen.
 
 Rückfallweg ohne Freigabe: Dateien aus der Session herunterladen und lokal pushen.
 
@@ -69,4 +78,6 @@ Rückfallweg ohne Freigabe: Dateien aus der Session herunterladen und lokal push
 
 ## Quellen
 
-- https://code.claude.com/docs/en/claude-code-on-the-web — Abschnitt "GitHub authentication options", abgerufen 2026-08-19
+- https://code.claude.com/docs/en/claude-code-on-the-web — Abschnitt "GitHub authentication options", abgerufen 2026-12-27
+- https://code.claude.com/docs/en/cloud-environments — Abschnitte "GitHub proxy" und "What carries over from
+  your setup", abgerufen 2026-12-27

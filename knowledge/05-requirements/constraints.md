@@ -5,8 +5,8 @@ type: knowledge
 tags: [topic/requirements]
 status: active
 created: 2026-08-19
-updated: 2026-08-20
-review_after: 2026-11-20
+updated: 2026-12-27
+review_after: 2027-03-27
 related: ["[[Rahmen und Startgate]]", "[[Projektvision]]", "[[00-index]]"]
 ---
 
@@ -29,8 +29,10 @@ Randbedingung sagt, was ohnehin feststeht.
 - **Claude Cowork liest die Repo-Konfiguration nicht.** Alles, was dort gelten soll, muss
   über `cowork/` separat zugestellt werden — siehe
   [[Cowork liest die Repo-Konfiguration nicht]].
-- Werkzeuge laufen mit **Python 3 aus der Standardbibliothek**, ohne Laufzeitabhängigkeiten.
+- Hooks und Werkzeuge laufen ab **Python 3.9 mit der Standardbibliothek**, ohne
+  Laufzeitabhängigkeiten. 3.9 ist die Fassung, die macOS mitbringt.
   Ein Template, dessen Prüfungen erst nach einer Installation laufen, prüft beim Erstlauf gar nichts.
+  > Korrigiert am 2026-12-27: Die Mindestfassung fehlte, hier stand nur „Python 3“
 - Die Wissensdatenbank ist **reines Markdown** und bleibt ohne Obsidian und ohne Plugin
   lesbar.
 
@@ -44,6 +46,7 @@ Randbedingung sagt, was ohnehin feststeht.
 ## Rechtlich
 
 - Öffentliches GitHub-Repository, daher muss die Lizenz vor Veröffentlichung stehen.
+  Erfüllt: MIT, siehe `LICENSE`.
 - Eingesetzte Bausteine müssen mit einer permissiven Lizenz vereinbar sein.
 - Das Kanban-Plugin ist GPL-3.0 — es wird **nicht** mitgeliefert, sondern nur sein
   Dateiformat genutzt. Damit entsteht keine Lizenzbindung.
