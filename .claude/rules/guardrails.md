@@ -142,8 +142,8 @@ The known bypasses, written down instead of wished away:
   `.claude/settings.json`. The rules still load, so it looks normal. Only commit and CI hold
   there. The sign: no "Project state" brief at session start.
 - **A broken hook refuses, but only before a tool call.** `git_guard.py`, `check_gate.py` and
-  `check_secret_files.py` fail closed (`ADR-0015`): a crash or unreadable input is refused by the script itself, a
-  missing interpreter or a timeout by `"onFailure": "block"`. Two gaps remain: Claude Code
+  `check_secret_files.py` fail closed (`ADR-0015`): a crash or unreadable input is refused by
+  the script itself, a missing interpreter or a timeout by `"onFailure": "block"`. Two gaps remain: Claude Code
   before v2.1.295 ignores `onFailure`, and the PostToolUse checks still fail open - the write
   has already happened, commit and CI catch it. `/bootstrap` therefore proves the hooks fire
   (`tools/check_armed.py` - every guardrail answers a canary with its refusal) instead of

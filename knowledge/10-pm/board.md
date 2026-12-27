@@ -9,12 +9,13 @@ kanban-plugin: board
 ## Ready
 
 - [ ] [[T-0055 Regelprüfung vor dem Ende einer Antwort]]
+- [ ] [[T-0056 Commit-Prüfung liest die vorgemerkte Fassung]]
 
 ## Doing
 
-- [ ] [[T-0054 Geheimnisdateien am Namen erkennen]]
-
 ## Review
+
+- [ ] [[T-0054 Geheimnisdateien am Namen erkennen]]
 
 ## Done
 

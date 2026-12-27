@@ -18,21 +18,22 @@ jobs:
         with:
           python-version: "3.11"
 
-      # The pushed or proposed range; fall back to the last commit when the
-      # previous ref is unreachable (new branch, force-push, first commit).
+      # The pushed or proposed range. Names reach the shell as variables only:
+      # a branch name is chosen by whoever pushes.
       - name: Determine commit range
         id: range
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch -q origin "${{ github.event.pull_request.base.ref }}"
-            echo "spec=origin/${{ github.event.pull_request.base.ref }}...HEAD" >> "$GITHUB_OUTPUT"
-          elif git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
-            echo "spec=${{ github.event.before }}..HEAD" >> "$GITHUB_OUTPUT"
-          elif git rev-parse -q --verify HEAD~1 >/dev/null 2>&1; then
-            echo "spec=HEAD~1..HEAD" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            git fetch -q origin "$BASE"
+            spec="origin/$BASE...HEAD"
           else
-            echo "spec=--all" >> "$GITHUB_OUTPUT"
+            spec=$(python3 tools/ci_range.py "$BEFORE" "$GITHUB_REF_NAME" "$DEFAULT_BRANCH")
           fi
+          echo "spec=$spec" >> "$GITHUB_OUTPUT"
 
       # Same command as the local pre-commit choke point - no separate rule set.
       - name: Run every rule check over the range
@@ -52,7 +53,7 @@ jobs:
           fi
           changed=$(git diff --name-only "${{ steps.range.outputs.spec }}" -- \
             .claude/hooks .claude/settings.json .claude/rules/guardrails.md \
-            tools/check_all.py tools/install_hooks.py tools/ci_check.py \
+            tools/check_all.py tools/install_hooks.py tools/ci_check.py tools/ci_range.py \
             ruff.toml .github/workflows)
           if [ -n "$changed" ]; then
             echo "::warning title=Guardrail change::Enforcement files changed in this range - review them deliberately."

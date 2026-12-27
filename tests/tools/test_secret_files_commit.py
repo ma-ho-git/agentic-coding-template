@@ -98,3 +98,44 @@ def test_exception_with_reason_holds_at_commit_too(repo):
     (repo / "ca.pem").write_text("x\n")
     git(repo, "add", "-A")
     assert not refuses(repo, "--staged")
+
+
+def commit(root, message):
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", message)
+
+
+def test_link_replaced_by_a_secret_file_is_refused(repo):
+    """Git reports this as a type change, not as a modification."""
+    (repo / ".env.example").write_text("DB_LOGIN=\n")
+    os.symlink(".env.example", repo / ".env")
+    commit(repo, "link")
+    (repo / ".env").unlink()
+    (repo / ".env").write_text(UNKNOWN_PATTERN)
+    git(repo, "add", "-A")
+    assert refuses(repo, "--staged")
+    git(repo, "commit", "-qm", "leak")
+    assert refuses(repo, "--range", "HEAD~1..HEAD")
+
+
+def test_content_is_not_printed_through_a_link(repo):
+    line = "AKIA" + "QZMJ3K7WPBXR2LDV"
+    (repo / ".env").write_text(line + "\n")
+    os.symlink(".env", repo / "notes.txt")
+    git(repo, "add", "-A")
+    assert line not in check(repo, "--staged")[1]
+
+
+def test_message_says_what_to_do_after_a_push(repo):
+    (repo / ".env").write_text(UNKNOWN_PATTERN)
+    git(repo, "add", "-A")
+    assert "replace the secret" in check(repo, "--staged")[1]
+
+
+@pytest.mark.parametrize("arguments", [("--range", "nowhere..HEAD"), ("--staged",), ("--all",)])
+def test_failing_git_is_not_an_empty_change(arguments, repo, tmp_path_factory):
+    """Nothing collected must not read as nothing found."""
+    place = repo if arguments[0] == "--range" else tmp_path_factory.mktemp("no_repository")
+    code, output = check(place, *arguments)
+    assert code == 1
+    assert "git" in output and "not checked" in output

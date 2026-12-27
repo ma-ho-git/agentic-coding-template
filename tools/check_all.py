@@ -2,15 +2,15 @@
 # provides:   one command running every rule check over a set of changed files;
 #             modes --staged | --range A..B | --all | explicit paths; exit 1 on failure
 # depends-on: tools/ci_check.py#check_file, .claude/hooks/check_gate.py,
-#             .claude/hooks/check_secret_files.py#is_refused,
-#             .claude/hooks/_common.py#is_code, .claude/hooks/_common.py#load_config,
+#             .claude/hooks/check_secret_files.py#is_refused, #WAY_FORWARD,
+#             .claude/hooks/_common.py#is_code, #load_config, #RIGID, #FLEXIBLE,
 #             tools/check_vault.py, tools/check_traceability.py, tools/check_licenses.py
 # consumers:  .git/hooks/pre-commit (written by tools/install_hooks.py),
 #             .github/workflows/rules.yml
 # invariants: read-only; blocking failures come only from rigid checks and the gate;
-#             the missing-tests hint never fails the run; a git error yields an empty
-#             file set, never a crash; a file refused by name is never opened, so its
-#             content cannot reach a log
+#             the missing-tests hint never fails the run; a git error ends the run
+#             with exit 1, nothing collected never reads as nothing found; the per-file
+#             checks open neither links nor files refused by name, CI logs may be public
 # updated:    2026-12-27
 
 #!/usr/bin/env python3
@@ -39,13 +39,18 @@ from check_secret_files import WAY_FORWARD, is_refused
 REPO_CHECKS = ("check_vault.py", "check_traceability.py", "check_licenses.py")
 TEST_DIRS = ("tests", "__tests__", "spec")
 TEST_MARKERS = ("test_", "_test.", ".test.", ".spec.")
+CHANGED = "--diff-filter=ACMRT"     # all but deletions; T: a link became a file
 USAGE = "usage: check_all.py --staged | --range A..B | --all | <file> ..."
 
 
 def run_git(arguments):
-    """Stdout of a git command; empty on failure - a missing ref is not a crash."""
+    """Stdout of a git command; a failure ends the run, the changes are unknown."""
     result = subprocess.run(["git"] + arguments, capture_output=True, text=True, check=False)
-    return result.stdout if result.returncode == 0 else ""
+    if result.returncode != 0:
+        print("{0} git failed, so the changes were not checked:\n{1}"
+              .format(RIGID, result.stderr.strip()), file=sys.stderr)
+        sys.exit(1)
+    return result.stdout
 
 
 def null_separated(raw):
@@ -56,13 +61,13 @@ def null_separated(raw):
 def staged_paths():
     """Files the pending commit would introduce or change."""
     return null_separated(run_git(
-        ["diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"]))
+        ["diff", "--cached", "--name-only", "-z", CHANGED]))
 
 
 def range_paths(range_spec):
     """Files changed inside a commit range, e.g. what one push moved."""
     return null_separated(run_git(
-        ["diff", "--name-only", "-z", "--diff-filter=ACMR", range_spec]))
+        ["diff", "--name-only", "-z", CHANGED, range_spec]))
 
 
 def collect(arguments):
@@ -153,7 +158,8 @@ def main():
     # before the isfile filter: a staged file may be gone from disk and still be committed
     secret_files = [path for path in collected if is_refused(path)]
     report_secret_files(secret_files)
-    paths = [path for path in collected if os.path.isfile(path) and path not in secret_files]
+    paths = [path for path in collected
+             if os.path.isfile(path) and not os.path.islink(path) and path not in secret_files]
     failures = sum(ci_check.check_file(path) for path in paths)
     gate = gate_failures(paths)
     for line in gate:

@@ -151,7 +151,7 @@ Die Agenten arbeiten, entscheiden aber nicht. Das bleibt bei dir:
 | `knowledge/` | Obsidian-Vault, deutschsprachig |
 | `stacks/` | Stack-Profile (Python, TypeScript, Vorlage) |
 | `cowork/` | Einrichtung für Claude Cowork |
-| `tools/` | Prüfskripte: `check_all.py` (führt alle aus), `check_vault.py`, `check_traceability.py`, `check_licenses.py`, `check_placeholders.py`, `check_armed.py`, `handover.py`, `install_hooks.py`; dazu `task_context.py`, das vorhandenes Wissen zu einer Aufgabe auflistet |
+| `tools/` | Prüfskripte: `check_all.py` (führt alle aus), `check_vault.py`, `check_traceability.py`, `check_licenses.py`, `check_placeholders.py`, `check_armed.py`, `handover.py`, `install_hooks.py`, `ci_range.py` (nur für die CI); dazu `task_context.py`, das vorhandenes Wissen zu einer Aufgabe auflistet |
 | `licenses/` | Lizenztexte übernommener Fremdkomponenten (hier leer, siehe unten) |
 | `tests/` | Tests für die Hooks und Tools selbst |
 | `.github/workflows/` | CI: prüft Pull Requests mit denselben Skripten wie die Hooks |

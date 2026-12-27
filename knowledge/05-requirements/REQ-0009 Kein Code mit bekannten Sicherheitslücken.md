@@ -8,10 +8,10 @@ stufe:
 quelle: Marcus (Auftraggeber), Projektvorgabe vom 2026-08-19 — "[[Szenario]]"
 nachweis: test
 status: vereinbart
-tasks: ["[[T-0001 Agentenregeln und Repo-Grundgerüst]]", "[[T-0002 Hooks zur Durchsetzung der Vorgaben]]"]
+tasks: ["[[T-0001 Agentenregeln und Repo-Grundgerüst]]", "[[T-0002 Hooks zur Durchsetzung der Vorgaben]]", "[[T-0056 Commit-Prüfung liest die vorgemerkte Fassung]]"]
 tags: [topic/requirements, topic/meta]
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-27
 review_after: 2027-08-20
 related: ["[[Rahmen und Startgate]]"]
 ---

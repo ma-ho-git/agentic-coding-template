@@ -35,13 +35,15 @@ WAY_FORWARD = (
     "Instead:\n"
     "  1. keep the variable names, without values, in .env.example\n"
     "  2. the user creates the real file on their machine, outside of git\n\n"
+    "Already pushed? Then others may have it: replace the secret, deleting is not enough.\n"
     "If it holds no secret, like a public test certificate, the user can allow it:\n"
     'secret_file_exceptions in .claude/hooks/config.json, "path": "reason".'
 )
 
 
 def has_secret_name(path):
-    name = os.path.basename(os.path.normpath(path)).lower()
+    """Judged by the last part; Windows drops trailing dots and blanks when writing."""
+    name = os.path.basename(os.path.normpath(path)).lower().rstrip(". ")
     is_secret = any(fnmatchcase(name, pattern) for pattern in SECRET_NAMES)
     return is_secret and name not in TEMPLATE_NAMES
 
@@ -65,19 +67,20 @@ def is_refused(rel_path):
     return is_outside or not matches_any(posix, excepted_globs())
 
 
-def touched_paths(path):
-    """The path, and for a link also the file a write would really change."""
-    paths = [relative(path)]
-    if os.path.islink(path):
-        paths.append(os.path.relpath(os.path.realpath(path), os.path.realpath(project_dir())))
-    return paths
+def real_path(path):
+    """Relative path of the file a write really changes, links in it resolved."""
+    try:
+        return os.path.relpath(os.path.realpath(path), os.path.realpath(project_dir()))
+    except ValueError:      # another drive on Windows: no relative path, and outside anyway
+        return os.path.realpath(path)
 
 
 def main():
     event = parse_event()
     required_input(event, "file_path")
     path = target_path(event)
-    refused = [touched for touched in touched_paths(path) if is_refused(touched)] if path else []
+    touched = (relative(path), real_path(path)) if path else ()
+    refused = list(filter(is_refused, touched))
     if refused:
         deny("SECRET FILE: {0} holds secrets, judging by its name.\n\n{1}"
              .format(refused[0].replace(os.sep, "/"), WAY_FORWARD))

@@ -8,7 +8,7 @@ import json
 import os
 
 import pytest
-from hook_runner import run_hook
+from hook_runner import REPO_ROOT, run_hook
 
 SECRET_NAMES = [
     ".env", ".env.local", ".env.production", "id_rsa", "id_ed25519", "id_ecdsa",
@@ -42,7 +42,9 @@ def except_files(root, exceptions):
 
 @pytest.mark.parametrize("name", SECRET_NAMES)
 def test_refuses_secret_file(name, tmp_path):
-    for path in (name, "deploy/prod/" + name, name.upper(), str(tmp_path / name)):
+    # Windows drops a trailing dot or blank when it creates the file
+    for path in (name, "deploy/prod/" + name, name.upper(), str(tmp_path / name),
+                 name + ".", name + " "):
         assert "[RIGID]" in verdict(path, tmp_path), path
 
 
@@ -107,5 +109,33 @@ def test_unusable_config_opens_nothing_and_locks_nothing(text, tmp_path):
     assert verdict(".claude/hooks/config.json", tmp_path) == ""
 
 
-def test_shipped_config_has_no_exception():
-    assert verdict("ca.pem", None)
+def test_exception_does_not_follow_a_linked_folder_outside(tmp_path):
+    root = tmp_path / "project"
+    except_files(root, {"certs/**": "public test certificates"})
+    (tmp_path / "elsewhere").mkdir()
+    os.symlink(tmp_path / "elsewhere", root / "certs")
+    assert verdict("certs/server.key", root)
+
+
+def test_exception_holds_when_the_project_is_reached_through_a_link(tmp_path):
+    root = tmp_path / "project"
+    except_files(root, {"ca.pem": "public test certificate"})
+    os.symlink(root, tmp_path / "link")
+    assert verdict(str(tmp_path / "link" / "ca.pem"), tmp_path / "link") == ""
+
+
+def test_template_ships_without_exceptions():
+    """Only the template itself: a project made from it may add its own."""
+    with open(os.path.join(REPO_ROOT, ".claude", "hooks", "config.json"), encoding="utf-8") as file:
+        config = json.load(file)
+    if config["handover_done"]:
+        pytest.skip("not the template any more")
+    assert config["secret_file_exceptions"] == {}
+
+
+@pytest.mark.parametrize("name", ["guardrails.md", "security.md"])
+def test_rules_name_the_refusal(name):
+    with open(os.path.join(REPO_ROOT, ".claude", "rules", name), encoding="utf-8") as file:
+        text = file.read()
+    assert "`.env`" in text
+    assert "check_secret_files.py" in text or "secret_file_exceptions" in text
