@@ -1,26 +1,28 @@
 """Which shell commands destroy work or history, whatever way they are spelled.
 
-Strategy: one judge per git subcommand, each returning a reason or None. A quoted text
-with blanks may be a script for another program, so it is judged like a command of its
-own. Commit messages are the exception: they are only stored.
+Strategy: one judge per git subcommand, each returning a reason or None. A word with
+blanks may be a script for another program, so it is judged like a command of its own.
+Commit messages are the exception: git only stores them.
 """
 from __future__ import annotations
 
 import os
 import re
-from itertools import islice
+from fnmatch import fnmatchcase
+from itertools import dropwhile, islice
 
-from _shell import Scanner, Word
+from _shell import SUBSTITUTED, Scanner
 
 MAX_HEREDOC_DEPTH = 3       # deeper ones are read inline, so the work stays bounded
 MAX_PROGRAMS = 5            # `sudo -u git git push`: the first match may be an argument
-MIN_ABBREVIATION = 4        # git accepts unique prefixes of long options: --har
+MIN_ABBREVIATION = 3        # git accepts unique prefixes of long options: --h
 DEFAULT_BRANCHES = ("main", "master")
 HOOKS_KEY = "core.hookspath"
-GLOBAL_VALUES = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env")
+GLOBAL_VALUES = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env",
+                 "--attr-source")
 MESSAGE_COMMANDS = ("commit", "tag", "merge", "notes", "stash")
-MESSAGE_FLAG = re.compile(r"-[a-zA-Z]*m|--message")
-ATTACHED_MESSAGE = re.compile(r"-[aeqsv]*m.|--message=", re.S)
+MESSAGE_FLAG = re.compile(r"-[aeqsv]*m|--message")
+ATTACHED_MESSAGE = re.compile(r"-[aeqsv]*m|--message=")
 # per subcommand: short and long options followed by a value of their own
 VALUE_OPTIONS = {
     "commit": ("mFcCt", ("--message", "--file", "--author", "--date", "--template",
@@ -33,7 +35,10 @@ VALUE_OPTIONS = {
 }
 ATTACHED_VALUES = {"commit": "uS"}      # value only directly behind: -uno
 
-BLANKED = Word("-mtext", False)          # carries its value, so it swallows no neighbour
+ASSIGNMENT = re.compile(r"\w+\+?=")
+WHOLE_TREE = re.compile(r"(?:\.|:/|:\(top\)|\$PWD|\$\{PWD\})?/*(?:\.\.?/*)*\**")
+ALIAS = re.compile(r"alias\.[^=\s]+(?:=(.+))?", re.I | re.S)
+STORED_TEXT = "-mtext"      # stands in for a message; carries its value, swallows no neighbour
 
 FORCE_PUSH = "force-push rewrites published history"
 DEFAULT_PUSH = "direct push to the default branch"
@@ -85,7 +90,7 @@ class Options:
 
 
 def names_whole_tree(paths):
-    return any(os.path.normpath(path) == "." or path in (":/", ":/.") for path in paths)
+    return any(path and WHOLE_TREE.fullmatch(path) for path in paths)
 
 
 def judge_refspec(refspec):
@@ -95,7 +100,8 @@ def judge_refspec(refspec):
     if colon and target and not source:
         return "deletes a remote branch"
     branch = re.sub(r"^(?:refs/)?heads/", "", target)
-    return DEFAULT_PUSH if branch in DEFAULT_BRANCHES else None
+    is_default = any(fnmatchcase(name, branch) for name in DEFAULT_BRANCHES)
+    return DEFAULT_PUSH if is_default or refspec == ":" else None
 
 
 def judge_push(options):
@@ -169,14 +175,14 @@ def program_calls(texts, name):
 
 
 def split_subcommand(arguments):
-    """Subcommand and its arguments, past the global options: git -C dir push."""
+    """Subcommand and an iterator over its arguments, past the global options: git -C dir push."""
     remaining = iter(arguments)
     for argument in remaining:
         if argument in GLOBAL_VALUES:
             next(remaining, None)
         elif not argument.startswith("-"):
-            return argument, list(remaining)
-    return "", []
+            return argument, remaining
+    return "", remaining
 
 
 def judge_delete(arguments):
@@ -188,26 +194,24 @@ def judge_delete(arguments):
         clean = os.path.normpath(path)
         if path.startswith(("/", "~", "$HOME", "${HOME}")) or clean.split("/")[0] == "..":
             return "recursive delete outside the project"
-        if clean.split("/")[0] == ".git":
+        if clean.startswith(".") and fnmatchcase(".git", clean.split("/")[0]):
             return "deletes the repository with its whole history"
     return None
 
 
 def stores_text(words, names):
-    """True when the words call git with one of these subcommands."""
-    texts = [word.text for word in words]
-    return any(split_subcommand(call)[0] in names for call in program_calls(texts, "git"))
+    """True when git itself is the program and the subcommand is one of these."""
+    texts = dropwhile(ASSIGNMENT.match, (word.text for word in words))
+    return next(texts, "") == "git" and split_subcommand(texts)[0] in names
 
 
-def is_message(words, index):
+def is_message(previous, text):
     """True when the word sits where git expects a message."""
-    is_flagged = index > 0 and MESSAGE_FLAG.fullmatch(words[index - 1].text)
-    return bool(is_flagged or ATTACHED_MESSAGE.match(words[index].text))
+    return bool(MESSAGE_FLAG.fullmatch(previous) or ATTACHED_MESSAGE.match(text))
 
 
-def judge_words(words):
-    """Reason to refuse one simple command, words that are messages left out."""
-    texts = [word.text for word in words]
+def judge_texts(texts):
+    """Reason to refuse one simple command, given as the texts of its words."""
     for arguments in program_calls(texts, "git"):
         name, rest = split_subcommand(arguments)
         reason = JUDGES[name](Options(name, rest)) if name in JUDGES else None
@@ -224,32 +228,60 @@ def is_stored(heredoc):
         return False
     if stores_text(heredoc.words, ("commit",)):
         return True
-    is_printed = heredoc.is_last and [word.text for word in heredoc.words] == ["cat"]
-    outer = heredoc.outer
-    return (is_printed and bool(outer) and is_message(outer, len(outer) - 1)
-            and stores_text(outer, MESSAGE_COMMANDS))
+    words, outer = heredoc.words, heredoc.outer
+    is_printed = heredoc.is_last and len(words) == 1 and words[0].text == "cat"
+    return (is_printed and outer is not None and is_message(outer.previous, outer.beginning)
+            and stores_text(outer.words, MESSAGE_COMMANDS))
 
 
-def without_messages(words):
-    """The words git acts on; messages are only stored and lose their text."""
+def message_words(words):
     if not stores_text(words, MESSAGE_COMMANDS):
-        return words
-    return [BLANKED if word.quoted and is_message(words, index) else word
-            for index, word in enumerate(words)]
+        return set()
+    return {word for before, word in zip(words, words[1:]) if is_message(before.text, word.text)}
 
 
-def find_violation(command):
-    """Reason to refuse the command, None when nothing speaks against it."""
-    waiting = [(command, 0)]
-    while waiting:
-        text, depth = waiting.pop()
-        scanner = Scanner(text, has_heredocs=depth < MAX_HEREDOC_DEPTH).scan()
-        for words in map(without_messages, scanner.commands):
-            reason = judge_words(words)
-            if reason:
-                return reason
-            waiting.extend((word.text, depth) for word in words
-                           if word.quoted and re.search(r"\s", word.text))
-        waiting.extend((heredoc.body, depth + 1) for heredoc in scanner.heredocs
-                       if not is_stored(heredoc))
-    return None
+def alias_values(texts):
+    """What a git alias stands for, written as the git command it becomes."""
+    for index, text in enumerate(texts):
+        match = ALIAS.fullmatch(text)
+        if match:
+            yield "git " + (match.group(1) or " ".join(texts[index + 1:index + 2]))
+
+
+def judge_script(text, depth):
+    """(reason, scripts inside it with their depth, spans of message text)."""
+    scanner = Scanner(text, has_heredocs=depth < MAX_HEREDOC_DEPTH).scan()
+    scripts, spans = [], []
+    for words in scanner.commands:
+        messages = message_words(words)
+        texts = [STORED_TEXT if word in messages else word.text for word in words]
+        reason = judge_texts(texts)
+        if reason:
+            return reason, [], []
+        # shorter than its source, or it would be read again without end: ${a b}
+        scripts += [(inner, depth) for inner in [*texts, *alias_values(texts)]
+                    if len(inner) < len(text) and re.search(r"\s", inner)]
+        spans += [(word.start, word.end) for word in messages if SUBSTITUTED not in word.text]
+    for heredoc in scanner.heredocs:
+        if is_stored(heredoc):
+            spans.append((heredoc.start, heredoc.start + len(heredoc.body)))
+        else:
+            scripts.append((heredoc.body, depth + 1))
+    return None, scripts, spans
+
+
+def cut_spans(text, spans):
+    kept, position = [], 0
+    for start, end in sorted(spans):
+        kept.append(text[position:start])
+        position = max(position, end)
+    return " ".join(kept + [text[position:]])
+
+
+def judge_command(command):
+    """(reason or None, the command without its commit messages)."""
+    reason, waiting, spans = judge_script(command, 0)
+    while waiting and not reason:
+        reason, scripts, _spans = judge_script(*waiting.pop())
+        waiting += scripts
+    return reason, cut_spans(command, spans)

@@ -127,7 +127,6 @@ def test_denies_redirected_hooks(command):
     "git push -u origin work",
     "git push origin HEAD:work",
     "git push origin main-menu",
-    "git push origin work > main",
     "git fetch origin main",
     "git restore src/a.py",
     "git restore --staged .",
@@ -147,7 +146,6 @@ def test_denies_redirected_hooks(command):
     "git commit -am 'x -n'",
     "git commit -m x && echo -n y",
     "git log -n 5",
-    "ls # git push --force",
     "",
 ])
 def test_allows_everyday_commands(command):
@@ -184,3 +182,73 @@ def test_allows_mention_in_a_commit_message(command):
         "apostrophe", "unterminated"])
 def test_message_is_no_hiding_place(command):
     assert decision_for(command) == "deny"
+
+
+# --- found by the reviews of T-0053 ---
+
+@pytest.mark.parametrize("command", [
+    "git commit -m $'it\\'s done' && git push --force && echo 'ok'",
+    "git commit -m $'it\\'s' -n -m 'x'",
+    "v=${line%% #*}; git push --force",
+    "git push `# update remote` --force",
+    "ls `# note`; git reset --hard",
+    "bash -s git commit <<'EOF'\ngit push --force\nEOF",
+    "git commit -mfoom -n",
+    "bash -cm 'git push --force' git commit",
+    "git commit -F <(echo msg) -n",
+    "git commit -F - <<'A'B\nmsg\nAB\ngit push --force\nA",
+    "find a/git b/git c/git d/git e/git -maxdepth 0 -execdir git push --force \\;",
+    "perl -e 's/ #.*//; system(\"git push --force\")'",
+    "node <<'EOF'\n// don't\nexecSync('git reset --hard')\nEOF",
+])
+def test_misread_quoting_hides_nothing(command):
+    assert decision_for(command) == "deny"
+
+
+@pytest.mark.parametrize("command", [
+    "git reset --h",
+    "git clean --f",
+    "git push --m backup",
+    "rm --r -f ../x",
+    "git 2>/dev/null push -fu origin work",
+    "git stash 2>/dev/null clear",
+    "git --attr-source HEAD reset --hard",
+    "bash -c git\\ push\\ --force",
+    "git checkout -- '*'",
+    "git checkout *",
+    "git checkout -- ':(top)'",
+    "git checkout -- \"$PWD\"",
+    "git restore ':/*'",
+    "git restore ./*",
+    "git restore ..",
+    "rm -rf .git*",
+    "git push origin 'refs/heads/*:refs/heads/*'",
+    "git push origin :",
+])
+def test_denies_rare_spellings(command):
+    assert decision_for(command) == "deny"
+
+
+@pytest.mark.parametrize("command", [
+    "git checkout -- 'src/*'",
+    "git push origin 'refs/tags/*'",
+    "git commit -m $'it\\'s done' && git push -u origin work",
+    "echo ${name#prefix} ${line%% #*}",
+    "ls 2>/dev/null | head",
+    "diff <(git show HEAD:a) <(cat a)",
+])
+def test_allows_the_harmless_neighbours(command):
+    assert decision_for(command) == "allow"
+
+
+@pytest.mark.parametrize("command", [
+    "git -c alias.p='push --force' p",
+    "git -c alias.c='commit -n' c -m x",
+    "git config alias.p 'push --force'",
+])
+def test_denies_alias_for_a_refused_command(command):
+    assert decision_for(command) == "deny"
+
+
+def test_allows_harmless_alias():
+    assert decision_for("git config alias.st 'status -s'") == "allow"

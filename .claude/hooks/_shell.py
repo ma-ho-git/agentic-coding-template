@@ -8,24 +8,28 @@ from __future__ import annotations
 import re
 from collections import namedtuple
 
-# quoted: some part of the word stood in quotes, so blanks in it are text, not separators
-Word = namedtuple("Word", "text quoted")
+# start, end: where the word stands in the scanned text
+Word = namedtuple("Word", "text start end")
 # words: the command reading it; is_last: no pipe or further command on that line;
-# outer: words up to the quoted one the command stands in; literal: nothing is expanded
-Heredoc = namedtuple("Heredoc", "body words is_last outer literal")
+# outer: the quoted word the command stands in, or None; literal: nothing is expanded
+Heredoc = namedtuple("Heredoc", "body start words is_last outer literal")
+# words: the command it belongs to; previous: the word in front; beginning: its first part
+Outer = namedtuple("Outer", "words previous beginning")
 
-SUBSTITUTED = "$()"     # stands in for the unknown output of a substitution
+SUBSTITUTED = "\0"      # unknown output of a substitution; one character, so words only shrink
 OUTSIDE = re.compile(r"""
     (?P<blank>[^\S\n]+)
   | (?P<newline>\n)
-  | (?P<single>\$?'[^']*')
+  | (?P<ansi>\$'(?:\\.|[^'\\])*')
+  | (?P<single>'[^']*')
+  | (?P<expansion>\$\{[^}'"`\n]*\})
   | (?P<quote>\$?")
-  | (?P<opening>\$?\()
+  | (?P<opening>[$<>]?\()
   | (?P<closing>\))
   | (?P<tick>`)
-  | (?P<heredoc><<-?(?!<)[ \t]*(?:'[^'\n]*'|"[^"\n]*"|\\?[\w.-]+))
+  | (?P<heredoc>\d*<<-?(?!<)[ \t]*(?P<ending>(?:'[^'\n]*'|"[^"\n]*"|\\.|[^\s;|&()<>'"\\`])+))
   | (?P<herestring><<<)
-  | (?P<redirect>&?[<>]+[&|]?)
+  | (?P<redirect>(?:\d+|&)?[<>]+[&|]?)
   | (?P<separator>[;|&]+)
   | (?P<escape>\\.)
   | (?P<comment>\#)
@@ -43,11 +47,12 @@ INSIDE = re.compile(r"""
 class Frame:
     """One nesting level: the script itself, a substitution, or a double-quoted text."""
 
-    def __init__(self, kind):
+    def __init__(self, kind, opened=0):
         self.kind = kind            # closing character, empty for the script
+        self.opened = opened        # where the opening token starts
         self.words = []
         self.parts = []             # pieces of the word being read
-        self.is_quoted = False
+        self.start = 0
         self.skips_word = False     # the next word is the target of a redirect
         self.pending = []           # heredocs announced on this line
         self.finished = 0
@@ -60,6 +65,7 @@ class Scanner:
         self.text = text
         self.has_heredocs = has_heredocs
         self.position = 0
+        self.before = 0             # start of the token being read
         self.frames = [Frame("")]
         self.commands = []
         self.heredocs = []
@@ -68,8 +74,9 @@ class Scanner:
         while self.position < len(self.text):
             pattern = INSIDE if self.frame.kind == '"' else OUTSIDE
             match = pattern.match(self.text, self.position)
-            self.position = match.end()
+            self.before, self.position = match.start(), match.end()
             getattr(self, "read_" + match.lastgroup)(match.group())
+        self.before = len(self.text)
         while len(self.frames) > 1:
             self.close_frame()
         self.end_command()
@@ -81,17 +88,19 @@ class Scanner:
 
     # --- words and commands ---
 
-    def add_text(self, text, is_quoted=False):
+    def add_text(self, text):
+        if not self.frame.parts:
+            self.frame.start = self.before
         self.frame.parts.append(text)
-        self.frame.is_quoted = self.frame.is_quoted or is_quoted
 
     def end_word(self):
+        """Called on the token behind the word, so that token starts where the word ends."""
         frame = self.frame
         if frame.parts and not frame.skips_word:
-            frame.words.append(Word("".join(frame.parts), frame.is_quoted))
+            frame.words.append(Word("".join(frame.parts), frame.start, self.before))
         if frame.parts:
             frame.skips_word = False
-        frame.parts, frame.is_quoted = [], False
+        frame.parts = []
 
     def end_command(self):
         self.end_word()
@@ -102,13 +111,13 @@ class Scanner:
 
     def close_frame(self):
         """Leave a level; an unterminated one closes at the end of the text."""
-        if self.frame.kind == '"':
-            text = "".join(self.frames.pop().parts)
-            self.add_text(text, is_quoted=True)
-            return
-        self.end_command()
-        self.frames.pop()
-        self.add_text(SUBSTITUTED)
+        if self.frame.kind != '"':
+            self.end_command()
+        closed = self.frames.pop()
+        text = "".join(closed.parts) if closed.kind == '"' else SUBSTITUTED
+        self.before, position = closed.opened, self.before
+        self.add_text(text)
+        self.before = position
 
     # --- one method per token, named after its group ---
 
@@ -119,7 +128,15 @@ class Scanner:
         self.end_word()
 
     def read_single(self, token):
-        self.add_text(token[token.index("'") + 1:-1], is_quoted=True)
+        self.add_text(token[1:-1])
+
+    def read_ansi(self, token):
+        """$'...': the only single quotes in which a backslash counts."""
+        self.add_text(re.sub(r"\\(.)", r"\1", token[2:-1], flags=re.S))
+
+    def read_expansion(self, token):
+        """${name...} as one piece: a hash in it starts no comment."""
+        self.add_text(token)
 
     def read_escape(self, token):
         """Inside double quotes a backslash only counts before these characters."""
@@ -132,10 +149,10 @@ class Scanner:
         if self.frame.kind == '"':
             self.close_frame()
         else:
-            self.frames.append(Frame('"'))
+            self.frames.append(Frame('"', self.before))
 
     def read_opening(self, _token):
-        self.frames.append(Frame(")"))
+        self.frames.append(Frame(")", self.before))
 
     def read_closing(self, _token):
         if self.frame.kind == ")":
@@ -147,7 +164,7 @@ class Scanner:
         if self.frame.kind == "`":
             self.close_frame()
         else:
-            self.frames.append(Frame("`"))
+            self.frames.append(Frame("`", self.before))
 
     def read_separator(self, _token):
         self.end_command()
@@ -160,40 +177,45 @@ class Scanner:
         self.frame.skips_word = True
 
     def read_comment(self, token):
-        """A hash starts a comment only at the beginning of a word."""
+        """A hash starts a comment only at the beginning of a word.
+
+        It ends with the line, inside backticks already with the closing one.
+        """
         if self.frame.parts:
             self.add_text(token)
             return
-        end = self.text.find("\n", self.position)
-        self.position = len(self.text) if end < 0 else end
+        ending = re.compile("[\n`]" if self.frame.kind == "`" else "\n")
+        match = ending.search(self.text, self.position)
+        self.position = match.start() if match else len(self.text)
 
     def read_heredoc(self, token):
         self.end_word()
         if not self.has_heredocs:
             return
-        name = token.lstrip("<").lstrip("-").strip()
+        name = OUTSIDE.match(token).group("ending")
         self.frame.pending.append((name, self.frame.words, self.frame.finished))
 
     def read_newline(self, _token):
         pending, self.frame.pending = self.frame.pending, []
         for name, words, finished in pending:
+            start = self.position
             body, is_literal = self.take_body(name)
-            self.heredocs.append(Heredoc(body, words, finished == self.frame.finished,
-                                         self.outer_words(), is_literal))
+            self.heredocs.append(Heredoc(body, start, words, finished == self.frame.finished,
+                                         self.outer_word(), is_literal))
         self.end_command()
 
     def take_body(self, name):
         """Heredoc body and whether it is plain text; without its end line it is not."""
-        bare = name.strip("'\"\\")
+        bare = re.sub(r"['\"\\]", "", name)
         ending = re.compile(r"^[ \t]*" + re.escape(bare) + r"[ \t\r]*$", re.M)
         match = ending.search(self.text, self.position)
         body = self.text[self.position:match.start() if match else len(self.text)]
         self.position = match.end() if match else len(self.text)
         return body, bool(match) and name != bare
 
-    def outer_words(self):
-        """Words up to the quoted one this command stands in, empty when it stands in none."""
+    def outer_word(self):
         if len(self.frames) < 3 or self.frames[-2].kind != '"':
-            return []
+            return None
         owner = self.frames[-3]
-        return owner.words + [Word("".join(owner.parts), True)]
+        previous = owner.words[-1].text if owner.words else ""
+        return Outer(owner.words, previous, owner.parts[0] if owner.parts else "")

@@ -104,7 +104,8 @@ def test_check_after_write_fails_visibly(name, payload):
 
 @pytest.mark.parametrize("text", ["git push origin feature ", "git clean ", "git commit ",
                                   "rm -" + "r" * 30, "rm -r a ", "'a b' ", '"$(a) ', "`a ", "(a ",
-                                  "cat <<'a'\n", "git commit -m 'a b' ", "git tag 'a b' "])
+                                  "cat <<'a'\n", "git commit -m 'a b' ", "git tag 'a b' ",
+                                  "${a b} ", "${a b}'c d' ", "``'a b' ", "a\\ b "])
 def test_long_harmless_command_is_judged_in_time(text):
     """Past the hook timeout even a harmless command would be refused."""
     command = "echo " + text * (300_000 // len(text))
@@ -122,3 +123,16 @@ def test_broken_rule_file_refuses(tmp_path):
     result = subprocess.run([sys.executable, str(folder / "git_guard.py")], timeout=15, check=False,
                             input=b'{"tool_input": {"command": "ls"}}', capture_output=True)
     assert result.returncode == REFUSED
+
+
+@pytest.mark.parametrize("command", [
+    "cat " + "x " * 120_000 + "<<'a' " * 20_000 + "\n" + "a\n" * 20_000,
+    "git commit " + "x " * 100_000 + '"' + "$(cat <<'a'\na\n)" * 6_000 + '"',
+    "A=1 " * 70_000 + "git commit -m x",
+], ids=["many-heredocs", "quoted-heredocs", "assignments"])
+def test_long_harmless_shape_is_judged_in_time(command):
+    """Work per heredoc must not grow with the command around it."""
+    started = time.monotonic()
+    result = raw_run("git_guard.py", json.dumps({"tool_input": {"command": command}}).encode())
+    assert (result.returncode, result.stdout) == (0, b"")
+    assert time.monotonic() - started < 5
