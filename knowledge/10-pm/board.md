@@ -12,10 +12,9 @@ kanban-plugin: board
 
 ## Review
 
-- [ ] [[T-0050 Regelsatz für ruff festschreiben]]
-
 ## Done
 
+- [x] [[T-0050 Regelsatz für ruff festschreiben]]
 - [x] [[T-0049 Starre Hooks geschlossen versagen lassen]]
 - [x] [[T-0048 Annahmen des Templates neu prüfen]]
 - [x] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]

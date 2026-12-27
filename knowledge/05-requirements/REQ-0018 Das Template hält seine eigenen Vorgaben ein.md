@@ -7,7 +7,7 @@ prioritaet: muss
 stufe:
 quelle: Marcus (Auftraggeber), Projektvorgabe vom 2026-08-19 ("die Wissensdatenbank ... sollte aber auch schon für dieses Projekt angelegt und genutzt werden") — "[[Szenario]]"
 nachweis: test
-status: vereinbart
+status: umgesetzt
 tasks: ["[[T-0007 Selbstverifikation des Templates]]", "[[T-0044 Test mit festem Datum läuft ab]]", "[[T-0050 Regelsatz für ruff festschreiben]]"]
 tags: [topic/requirements, topic/meta]
 created: 2026-08-20

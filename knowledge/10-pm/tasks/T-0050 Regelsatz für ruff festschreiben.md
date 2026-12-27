@@ -4,13 +4,13 @@ title: Regelsatz für ruff festschreiben
 type: task
 implements: ["[[REQ-0018 Das Template hält seine eigenen Vorgaben ein]]"]
 infrastruktur: 
-status: review
+status: done
 priority: mittel
 agent: claude-code
 owner: claude-code
 created: 2026-12-27
 started: 2026-12-27
-finished: 
+finished: 2026-12-27
 tags: [topic/agents, stack/claude-code]
 related: ["[[Umgebungs-Manifest]]"]
 ---
