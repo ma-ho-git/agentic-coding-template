@@ -8,13 +8,16 @@ kanban-plugin: board
 
 ## Ready
 
+- [ ] [[T-0049 Starre Hooks geschlossen versagen lassen]]
+- [ ] [[T-0050 Regelsatz für ruff festschreiben]]
+
 ## Doing
 
 ## Review
 
-
 ## Done
 
+- [x] [[T-0048 Annahmen des Templates neu prüfen]]
 - [x] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
 - [x] [[T-0046 Wissen zur Aufgabe auflisten]]
 - [x] [[T-0045 Notiz beim Fehlschlag einspielen]]

@@ -11,9 +11,9 @@ creep).
 
 | Field | Value |
 | --- | --- |
-| Language | Python 3.11+ (installed: 3.11.15; template doc said 3.12+ — corrected) |
+| Language | Python 3.11+ (CI: 3.11; installed in the last checked session: 3.13.18) |
 | Package manager | uv (fallback: pip + venv) — no `pyproject.toml` yet, see note above |
-| Verified on | 2026-08-19 |
+| Verified on | 2026-12-27 |
 
 ## Commands
 
@@ -21,9 +21,9 @@ creep).
 | --- | --- |
 | Install dependencies | none yet (stdlib only); once `pyproject.toml` exists: `uv sync` |
 | Run all tests | `uv run pytest` (or plain `pytest` until `pyproject.toml` exists) |
-| Run one test file | `pytest tests/test_check_secrets.py -x` |
-| Coverage | `pytest --cov=.claude/hooks --cov=tools --cov-report=term-missing` |
-| Lint | `ruff check .` |
+| Run one test file | `pytest tests/hooks/test_known_errors.py -x` |
+| Coverage | `pytest --cov=.claude/hooks --cov=tools --cov-report=term-missing` (needs `pytest-cov`, not installed) |
+| Lint | `ruff check .` — no rule set pinned, so results shift with every ruff release (T-0050) |
 | Auto-fix | `ruff check --fix . && ruff format .` |
 | Type check | `mypy .claude/hooks tools` |
 | Dependency audit | `pip-audit` (no third-party deps currently, so low-value until any are added) |
@@ -34,7 +34,7 @@ creep).
 | What | Where |
 | --- | --- |
 | Source | `.claude/hooks/`, `tools/` |
-| Tests | `tests/` (to be created — no tests exist yet), mirroring source tree |
+| Tests | `tests/hooks/`, `tests/tools/`, mirroring the source tree |
 | Test file naming | `test_<module>.py` |
 | Test function naming | `test_<behaviour>` — behaviour, not method name |
 
@@ -77,5 +77,5 @@ when a downstream project (or `T-0009` example project) needs them.
 - Set `pytest` to `--strict-markers` and `-W error` so warnings cannot rot unnoticed, once a
   `pyproject.toml`/`pytest.ini` exists.
 - Mutable default arguments are the classic Python trap. `None` plus an in-body default.
-- Installed toolchain in this environment verified present: `uv`, `pytest`, `ruff`, `mypy`
-  (checked via `which` on 2026-08-19).
+- Installed toolchain on 2026-12-27: `uv`, `pytest` 9.1.1, `ruff` 0.16.9, `mypy` 2.3.1 (clean).
+  Not installed: `pytest-cov`, `pip-audit`.

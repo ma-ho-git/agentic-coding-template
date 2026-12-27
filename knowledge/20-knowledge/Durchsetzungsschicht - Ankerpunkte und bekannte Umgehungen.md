@@ -4,7 +4,7 @@ type: knowledge
 tags: [topic/agents, stack/claude-code]
 status: active
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-27
 review_after: 2026-11-20
 related: ["[[ADR-0012 Durchsetzung an drei Ankerpunkten]]", "[[ADR-0006 Zwei Klassen von Leitplanken]]", "[[00-index]]"]
 ---
@@ -34,6 +34,10 @@ Durchsetzung „vereinfacht".
   Schicht ist stumm abwesend. Gegenmittel ist der Nachweis: `check_armed.py` feuert jede
   Leitplanke mit einem Kanarienvogel und erwartet ARMED — `/bootstrap` protokolliert das im
   Manifest.
+- **Manche Cloud-Sitzungen laden gar keine Hooks** (Stand 2026-12-27): solche mit mehreren
+  Repos, solche, denen ein Repo hinzugefügt wurde, und alle Threads eines claude.ai-Projekts.
+  Die Regeln laden trotzdem, es sieht also normal aus. Erkennbar daran, dass der Projektstand
+  zum Sitzungsbeginn fehlt. Dort halten nur Commit und CI. Quelle: [[Umgebungs-Manifest]]
 - **Kanarienvogel-Falle:** AWSs dokumentierter Beispielschlüssel enthält „EXAMPLE" und fällt
   damit absichtlich unter die Platzhalter-Ausnahme der Geheimnisprüfung. Ein Kanarienvogel
   muss wie ein echtes Geheimnis aussehen, sonst prüft er die Ausnahme statt der Regel —

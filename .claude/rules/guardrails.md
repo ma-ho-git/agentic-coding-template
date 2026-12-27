@@ -112,7 +112,7 @@ Machine enforcement lives at three moments, because no single one sees every wri
 
 | Anchor | Sees | Misses |
 | --- | --- | --- |
-| Tool call - the hooks above | Write/Edit calls by the agent | files written via Bash or any other program |
+| Tool call - the hooks above | Write/Edit calls by the agent | files written via Bash or any other program; **sessions that load no hooks** |
 | Commit - pre-commit runs `check_all --staged` | every staged change, whoever wrote it | changes never committed; a removed hook; **a fresh clone until `/bootstrap` installs it** |
 | CI - every push runs `check_all --range` | everything that leaves the machine | work that never gets pushed |
 
@@ -128,6 +128,10 @@ The known bypasses, written down instead of wished away:
   Measured, not assumed: a real clone reports every hook armed and the commit anchor missing.
   `/bootstrap` installs it and then proves it. The same applies to the template's own state -
   `tools/handover.py` resets the two gate markers a clone would otherwise inherit.
+- **Some cloud sessions load no hooks at all.** A session with several repositories, one that
+  had a repository added, and every thread of a claude.ai project ignore the hooks in
+  `.claude/settings.json`. The rules still load, so it looks normal. Only commit and CI hold
+  there. The sign: no "Project state" brief at session start.
 - **A crashed or missing interpreter fails open** at the tool-call anchor. `/bootstrap`
   therefore proves the hooks fire (`tools/check_armed.py` - every guardrail answers a canary
   with its refusal) instead of assuming it, and records the result in the environment

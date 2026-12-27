@@ -7,7 +7,7 @@ The values below were plausible on 2026-08-19 and were **not** re-checked since.
 
 | Field | Value |
 | --- | --- |
-| Language | TypeScript 5.x, strict mode on |
+| Language | TypeScript 6.0.x, strict mode on — not 7.x yet, see Notes |
 | Package manager | pnpm |
 | Verified on | — (fill in at bootstrap) |
 
@@ -65,6 +65,9 @@ The values below were plausible on 2026-08-19 and were **not** re-checked since.
 
 ## Notes
 
+- Checked against the npm registry on 2026-12-27: TypeScript 7.1 is current, but
+  `typescript-eslint` 8.77 accepts `<6.1.0` and TypeDoc 0.28 stops at 6.0. Move up once both
+  do. Vitest 5 needs Node 22.12 or newer.
 - `strict: true` plus `noUncheckedIndexedAccess: true`. Without the second, indexing lies to you.
 - Never `any`. Use `unknown` and narrow it.
 - Runtime validation is not optional just because the types look right — types vanish at runtime.
