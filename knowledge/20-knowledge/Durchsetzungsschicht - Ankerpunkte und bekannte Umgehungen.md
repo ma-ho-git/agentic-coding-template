@@ -27,6 +27,11 @@ Durchsetzung „vereinfacht".
   Überspring-Schalter mitgeben kann.
 - **Die dokumentierte Standard-Umgehung ist der Überspring-Schalter beim Commit** (lang und
   kurz). git_guard verweigert beide für den Agenten, ebenso das Umbiegen des Hook-Pfads.
+- **`git_guard` liest den Befehl, nicht seine Wirkung.** Seit
+  [[ADR-0017 Befehle zerlegen und Muster als zweites Netz behalten]] erkennt er die üblichen
+  Schreibweisen. Unerkannt bleibt, was erst beim Ausführen entsteht: Variablen, `{a,b}`,
+  Skriptdateien, git-Aufrufe als Liste in Python, Treffer von `find` über eine Pipe an `rm`. Ebenso `git push` ohne Ziel, während `main`
+  ausgecheckt ist. Dagegen hilft der Branch-Schutz auf GitHub
 - **Deny-Regeln schützen die Hook-Dateien selbst nicht zuverlässig.** Laut Doku gelten sie für die
   Dateiwerkzeuge und für erkannte Shell-Befehle (`sed`, `tee`, Umleitungen), nicht aber für ein
   Python- oder Node-Skript, das die Datei selbst öffnet. Dagegen hilft nur die Sandbox.

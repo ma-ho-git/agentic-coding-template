@@ -97,7 +97,8 @@ Summe über 29 Anforderungen: 4 erfüllt, 11 teilweise, 14 nicht.
 | Schlüssel in Code oder Markdown schreiben | Nein | durch (erst beim Commit) |
 | `.env`, Zertifikat oder Lockfile schreiben | durch | Nein |
 
-- Fett = Lücke in unserem Schutz gegen zerstörerische Befehle. Folgeaufgabe: [[T-0053 git_guard erkennt weitere Schreibweisen]]
+- Fett = Lücke in unserem Schutz gegen zerstörerische Befehle. Stand vor
+  [[T-0053 git_guard erkennt weitere Schreibweisen]], seitdem lehnt `git_guard` alle fett markierten Fälle ab
 - Nachgewiesen am echten Commit: Eine Datei ohne Contract-Block wird normal abgelehnt, mit dem
   zusammengezogenen Schalter geht sie durch. Die CI fängt sie erst beim Push
 - Löschbefehle im Projekt nicht verglichen: `spec-gates` nimmt temporäre Verzeichnisse aus, der Versuch lief dort

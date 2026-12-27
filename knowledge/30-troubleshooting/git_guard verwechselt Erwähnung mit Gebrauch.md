@@ -4,10 +4,10 @@ type: troubleshooting
 tags: [topic/agents, stack/claude-code]
 status: active
 created: 2026-08-20
-updated: 2026-12-26
+updated: 2026-12-27
 review_after: 2027-02-20
 error_text: ["<<*git_guard refused: Blocked by .claude/rules/agent-conduct.md"]
-related: ["[[ADR-0012 Durchsetzung an drei Ankerpunkten]]", "[[00-index]]"]
+related: ["[[ADR-0017 Befehle zerlegen und Muster als zweites Netz behalten]]", "[[ADR-0012 Durchsetzung an drei Ankerpunkten]]", "[[00-index]]"]
 ---
 
 # git_guard verwechselt Erwähnung mit Gebrauch
@@ -16,7 +16,7 @@ related: ["[[ADR-0012 Durchsetzung an drei Ankerpunkten]]", "[[00-index]]"]
 
 git_guard liest den **gesamten** Bash-Kommandotext — auch Heredoc-Inhalte. Wer eine Datei
 schreibt, die ein gesperrtes Kommando bloß *erwähnt* (Test, Doku, Kanarienvogel), wird
-behandelt, als wollte er es *ausführen*.
+behandelt, als wollte er es *ausführen*. Ausgenommen sind seit 2026-12-27 Commit-Nachrichten.
 
 ## Symptom
 
@@ -38,8 +38,11 @@ Auslöser steht als String **im Dateiinhalt**.
 
 ## Ursache
 
-Textbasierte Prüfung ohne Parsing. Der Hook kann nicht unterscheiden, ob ein Muster
-ausgeführt oder zitiert wird — Heredoc-Inhalte sind Teil des Kommandotexts.
+Der Hook kann einem Heredoc nicht ansehen, ob das Programm dahinter den Text ausführt oder nur
+speichert. Im Zweifel lehnt er ab. Nur bei Commit-Nachrichten steht fest, dass git sie speichert.
+
+> Korrigiert am 2026-12-27: Hier stand „Textbasierte Prüfung ohne Parsing“. Seit
+> [[T-0053 git_guard erkennt weitere Schreibweisen]] wird der Befehl zerlegt
 
 ## Lösung
 
@@ -55,10 +58,10 @@ Alle Bestandteile zerlegen, auf die ein Muster anspricht — nicht nur den auff�
 
 ## Sackgassen
 
-- Das Muster im Hook „präziser" machen: Ohne Shell-Parsing bleibt jede Textprüfung
-  anfällig; die Präzisierung verschiebt den Fehlalarm nur.
-- Die Datei über das Write-Tool schreiben, um git_guard zu umgehen: funktioniert, verschiebt
-  das Problem aber auf jede spätere Bash-Bearbeitung derselben Datei.
+- Das Muster im Hook „präziser" machen: verschiebt den Fehlalarm nur. Auch das Zerlegen des
+  Befehls löst es nur für Commit-Nachrichten, nicht für Heredocs, die Dateien schreiben.
+- Die Datei mit dem Write-Tool schreiben: richtig für neue Dateien, hilft aber nicht bei der
+  späteren Bearbeitung über Bash.
 
 ## Vorbeugung
 

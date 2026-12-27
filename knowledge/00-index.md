@@ -60,6 +60,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[ADR-0014 Wissen über Fehlertext und Links finden]]
 - [[ADR-0015 Starre Hooks versagen geschlossen]]
 - [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
+- [[ADR-0017 Befehle zerlegen und Muster als zweites Netz behalten]]
 
 ## Projektwissen
 

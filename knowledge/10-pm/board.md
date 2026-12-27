@@ -13,9 +13,9 @@ kanban-plugin: board
 
 ## Doing
 
-- [ ] [[T-0053 git_guard erkennt weitere Schreibweisen]]
-
 ## Review
+
+- [ ] [[T-0053 git_guard erkennt weitere Schreibweisen]]
 
 ## Done
 

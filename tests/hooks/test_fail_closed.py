@@ -129,7 +129,12 @@ def test_broken_rule_file_refuses(tmp_path):
     "cat " + "x " * 120_000 + "<<'a' " * 20_000 + "\n" + "a\n" * 20_000,
     "git commit " + "x " * 100_000 + '"' + "$(cat <<'a'\na\n)" * 6_000 + '"',
     "A=1 " * 70_000 + "git commit -m x",
-], ids=["many-heredocs", "quoted-heredocs", "assignments"])
+    "git checkout " + "." * 60 + "page 12",
+    "git checkout " + "../" * 60 + "src",
+    "echo " + "${" * 150_000,
+    "git " + "alias.a=" * 37_000 + "x",
+], ids=["many-heredocs", "quoted-heredocs", "assignments", "dots", "parents", "expansions",
+        "aliases"])
 def test_long_harmless_shape_is_judged_in_time(command):
     """Work per heredoc must not grow with the command around it."""
     started = time.monotonic()

@@ -9,13 +9,13 @@ from __future__ import annotations
 import os
 import re
 from fnmatch import fnmatchcase
-from itertools import dropwhile, islice
+from itertools import dropwhile, islice, takewhile
 
+from _options import Options
 from _shell import SUBSTITUTED, Scanner
 
-MAX_HEREDOC_DEPTH = 3       # deeper ones are read inline, so the work stays bounded
+MAX_DEPTH = 3               # heredocs and aliases inside each other; bounds the work
 MAX_PROGRAMS = 5            # `sudo -u git git push`: the first match may be an argument
-MIN_ABBREVIATION = 3        # git accepts unique prefixes of long options: --h
 DEFAULT_BRANCHES = ("main", "master")
 HOOKS_KEY = "core.hookspath"
 GLOBAL_VALUES = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env",
@@ -23,70 +23,15 @@ GLOBAL_VALUES = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--confi
 MESSAGE_COMMANDS = ("commit", "tag", "merge", "notes", "stash")
 MESSAGE_FLAG = re.compile(r"-[aeqsv]*m|--message")
 ATTACHED_MESSAGE = re.compile(r"-[aeqsv]*m|--message=")
-# per subcommand: short and long options followed by a value of their own
-VALUE_OPTIONS = {
-    "commit": ("mFcCt", ("--message", "--file", "--author", "--date", "--template",
-                         "--fixup", "--squash", "--trailer", "--reuse-message")),
-    "push": ("o", ("--push-option", "--receive-pack", "--exec", "--recurse-submodules")),
-    "checkout": ("bB", ("--orphan", "--conflict")),
-    "switch": ("cC", ("--create", "--force-create", "--orphan", "--conflict")),
-    "restore": ("s", ("--source", "--conflict")),
-    "clean": ("e", ("--exclude",)),
-}
-ATTACHED_VALUES = {"commit": "uS"}      # value only directly behind: -uno
 
 ASSIGNMENT = re.compile(r"\w+\+?=")
-WHOLE_TREE = re.compile(r"(?:\.|:/|:\(top\)|\$PWD|\$\{PWD\})?/*(?:\.\.?/*)*\**")
+WHOLE_TREE = re.compile(r"(?:\.|:/|:\(top\)|\$PWD|\$\{PWD\})?/*(?:\.\.?/+)*(?:\.\.?)?\**")
 ALIAS = re.compile(r"alias\.[^=\s]+(?:=(.+))?", re.I | re.S)
 STORED_TEXT = "-mtext"      # stands in for a message; carries its value, swallows no neighbour
 
 FORCE_PUSH = "force-push rewrites published history"
 DEFAULT_PUSH = "direct push to the default branch"
 DISCARDS_ALL = "discards all uncommitted changes in the tree"
-
-
-class Options:
-    """Arguments of one command, sorted into switches and the rest."""
-
-    def __init__(self, name, arguments):
-        self.shorts = set()
-        self.longs = []
-        self.plain = []
-        self.value_shorts, self.value_longs = VALUE_OPTIONS.get(name, ("", ()))
-        self.attached = ATTACHED_VALUES.get(name, "")
-        remaining = iter(arguments)
-        for argument in remaining:
-            self.add_argument(argument, remaining)
-
-    def add_argument(self, argument, remaining):
-        if argument == "--":
-            self.plain.extend(remaining)
-        elif argument.startswith("--"):
-            self.add_long(argument, remaining)
-        elif argument.startswith("-") and argument != "-":
-            self.add_cluster(argument[1:], remaining)
-        else:
-            self.plain.append(argument)
-
-    def add_long(self, argument, remaining):
-        self.longs.append(argument.partition("=")[0])
-        if argument in self.value_longs:
-            next(remaining, None)
-
-    def add_cluster(self, letters, remaining):
-        """Bundled switches: -anm is -a -n -m, and what follows m is the message."""
-        for index, letter in enumerate(letters):
-            self.shorts.add(letter)
-            if letter in self.value_shorts and index == len(letters) - 1:
-                next(remaining, None)
-            if letter in self.value_shorts + self.attached:
-                return
-
-    def has(self, letters, *names):
-        """True for any of the letters or a long option, also shortened."""
-        return bool(self.shorts & set(letters)) or any(
-            name.startswith(given) and len(given) >= MIN_ABBREVIATION
-            for given in self.longs for name in names)
 
 
 def names_whole_tree(paths):
@@ -185,14 +130,27 @@ def split_subcommand(arguments):
     return "", remaining
 
 
-def judge_delete(arguments):
+def leaves_project(path):
+    is_absolute = path.startswith(("/", "~", "$HOME", "${HOME}"))
+    return is_absolute or os.path.normpath(path).split("/")[0] == ".."
+
+
+def search_starts(texts):
+    """Where find starts; what it hands to rm lies below that."""
+    for arguments in program_calls(texts, "find")[:1]:
+        paths = dropwhile(("-H", "-L", "-P").__contains__, arguments)
+        return list(takewhile(lambda path: not path.startswith(("-", "(", "!")), paths))
+    return []
+
+
+def judge_delete(arguments, starts):
     """Rm is recursive and leaves the project, or takes the repository itself."""
     options = Options("rm", arguments)
     if not options.has("rR", "--recursive"):
         return None
-    for path in options.plain:
+    for path in options.plain + starts:
         clean = os.path.normpath(path)
-        if path.startswith(("/", "~", "$HOME", "${HOME}")) or clean.split("/")[0] == "..":
+        if leaves_project(path):
             return "recursive delete outside the project"
         if clean.startswith(".") and fnmatchcase(".git", clean.split("/")[0]):
             return "deletes the repository with its whole history"
@@ -219,7 +177,9 @@ def judge_texts(texts):
             return reason
     if any(HOOKS_KEY in text.lower() for text in texts) and program_calls(texts, "git"):
         return "redirects git hooks away from the installed checks"
-    return next(filter(None, map(judge_delete, program_calls(texts, "rm"))), None)
+    starts = search_starts(texts)
+    verdicts = (judge_delete(arguments, starts) for arguments in program_calls(texts, "rm"))
+    return next(filter(None, verdicts), None)
 
 
 def is_stored(heredoc):
@@ -250,7 +210,7 @@ def alias_values(texts):
 
 def judge_script(text, depth):
     """(reason, scripts inside it with their depth, spans of message text)."""
-    scanner = Scanner(text, has_heredocs=depth < MAX_HEREDOC_DEPTH).scan()
+    scanner = Scanner(text, has_heredocs=depth < MAX_DEPTH).scan()
     scripts, spans = [], []
     for words in scanner.commands:
         messages = message_words(words)
@@ -259,8 +219,10 @@ def judge_script(text, depth):
         if reason:
             return reason, [], []
         # shorter than its source, or it would be read again without end: ${a b}
-        scripts += [(inner, depth) for inner in [*texts, *alias_values(texts)]
+        scripts += [(inner, depth) for inner in texts
                     if len(inner) < len(text) and re.search(r"\s", inner)]
+        if depth < MAX_DEPTH:
+            scripts += [(value, depth + 1) for value in alias_values(texts)]
         spans += [(word.start, word.end) for word in messages if SUBSTITUTED not in word.text]
     for heredoc in scanner.heredocs:
         if is_stored(heredoc):

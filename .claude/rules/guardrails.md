@@ -125,6 +125,10 @@ The known bypasses, written down instead of wished away:
 - **Skipping the commit hook.** git_guard denies the skip flag and a redirected hook path
   for the agent. A human can still remove `.git/hooks/pre-commit` by hand - deliberately,
   visibly, on their own machine. That is the human overriding a rule, which is their right.
+- **git_guard reads the command, not its effect.** It knows the usual spellings (`ADR-0017`).
+  What only takes shape at run time passes: variables, brace expansion, script files, git
+  called from a Python list. So does a push without a target while the default branch is
+  checked out. Branch protection on the server is the answer to those.
 - **A fresh clone is not armed.** Git hooks live in `.git/hooks/`, which no clone carries.
   Measured, not assumed: a real clone reports every hook armed and the commit anchor missing.
   `/bootstrap` installs it and then proves it. The same applies to the template's own state -

@@ -252,3 +252,35 @@ def test_denies_alias_for_a_refused_command(command):
 
 def test_allows_harmless_alias():
     assert decision_for("git config alias.st 'status -s'") == "allow"
+
+
+# bash ends a heredoc in $( ) at a line that starts with the end word and holds a bracket
+@pytest.mark.parametrize("ending", ["EOF)\"", "EOF )\"", "EOFx)\""])
+@pytest.mark.parametrize("hidden", ["git push --force origin work", "git commit -nm x"])
+def test_sloppy_heredoc_end_hides_nothing(ending, hidden):
+    first = "git commit -m \"$(cat <<'EOF'\nfirst\n" + ending
+    second = "cat > notes.txt <<'EOF'\nsecond\nEOF"
+    assert decision_for("\n".join([first, hidden, second])) == "deny"
+
+
+def test_allows_a_message_with_a_sloppy_heredoc_end():
+    message = "git commit -m \"$(cat <<'EOF'\nstop git push --force\nEOF)\""
+    assert decision_for(message) == "allow"
+
+
+@pytest.mark.parametrize("command", [
+    "find .. -name node_modules -exec rm -rf {} +",
+    "find -L ~ -name node_modules -exec rm -rf {} +",
+])
+def test_denies_recursive_delete_from_outside_start(command):
+    assert decision_for(command) == "deny"
+
+
+@pytest.mark.parametrize("command", [
+    "find . -name __pycache__ -exec rm -rf {} +",
+    "find src -name '*.pyc' -exec rm {} +",
+    "find .. -name '*.md'",
+    "git checkout ...work",
+])
+def test_allows_harmless_search_and_paths(command):
+    assert decision_for(command) == "allow"

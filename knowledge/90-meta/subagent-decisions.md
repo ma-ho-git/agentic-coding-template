@@ -32,6 +32,7 @@ Prüfkriterien: `.claude/rules/agent-conduct.md`.
 | 2026-12-26 | Prüfung vor dem Abschluss: Projektregeln und Sicherheit | `code-reviewer`, `general-purpose` | ja | Seit REQ-0029 vorgeschrieben; frischer Blick auf eigenen Code | gelohnt: beide fanden unabhängig dieselbe Lücke in `git_guard`; zusammen rund 210.000 Token |
 | 2026-12-27 | Prüfung vor dem Abschluss von T-0049 | `code-reviewer`, `general-purpose` | ja | Gleiche Art wie der Eintrag vom 2026-12-26 | gelohnt: `code-reviewer` fand eine unbrauchbare Reparaturanleitung und einen Nachweis, der das Falsche prüfte; Sicherheitsprüfung ohne Befund; zusammen rund 200.000 Token |
 | 2026-12-27 | Prüfung vor dem Abschluss von T-0050 | `code-reviewer`, `general-purpose` | ja | Gleiche Art wie der Eintrag vom 2026-12-26 | gelohnt: `code-reviewer` fand einen Bruch unter Python 3.9 und Tests, die fast nichts abfingen; Sicherheitsprüfung ohne Befund; zusammen rund 200.000 Token |
+| 2026-12-27 | Prüfung vor dem Abschluss von T-0053 | `code-reviewer`, `general-purpose` | ja | Gleiche Art wie der Eintrag vom 2026-12-26 | gelohnt: beide fanden Befehle, die die neue Fassung durchließ und die alte nicht, dazu Laufzeitfehler; zusammen rund 250.000 Token |
 
 ## Daumenregeln (aus den bisherigen Fällen)
 

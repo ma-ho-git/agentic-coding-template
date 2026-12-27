@@ -22,7 +22,7 @@ OUTSIDE = re.compile(r"""
   | (?P<newline>\n)
   | (?P<ansi>\$'(?:\\.|[^'\\])*')
   | (?P<single>'[^']*')
-  | (?P<expansion>\$\{[^}'"`\n]*\})
+  | (?P<expansion>\$\{[^}'"`\n]{0,200}\})
   | (?P<quote>\$?")
   | (?P<opening>[$<>]?\()
   | (?P<closing>\))
@@ -205,9 +205,13 @@ class Scanner:
         self.end_command()
 
     def take_body(self, name):
-        """Heredoc body and whether it is plain text; without its end line it is not."""
+        """Heredoc body and whether it is plain text; without its end line it is not.
+
+        In $( ) bash also ends it at a line that starts with the end word and holds a ).
+        """
         bare = re.sub(r"['\"\\]", "", name)
-        ending = re.compile(r"^[ \t]*" + re.escape(bare) + r"[ \t\r]*$", re.M)
+        rest = r"(?:[ \t\r]*$|(?=[^\n]*\)))" if self.frame.kind == ")" else r"[ \t\r]*$"
+        ending = re.compile(r"^[ \t]*" + re.escape(bare) + rest, re.M)
         match = ending.search(self.text, self.position)
         body = self.text[self.position:match.start() if match else len(self.text)]
         self.position = match.end() if match else len(self.text)
