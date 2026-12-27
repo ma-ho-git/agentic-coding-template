@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import deny, project_dir, read_event  # noqa: E402
+from _common import deny, fail_closed, parse_event, project_dir  # noqa: E402
 
 DENIED = [
     (r"\bgit\s+push\b[^|;&]*\s(?:--force\b|-f\b)",
@@ -101,7 +101,7 @@ def known_solution(message, command):
 
 
 def main():
-    event = read_event()
+    event = parse_event()
     command = (event.get("tool_input") or {}).get("command") or ""
     reason = find_violation(command)
     if reason:
@@ -114,4 +114,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    fail_closed(main)

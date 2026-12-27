@@ -30,10 +30,13 @@ Durchsetzung „vereinfacht".
 - **Deny-Regeln schützen die Hook-Dateien selbst nicht zuverlässig** (Issue #11226).
   Konsequenz hier: nicht verhindern, sondern laut machen — CI warnt je geänderter
   Enforcement-Datei.
-- **Die Hooks versagen offen.** Fehlender Interpreter oder crashendes Skript heißt: die
-  Schicht ist stumm abwesend. Gegenmittel ist der Nachweis: `check_armed.py` feuert jede
-  Leitplanke mit einem Kanarienvogel und erwartet ARMED — `/bootstrap` protokolliert das im
-  Manifest.
+- **Vor dem Aufruf versagen die Hooks geschlossen, danach offen** (seit 2026-12-27,
+  [[ADR-0015 Starre Hooks versagen geschlossen]]). `git_guard` und Startgate lehnen ab, wenn sie
+  abstürzen, fehlen oder zu lange brauchen. Die Prüfungen nach dem Schreiben versagen weiter
+  offen, dort fangen Commit und CI den Rest. Claude Code vor v2.1.295 kennt `onFailure` nicht:
+  Dort bleiben fehlender Interpreter und Zeitüberschreitung offen
+- **Der Nachweis bleibt nötig:** `check_armed.py` feuert jede Leitplanke mit einem
+  Kanarienvogel und erwartet ARMED — `/bootstrap` protokolliert das im Manifest.
 - **Manche Cloud-Sitzungen laden gar keine Hooks** (Stand 2026-12-27): solche mit mehreren
   Repos, solche, denen ein Repo hinzugefügt wurde, und alle Threads eines claude.ai-Projekts.
   Die Regeln laden trotzdem, es sieht also normal aus. Erkennbar daran, dass der Projektstand

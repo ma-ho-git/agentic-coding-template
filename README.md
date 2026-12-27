@@ -28,8 +28,11 @@ nur zu empfehlen.
 
 ## Voraussetzungen
 
-- **Claude Code** — lädt die Konfiguration im Repo automatisch
-- **Python 3** — für die Hook-Skripte
+- **Claude Code**, ab Version 2.1.295 empfohlen — lädt die Konfiguration im Repo automatisch.
+  Ältere Versionen lassen Befehle durch, wenn ein Hook gar nicht erst startet
+- **Python 3**, aufrufbar als `python3` — für die Hook-Skripte. Fehlt es, blockieren die
+  Leitplanken jeden Befehl, statt still auszufallen. Unter Windows heißt der Befehl oft anders;
+  Abhilfe in `knowledge/30-troubleshooting/Kaputter Hook sperrt den Agenten aus.md`
 - **Obsidian** *(optional)* — für die Wissensdatenbank. Alles bleibt auch ohne Obsidian
   normales, lesbares Markdown.
 - **Kanban-Plugin** *(optional)* — nur für die Drag-and-Drop-Ansicht des Boards. In Obsidian

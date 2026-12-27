@@ -6,13 +6,13 @@
 # invariants: read-only outside its own temp directory; canary literals are assembled
 #             at runtime so scanners never mistake mention for use; a hook that
 #             crashes counts as FAILED, never as armed (fail closed)
-# updated:    2026-12-26
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """Prove the guardrails fire. Run from the repository root after /bootstrap.
 
-The hooks fail open - a crashed script or a missing interpreter lets a write
-through silently. This fires every hook with a canary event and expects the
+A silent hook looks like a passing one, and the checks after a write fail open
+(ADR-0015). This fires every hook with a canary event and expects the
 refusal, turning "armed" from an assumption into a checked state.
 """
 from __future__ import annotations

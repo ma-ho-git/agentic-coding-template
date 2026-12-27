@@ -21,6 +21,7 @@
             "type": "command",
             "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/git_guard.py",
             "timeout": 15,
+            "onFailure": "block",
             "statusMessage": "Checking command safety..."
           }
         ]
@@ -32,6 +33,7 @@
             "type": "command",
             "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/check_gate.py",
             "timeout": 15,
+            "onFailure": "block",
             "statusMessage": "Checking the start gate..."
           }
         ]

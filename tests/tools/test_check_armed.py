@@ -1,7 +1,6 @@
 """Proving the guardrails fire instead of assuming it (T-0037).
 
-The hooks fail open: a crashed script or a missing interpreter lets the
-write through. check_armed fires every hook with a canary and expects the
+A silent hook looks like a passing one, and the checks after a write fail open. check_armed fires every hook with a canary and expects the
 refusal - "armed" becomes a checked state, not an assumption.
 """
 from __future__ import annotations

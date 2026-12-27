@@ -132,10 +132,15 @@ The known bypasses, written down instead of wished away:
   had a repository added, and every thread of a claude.ai project ignore the hooks in
   `.claude/settings.json`. The rules still load, so it looks normal. Only commit and CI hold
   there. The sign: no "Project state" brief at session start.
-- **A crashed or missing interpreter fails open** at the tool-call anchor. `/bootstrap`
-  therefore proves the hooks fire (`tools/check_armed.py` - every guardrail answers a canary
-  with its refusal) instead of assuming it, and records the result in the environment
-  manifest. Armed is a checked state, not a hope.
+- **A broken hook refuses, but only before a tool call.** `git_guard.py` and `check_gate.py`
+  fail closed (`ADR-0015`): a crash or unreadable input is refused by the script itself, a
+  missing interpreter or a timeout by `"onFailure": "block"`. Two gaps remain: Claude Code
+  before v2.1.295 ignores `onFailure`, and the PostToolUse checks still fail open - the write
+  has already happened, commit and CI catch it. `/bootstrap` therefore proves the hooks fire
+  (`tools/check_armed.py` - every guardrail answers a canary with its refusal) instead of
+  assuming it, and records the result in the environment manifest. Armed is a checked state,
+  not a hope. If such a hook locks you out, repairing it is the human's job: never work
+  around it.
 - **The TDD signal checks presence, not order.** It can see that a test change accompanies a
   code change; that the test came first is beyond any scanner. The loop itself stays a rule
   for the agent and a question for the review.

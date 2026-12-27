@@ -4,12 +4,12 @@ title: Starre Hooks geschlossen versagen lassen
 type: task
 implements: ["[[REQ-0011 Prüfbare Vorgaben werden durchgesetzt, nicht empfohlen]]"]
 infrastruktur: 
-status: ready
+status: review
 priority: hoch
 agent: claude-code
-owner: 
+owner: claude-code
 created: 2026-12-27
-started: 
+started: 2026-12-27
 finished: 
 tags: [topic/agents, stack/claude-code]
 related: ["[[Umgebungs-Manifest]]"]
@@ -24,7 +24,7 @@ abgelehnt statt durchgelassen.
 
 ## Akzeptanzkriterien
 
-- [ ] Entscheidung des Auftraggebers zum Preis liegt vor (siehe Kontext)
+- [x] Entscheidung des Auftraggebers zum Preis liegt vor (siehe Kontext)
 - [ ] Beide `PreToolUse`-Hooks tragen `"onFailure": "block"`, ein Test prüft das in `settings.json`
 - [ ] In einer echten Sitzung vorgeführt: absichtlich kaputter Hook, der Befehl läuft nicht
 - [ ] Verhalten auf Claude Code vor v2.1.295 geklärt und dokumentiert

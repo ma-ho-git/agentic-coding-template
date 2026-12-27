@@ -8,12 +8,13 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[T-0049 Starre Hooks geschlossen versagen lassen]]
 - [ ] [[T-0050 Regelsatz für ruff festschreiben]]
 
 ## Doing
 
 ## Review
+
+- [ ] [[T-0049 Starre Hooks geschlossen versagen lassen]]
 
 ## Done
 

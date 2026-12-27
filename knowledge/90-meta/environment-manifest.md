@@ -53,8 +53,8 @@ Feldbedeutung: `verified` = Datum der letzten Prüfung gegen die Quelle.
 - **state:** changed
 - **source:** https://code.claude.com/docs/en/hooks
 - **action:** Alle benutzten Felder unverändert. Neu ab v2.1.295: `"onFailure": "block"` macht einen
-  Hook geschlossen versagend. Betrifft eine starre Leitplanke, deshalb nicht nebenbei geändert,
-  sondern [[T-0049 Starre Hooks geschlossen versagen lassen]]
+  Hook geschlossen versagend. Umgesetzt für beide `PreToolUse`-Hooks:
+  [[ADR-0015 Starre Hooks versagen geschlossen]]
 
 ## Claude Code — wo die Hooks nicht laufen
 

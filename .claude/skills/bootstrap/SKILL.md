@@ -60,6 +60,8 @@ Do not rewrite entries you did not verify. An honest `unknown` beats a guessed `
    must answer its canary with a refusal (ARMED on every line). Record the result as the
    "Leitplanken - Scharfschaltung" entry in the environment manifest. A FAILED line means
    the rigid layer is silently absent - stop and fix that before anything else.
+   Run `claude --version` too: before 2.1.295 a hook that never starts lets the call through
+   (`ADR-0015`). Tell the user and recommend an update; it is not a blocker.
 6. **Hand the template over** (Step 2a), then determine the **project scope** (Step 2b).
 
 ## Step 2a — Hand the template over to this project

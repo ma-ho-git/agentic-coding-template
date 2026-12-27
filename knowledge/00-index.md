@@ -4,7 +4,7 @@ type: knowledge
 tags: [topic/meta]
 status: active
 created: 2026-08-19
-updated: 2026-12-26
+updated: 2026-12-27
 review_after: 2027-02-19
 related: ["[[Konventionen der Wissensdatenbank]]"]
 ---
@@ -58,6 +58,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[ADR-0012 Durchsetzung an drei Ankerpunkten]]
 - [[ADR-0013 Testnamen sind Verhaltenssätze, keine Bezeichner]]
 - [[ADR-0014 Wissen über Fehlertext und Links finden]]
+- [[ADR-0015 Starre Hooks versagen geschlossen]]
 
 ## Projektwissen
 
@@ -94,6 +95,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[matches_any() exemption trifft falsche Pfade]]
 - [[Wikilink über Zeilenumbruch wird nicht erkannt]]
 - [[security-review scheitert ohne origin-HEAD]] — eine lokale Referenz fehlt
+- [[Kaputter Hook sperrt den Agenten aus]] — alles wird abgelehnt, der Mensch muss ran
 - [[git_guard verwechselt Erwähnung mit Gebrauch]]
 - [[Deutsche Anführungszeichen brechen Python-Heredocs]]
 

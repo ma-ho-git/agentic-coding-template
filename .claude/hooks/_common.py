@@ -16,11 +16,19 @@ CODE_EXTENSIONS = {
 }
 
 
+def parse_event():
+    """The hook payload from stdin, empty when absent; ValueError when malformed.
+
+    Bytes, not text: the payload is UTF-8 whatever the locale says.
+    """
+    return json.loads(sys.stdin.buffer.read() or b"{}")
+
+
 def read_event():
-    """Parse the hook payload from stdin; empty dict when absent or malformed."""
+    """Like parse_event, but a malformed payload counts as empty - for hooks that only advise."""
     try:
-        return json.loads(sys.stdin.read() or "{}")
-    except json.JSONDecodeError:
+        return parse_event()
+    except ValueError:
         return {}
 
 
@@ -99,7 +107,7 @@ FLEXIBLE_NOTE = ("\nFlexible guardrail: you may exceed it when the case warrants
 
 
 def block(message):
-    """Reject a completed action. Rigid guardrail, PostToolUse."""
+    """Reject with exit code 2: PostToolUse reports it, PreToolUse stops the call."""
     print("{0} {1}".format(RIGID, message), file=sys.stderr)
     sys.exit(2)
 
@@ -114,6 +122,21 @@ def deny(message):
         }
     }))
     sys.exit(0)
+
+
+def fail_closed(main):
+    """Run a PreToolUse hook; whatever breaks in it refuses the call.
+
+    Works on every version of Claude Code and names the cause. A hook that never
+    starts or never ends is beyond its own reach: `onFailure` in settings.json.
+    """
+    try:
+        main()
+    except Exception as error:  # any crash means the call was not judged
+        block("This guardrail crashed, so the call was not checked and is refused.\n"
+              "Cause: {0}: {1}\n"
+              "Tell the user; repairing or disabling a hook is their decision."
+              .format(type(error).__name__, error))
 
 
 def advise(message):
