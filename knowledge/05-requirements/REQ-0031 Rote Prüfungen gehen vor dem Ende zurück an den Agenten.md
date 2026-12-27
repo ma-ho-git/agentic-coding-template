@@ -7,8 +7,8 @@ prioritaet: soll
 stufe: Ideen aus spec-gates
 quelle: Vorschlag des Agenten aus T-0052, Richtung bestätigt von Marcus (Auftraggeber) am 2026-12-27 — "[[Szenario]]"
 nachweis: test
-status: entwurf
-tasks: []
+status: vereinbart
+tasks: ["[[T-0055 Regelprüfung vor dem Ende einer Antwort]]"]
 tags: [topic/requirements, topic/guardrails]
 created: 2026-12-27
 updated: 2026-12-27
@@ -51,7 +51,7 @@ Dass das auch am Ende einer Antwort geprüft wird, ist Vorschlag des Agenten.
 
 ## Präzisierungen
 
-- keine
+- 2026-12-27: Von Marcus (Auftraggeber) in dieser Fassung vereinbart
 
 ## Offene Fragen
 

@@ -9,6 +9,8 @@ kanban-plugin: board
 ## Ready
 
 - [ ] [[T-0053 git_guard erkennt weitere Schreibweisen]]
+- [ ] [[T-0054 Geheimnisdateien am Namen erkennen]]
+- [ ] [[T-0055 Regelprüfung vor dem Ende einer Antwort]]
 
 ## Doing
 

@@ -141,6 +141,11 @@ Kommen je Entwicklungsstufe dazu und ändern den vereinbarten Rahmen nicht.
 - [[REQ-0028 Der Aufgabenbeginn nennt das vorhandene Wissen]]
 - [[REQ-0029 Eingebaute Prüfungen gehören zum Abschluss]]
 
+**Stufe „Ideen aus spec-gates“** — vorgelegt und von Marcus (Auftraggeber) vereinbart am 2026-12-27:
+
+- [[REQ-0030 Geheimnisdateien werden abgelehnt]]
+- [[REQ-0031 Rote Prüfungen gehen vor dem Ende zurück an den Agenten]]
+
 ## Freigabe
 
 | Feld | Wert |

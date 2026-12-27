@@ -7,8 +7,8 @@ prioritaet: soll
 stufe: Ideen aus spec-gates
 quelle: Vorschlag des Agenten aus T-0052, Richtung bestätigt von Marcus (Auftraggeber) am 2026-12-27 — "[[Szenario]]"
 nachweis: test
-status: entwurf
-tasks: []
+status: vereinbart
+tasks: ["[[T-0054 Geheimnisdateien am Namen erkennen]]"]
 tags: [topic/requirements, topic/guardrails]
 created: 2026-12-27
 updated: 2026-12-27
@@ -54,7 +54,7 @@ Dass schon das **Anlegen** der Datei abgelehnt wird, ist Vorschlag des Agenten.
 
 ## Präzisierungen
 
-- keine
+- 2026-12-27: Von Marcus (Auftraggeber) in dieser Fassung vereinbart
 
 ## Offene Fragen
 
