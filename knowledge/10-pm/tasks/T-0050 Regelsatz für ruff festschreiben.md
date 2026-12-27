@@ -42,3 +42,16 @@ Punkt 4 der Definition of Done („keine neuen Linter-Befunde") ist wieder prüf
 ## Abhängigkeiten
 
 - keine
+
+## Prüfung
+
+2026-12-27, Umfang: Commit `0af1f38`.
+
+- **`code-reviewer`:** gelaufen. Behoben: Bruch unter Python 3.9, S603 galt nicht für Produktcode,
+  lückenhafte Tests, Auto-Fix-Befehl im Python-Profil, Testklassen, unzutreffende Begründungen
+- **`/security-review`:** Prüfung als Unteragent mit demselben Auftrag, keine Schwachstelle ab
+  Konfidenz 8. Die Syntaxbäume der starren Hooks sind vor und nach der Änderung gleich
+- **`/code-review`:** gelaufen, 5 Befunde angezeigt, alle behoben
+- Zehn Wege, eine Regel still abzuschalten, an Kopien ausprobiert: alle werden erkannt
+- Der Bruch unter Python 3.9 hat keinen eigenen Test, weil die Suite in der CI mit 3.11 läuft.
+  Einmal von Hand geprüft: 277 Tests grün unter 3.9

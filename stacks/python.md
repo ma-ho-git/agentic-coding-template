@@ -20,7 +20,7 @@ The values below were plausible on 2026-08-19 and were **not** re-checked since.
 | Run one test file | `uv run pytest tests/test_token.py -x` |
 | Coverage | `uv run pytest --cov=src --cov-report=term-missing` |
 | Lint | `uv run ruff check .` |
-| Auto-fix | `uv run ruff check --fix . && uv run ruff format .` |
+| Auto-fix | `uv run ruff check --fix .`; `ruff format` only on your own code (`src`), never on `.` — it would rewrite the hooks |
 | Type check | `uv run mypy src` |
 | Dependency audit | `uv run pip-audit` |
 | Build | `uv build` |

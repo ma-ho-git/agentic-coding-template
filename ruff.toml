@@ -9,6 +9,11 @@
 target-version = "py311"
 line-length = 100
 
+# These run on whatever python3 the user has; macOS ships 3.9.
+[per-file-target-version]
+".claude/hooks/*" = "py39"
+"tools/*" = "py39"
+
 [lint]
 select = [
     "E", "W", "F",  # errors and dead code
@@ -21,26 +26,33 @@ select = [
     "I", "UP",      # one import order, no outdated syntax
     "RUF100",       # exceptions that no longer suppress anything
 ]
+# Everywhere, product code included: style without consequences only.
 ignore = [
     "UP030",  # numbered {0} placeholders are the house style; no behaviour depends on it
     "UP032",  # same: rewriting working guardrails from format() to f-strings gains nothing
-    "S603",   # fires on every subprocess call, including those with a fixed argument list
 ]
 
 [lint.per-file-ignores]
-# Tooling only. Product code under src/ gets the full set.
+"**/__init__.py" = [
+    "D104",  # usually empty; exempt from the contract block for the same reason
+]
 ".claude/hooks/*" = [
-    "D103",  # main() and one-line helpers: the name says it, a docstring would be filler
+    "D103",  # internal functions, not an API: a comment only where the name does not say it
+    "S603",  # argument list without a shell; the command under test travels via stdin
 ]
 "tools/*" = [
-    "D103",  # as in .claude/hooks: a docstring repeating the name is filler
+    "D103",  # as in .claude/hooks: internal functions, not an API
     "E402",  # scripts put their own folder on sys.path before importing siblings; no package
+    "S603",  # argument lists from this repo's own constants and git, never through a shell
     "S607",  # git is looked up in PATH on purpose, its location differs per system
 ]
 "tests/*" = [
-    "D103",  # test names are sentences describing the behaviour (ADR-0013)
+    "D101",  # test names are sentences describing the behaviour (ADR-0013), classes too
+    "D102",  # as D101, for methods
+    "D103",  # as D101, for functions
     "E402",  # as in tools: sys.path first, then the module under test
     "S101",  # assert is how pytest checks
+    "S603",  # tests start this repo's own scripts
     "S607",  # as in tools: git comes from PATH
 ]
 

@@ -57,7 +57,7 @@ def parse_rows(text):
         cells = table_cells(line)
         if len(cells) != len(COLUMNS) or is_heading(cells):
             continue
-        rows.append(dict(zip(COLUMNS, cells, strict=True)))
+        rows.append(dict(zip(COLUMNS, cells)))
     return rows
 
 
