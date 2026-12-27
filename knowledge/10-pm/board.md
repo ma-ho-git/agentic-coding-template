@@ -15,10 +15,9 @@ kanban-plugin: board
 
 ## Review
 
-- [ ] [[T-0053 git_guard erkennt weitere Schreibweisen]]
-
 ## Done
 
+- [x] [[T-0053 git_guard erkennt weitere Schreibweisen]]
 - [x] [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
 - [x] [[T-0051 Überfällige Wissensnotizen prüfen]]
 - [x] [[T-0050 Regelsatz für ruff festschreiben]]

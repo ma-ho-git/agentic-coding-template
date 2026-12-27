@@ -7,7 +7,7 @@ prioritaet: muss
 stufe:
 quelle: Marcus (Auftraggeber), Projektvorgabe vom 2026-08-19 — "[[Szenario]]"
 nachweis: test
-status: vereinbart
+status: umgesetzt
 tasks: ["[[T-0002 Hooks zur Durchsetzung der Vorgaben]]", "[[T-0053 git_guard erkennt weitere Schreibweisen]]"]
 tags: [topic/requirements, topic/agents]
 created: 2026-08-20
