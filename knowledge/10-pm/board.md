@@ -14,10 +14,9 @@ kanban-plugin: board
 
 ## Review
 
-- [ ] [[T-0049 Starre Hooks geschlossen versagen lassen]]
-
 ## Done
 
+- [x] [[T-0049 Starre Hooks geschlossen versagen lassen]]
 - [x] [[T-0048 Annahmen des Templates neu prüfen]]
 - [x] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
 - [x] [[T-0046 Wissen zur Aufgabe auflisten]]

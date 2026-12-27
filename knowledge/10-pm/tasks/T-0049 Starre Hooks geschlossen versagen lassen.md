@@ -4,13 +4,13 @@ title: Starre Hooks geschlossen versagen lassen
 type: task
 implements: ["[[REQ-0011 Prüfbare Vorgaben werden durchgesetzt, nicht empfohlen]]"]
 infrastruktur: 
-status: review
+status: done
 priority: hoch
 agent: claude-code
 owner: claude-code
 created: 2026-12-27
 started: 2026-12-27
-finished: 
+finished: 2026-12-27
 tags: [topic/agents, stack/claude-code]
 related: ["[[Umgebungs-Manifest]]"]
 ---
