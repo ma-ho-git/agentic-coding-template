@@ -12,12 +12,12 @@ kanban-plugin: board
 
 ## Review
 
-- [ ] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
-- [ ] [[T-0046 Wissen zur Aufgabe auflisten]]
-- [ ] [[T-0045 Notiz beim Fehlschlag einspielen]]
 
 ## Done
 
+- [x] [[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]
+- [x] [[T-0046 Wissen zur Aufgabe auflisten]]
+- [x] [[T-0045 Notiz beim Fehlschlag einspielen]]
 - [x] [[T-0044 Test mit festem Datum läuft ab]]
 - [x] [[T-0043 Erste Schritte nennen den Template-Knopf]]
 - [x] [[T-0042 README auf den gebauten Stand bringen]]

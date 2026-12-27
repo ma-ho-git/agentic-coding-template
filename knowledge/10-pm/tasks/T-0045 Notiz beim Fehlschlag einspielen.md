@@ -3,13 +3,13 @@ id: T-0045
 title: Notiz beim Fehlschlag einspielen
 type: task
 implements: ["[[REQ-0027 Bekannte Lösungen erscheinen beim Fehlschlag]]"]
-status: review
+status: done
 priority: hoch
 agent: claude-code
 owner: claude-code
 created: 2026-12-26
 started: 2026-12-26
-finished:
+finished: 2026-12-27
 tags: [topic/agents, stack/claude-code]
 related: ["[[Hook-Ereignisse bei fehlgeschlagenen Befehlen]]"]
 ---

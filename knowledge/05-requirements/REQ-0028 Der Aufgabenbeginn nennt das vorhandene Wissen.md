@@ -7,11 +7,11 @@ prioritaet: soll
 stufe: Wissensabruf und Prüfung
 quelle: Vorschlag des Agenten vom 2026-10-02 auf Nachfrage von Marcus (Auftraggeber), beauftragt am 2026-12-26
 nachweis: test
-status: vereinbart
+status: umgesetzt
 tasks: ["[[T-0046 Wissen zur Aufgabe auflisten]]"]
 tags: [topic/requirements, topic/agents]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 review_after: 2027-12-26
 related: ["[[Rahmen und Startgate]]", "[[REQ-0004 Dokumentation ist für Mensch und Agent nutzbar]]", "[[REQ-0027 Bekannte Lösungen erscheinen beim Fehlschlag]]"]
 ---

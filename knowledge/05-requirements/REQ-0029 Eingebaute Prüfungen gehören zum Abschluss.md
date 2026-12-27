@@ -7,11 +7,11 @@ prioritaet: soll
 stufe: Wissensabruf und Prüfung
 quelle: Vorschlag des Agenten vom 2026-10-02 auf Nachfrage von Marcus (Auftraggeber), beauftragt am 2026-12-26 — "[[Szenario]]"
 nachweis: review
-status: vereinbart
+status: umgesetzt
 tasks: ["[[T-0047 Eingebaute Prüfungen in den Abschluss aufnehmen]]"]
 tags: [topic/requirements, topic/agents]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 review_after: 2027-12-26
 related: ["[[Rahmen und Startgate]]", "[[REQ-0009 Kein Code mit bekannten Sicherheitslücken]]", "[[REQ-0011 Prüfbare Vorgaben werden durchgesetzt, nicht empfohlen]]"]
 ---
