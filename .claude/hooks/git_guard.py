@@ -9,19 +9,28 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import deny, fail_closed, parse_event, project_dir  # noqa: E402
+from _common import (deny, fail_closed, parse_event, project_dir,  # noqa: E402
+                     required_input)
 
-DENIED = [
-    (r"\bgit\s+push\b[^|;&]*\s(?:--force\b|-f\b)",
+# An option counts only inside the same shell command as its opening.
+SEPARATOR = re.compile(r"[|;&]")
+DENIED_OPTIONS = [
+    (r"\bgit\s+push\b", r"\s(?:--force\b|-f\b)",
      "force-push rewrites published history"),
-    (r"\bgit\s+push\b[^|;&]*\s--mirror\b",
+    (r"\bgit\s+push\b", r"\s--mirror\b",
      "mirror-push can delete remote branches"),
-    (r"\bgit\s+push\b[^|;&]*\s+\S+\s+(?:HEAD:)?(?:main|master)\b",
+    (r"\bgit\s+push\b", r"\s\S+\s+(?:HEAD:)?(?:main|master)\b",
      "direct push to the default branch"),
+    (r"\bgit\s+clean\b", r"-\w*[fx]",
+     "deletes untracked and ignored files irreversibly"),
+    (r"\bgit\s+commit\b", r"\s(?:--no-verify|-n)\b",
+     "skips the pre-commit checks; the guardrails run there"),
+    (r"\bgit\b", r"\bcore\.hooksPath\b",
+     "redirects git hooks away from the installed checks"),
+]
+DENIED = [
     (r"\bgit\s+reset\s+--hard\b",
      "discards uncommitted work irreversibly"),
-    (r"\bgit\s+clean\b[^|;&]*-\w*[fx]",
-     "deletes untracked and ignored files irreversibly"),
     (r"\bgit\s+filter-branch\b|\bgit\s+filter-repo\b",
      "rewrites history"),
     (r"\bgit\s+branch\s+(?:-D|--delete\s+--force)\b",
@@ -30,10 +39,6 @@ DENIED = [
      "recursive delete outside the project"),
     (r"\bgit\s+checkout\s+--\s+\.$|\bgit\s+restore\s+\.$",
      "discards all uncommitted changes in the tree"),
-    (r"\bgit\s+commit\b[^|;&]*\s(?:--no-verify|-n)\b",
-     "skips the pre-commit checks; the guardrails run there"),
-    (r"\bgit\b[^|;&]*\bcore\.hooksPath\b",
-     "redirects git hooks away from the installed checks"),
 ]
 
 
@@ -43,7 +48,31 @@ HEREDOC = re.compile(r"(?<!<)<<-?[ \t]*(['\"])(\w+)\1")
 SHELL = re.compile(r"\b(?:ba|da|z|k|s)?sh\b|\beval\b")
 
 
+def has_option(command, opening, option):
+    """True when the option follows the opening with no separator in between.
+
+    Two linear searches instead of one pattern: joined, every opening scans to the
+    end, and a long harmless command outlasts the hook timeout and is refused.
+    """
+    option, found, barrier = re.compile(option), None, -1
+    for start in re.finditer(opening, command):
+        if start.end() <= barrier:
+            continue
+        if found is None or found.start() < start.end():
+            found = option.search(command, start.end())
+        if not found:
+            return False
+        between = SEPARATOR.search(command, start.end(), found.start())
+        if not between:
+            return True
+        barrier = between.start()
+    return False
+
+
 def find_violation(command):
+    for opening, option, reason in DENIED_OPTIONS:
+        if has_option(command, opening, option):
+            return reason
     for pattern, reason in DENIED:
         if re.search(pattern, command):
             return reason
@@ -102,7 +131,7 @@ def known_solution(message, command):
 
 def main():
     event = parse_event()
-    command = (event.get("tool_input") or {}).get("command") or ""
+    command = required_input(event, "command")
     reason = find_violation(command)
     if reason:
         message = "Blocked by .claude/rules/agent-conduct.md: {0}.".format(reason)

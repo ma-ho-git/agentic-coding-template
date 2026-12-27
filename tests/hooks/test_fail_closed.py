@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -50,7 +51,9 @@ def test_no_blocking_hook_is_forgotten():
 @pytest.mark.parametrize("payload", [
     b"{kaputt", b"[]", b"null", b'{"tool_input": "x"}', b"\xff\xfe\x00",
     b'{"tool_input": {"command": 5, "file_path": 5}}',
-], ids=["broken", "list", "null", "flat", "binary", "number"])
+    b"", b"{}", b'{"tool_input": null}', b'{"tool_input": {"cmd": "ls", "path": "a.md"}}',
+], ids=["broken", "list", "null", "flat", "binary", "number",
+        "empty", "no input", "null input", "renamed"])
 def test_unreadable_payload_is_refused(name, payload):
     result = raw_run(name, payload)
     assert result.returncode == REFUSED
@@ -88,3 +91,22 @@ def test_normal_exit_is_left_alone():
     with pytest.raises(SystemExit) as stop:
         _common.fail_closed(lambda: sys.exit(0))
     assert stop.value.code == 0
+
+
+@pytest.mark.parametrize("name", ["check_secrets.py", "check_contract.py", "check_task.py"])
+@pytest.mark.parametrize("payload", [b"{kaputt", b"\xff\xfe\x00"], ids=["broken", "binary"])
+def test_check_after_write_fails_visibly(name, payload):
+    """Too late to refuse, but a skipped rigid check must leave a trace."""
+    result = raw_run(name, payload)
+    assert result.returncode != 0
+    assert result.stderr
+
+
+@pytest.mark.parametrize("text", ["git push origin feature ", "git clean ", "git commit ", "rm -" + "r" * 30])
+def test_long_harmless_command_is_judged_in_time(text):
+    """Past the hook timeout even a harmless command would be refused."""
+    command = "echo " + text * (300_000 // len(text))
+    started = time.monotonic()
+    result = raw_run("git_guard.py", json.dumps({"tool_input": {"command": command}}).encode())
+    assert (result.returncode, result.stdout) == (0, b"")
+    assert time.monotonic() - started < 5

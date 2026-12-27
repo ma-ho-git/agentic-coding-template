@@ -24,7 +24,7 @@ merkte. Claude Code bietet seit v2.1.295 `"onFailure": "block"`.
 
 Zwei Schichten, weil keine allein reicht:
 
-- **Im Skript:** Absturz und unlesbare Eingabe enden mit Exit-Code 2. Wirkt in jeder Version
+- **Im Skript:** Absturz sowie unlesbare oder unvollständige Eingabe enden mit Exit-Code 2. Wirkt in jeder Version
   und nennt die Ursache
 - **In `settings.json`:** `onFailure` für alles, was das Skript nicht selbst merken kann:
   fehlender Interpreter, Syntaxfehler, Zeitüberschreitung
@@ -55,3 +55,7 @@ Gemessen in echten Sitzungen:
   ändern. Reparieren muss der Mensch: [[Kaputter Hook sperrt den Agenten aus]]
 - Ein Hook darf bei harmlosen Aufrufen nie abstürzen. Dabei gefunden: Die Eingabe wurde in der
   Kodierung des Systems gelesen, unter Windows wäre jeder Befehl mit `”` blockiert worden
+- Ein Hook muss auch rechtzeitig fertig werden: Die Muster in `git_guard` brauchten für sehr
+  lange Befehle mehr als 15 Sekunden. Sie suchen jetzt in linearer Zeit
+- `check_armed.py` startet die Hooks über den Eintrag in `settings.json`. Vorher meldete es ARMED,
+  obwohl der eingetragene Befehl gar nicht startete

@@ -25,10 +25,10 @@ abgelehnt statt durchgelassen.
 ## Akzeptanzkriterien
 
 - [x] Entscheidung des Auftraggebers zum Preis liegt vor (siehe Kontext)
-- [ ] Beide `PreToolUse`-Hooks tragen `"onFailure": "block"`, ein Test prüft das in `settings.json`
-- [ ] In einer echten Sitzung vorgeführt: absichtlich kaputter Hook, der Befehl läuft nicht
-- [ ] Verhalten auf Claude Code vor v2.1.295 geklärt und dokumentiert
-- [ ] `guardrails.md` und [[Durchsetzungsschicht - Ankerpunkte und bekannte Umgehungen]] angepasst
+- [x] Beide `PreToolUse`-Hooks tragen `"onFailure": "block"`, ein Test prüft das in `settings.json`
+- [x] In einer echten Sitzung vorgeführt: absichtlich kaputter Hook, der Befehl läuft nicht
+- [x] Verhalten auf Claude Code vor v2.1.295 geklärt und dokumentiert
+- [x] `guardrails.md` und [[Durchsetzungsschicht - Ankerpunkte und bekannte Umgehungen]] angepasst
 
 ## Kontext
 
@@ -44,3 +44,16 @@ abgelehnt statt durchgelassen.
 ## Abhängigkeiten
 
 - keine
+
+## Prüfung
+
+2026-12-27, Umfang: Commit `b5bdd2b`.
+
+- **`code-reviewer`:** gelaufen. Behoben: Reparaturanleitung, `check_armed.py` prüfte nicht den
+  eingetragenen Befehl, unvollständige Eingabe passierte, stille Prüfungen nach dem Schreiben,
+  Zeitgrenze bei sehr langen Befehlen
+- **`/security-review`:** Prüfung als Unteragent mit demselben Auftrag, keine Schwachstelle ab
+  Konfidenz 8
+- **`/code-review`:** gelaufen, 6 Befunde angezeigt, alle behoben
+- Umbau der Muster in `git_guard` gegen die alte Fassung verglichen: 400.000 zufällige Befehle,
+  keine Abweichung

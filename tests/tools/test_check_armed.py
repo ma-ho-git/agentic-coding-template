@@ -40,3 +40,20 @@ def test_foreign_precommit_not_counted(tmp_path):
 
 def test_known_errors_has_a_canary(tmp_path):
     assert "known_errors.py" in dict(check_armed.hook_canaries(str(tmp_path)))
+
+
+def test_registered_command_is_what_gets_proven(tmp_path, monkeypatch):
+    """A script that works is worth nothing when its registration cannot start it."""
+    monkeypatch.setattr(check_armed, "registered_command", lambda name: "python3-fehlt " + name)
+    assert not any(armed for _, armed in check_armed.hook_canaries(str(tmp_path)))
+
+
+def test_unregistered_hook_is_not_armed(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_armed, "registered_command", lambda name: "")
+    assert not check_armed.guard_armed(str(tmp_path))
+
+
+def test_hanging_hook_counts_as_failed(tmp_path, monkeypatch):
+    monkeypatch.setattr(check_armed, "registered_command", lambda name: "exec sleep 30")
+    monkeypatch.setattr(check_armed, "HOOK_SECONDS", 0.2)
+    assert not check_armed.guard_armed(str(tmp_path))

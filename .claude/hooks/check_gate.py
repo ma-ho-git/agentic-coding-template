@@ -12,7 +12,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import (deny, fail_closed, is_code, load_config,  # noqa: E402
-                     matches_any, parse_event, project_dir, relative, target_path)
+                     matches_any, parse_event, project_dir, relative, required_input,
+                     target_path)
 
 GATE = os.path.join("knowledge", "05-requirements", "baseline.md")
 OPEN_MARKER = "baseline_status: vereinbart"
@@ -88,6 +89,7 @@ def is_product_code(rel_path, path):
 
 def main():
     event = parse_event()
+    required_input(event, "file_path")
     path = target_path(event)
     if not path:
         sys.exit(0)

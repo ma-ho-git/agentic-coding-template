@@ -30,6 +30,7 @@ Prüfkriterien: `.claude/rules/agent-conduct.md`.
 | 2026-08-20 | Suche nach bestehenden Lösungen (`/solution-scan`) | `researcher` | ja | Viele abgerufene Projektseiten füllen sonst den Hauptkontext; das Ergebnis ist je Kandidat gegen die REQ-IDs prüfbar. **Die Bewertung bleibt beim Hauptagenten** — delegiert wird das Abrufen, nicht das Urteil | offen |
 | 2026-12-26 | Recherche zu externer Doku: Hook-Ereignisse und eingebaute Befehle | `web-fetch` | ja | Gleiche Art wie der Eintrag vom 2026-08-19 | gelohnt: falsche Annahme zum Hook-Ereignis vor dem Bauen gefunden; Teile nur als Zusammenfassung belegt |
 | 2026-12-26 | Prüfung vor dem Abschluss: Projektregeln und Sicherheit | `code-reviewer`, `general-purpose` | ja | Seit REQ-0029 vorgeschrieben; frischer Blick auf eigenen Code | gelohnt: beide fanden unabhängig dieselbe Lücke in `git_guard`; zusammen rund 210.000 Token |
+| 2026-12-27 | Prüfung vor dem Abschluss von T-0049 | `code-reviewer`, `general-purpose` | ja | Gleiche Art wie der Eintrag vom 2026-12-26 | gelohnt: `code-reviewer` fand eine unbrauchbare Reparaturanleitung und einen Nachweis, der das Falsche prüfte; Sicherheitsprüfung ohne Befund; zusammen rund 200.000 Token |
 
 ## Daumenregeln (aus den bisherigen Fällen)
 

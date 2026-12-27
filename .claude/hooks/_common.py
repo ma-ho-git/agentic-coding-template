@@ -32,6 +32,17 @@ def read_event():
         return {}
 
 
+def required_input(event, field):
+    """The tool input a PreToolUse hook has to judge; ValueError when it is missing.
+
+    Without it there is nothing to check, and "nothing found" would read as approval.
+    """
+    value = (event.get("tool_input") or {}).get(field)
+    if value is None:
+        raise ValueError("the payload has no tool_input.{0}".format(field))
+    return value
+
+
 def project_dir():
     return os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 

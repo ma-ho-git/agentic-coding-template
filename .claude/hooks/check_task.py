@@ -6,7 +6,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import block, matches_any, read_event, relative, target_path  # noqa: E402
+from _common import block, matches_any, parse_event, relative, target_path  # noqa: E402
 
 TASK_GLOBS = ["knowledge/10-pm/tasks/*.md"]
 HINT = (
@@ -45,7 +45,7 @@ def serves_requirement(block_text):
 
 
 def main():
-    event = read_event()
+    event = parse_event()
     path = target_path(event)
     if not path or not os.path.exists(path):
         sys.exit(0)

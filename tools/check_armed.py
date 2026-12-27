@@ -19,12 +19,15 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
-HOOKS_DIR = os.path.normpath(os.path.join(TOOLS_DIR, "..", ".claude", "hooks"))
+REPO_ROOT = os.path.dirname(TOOLS_DIR)
+SETTINGS = os.path.join(REPO_ROOT, ".claude", "settings.json")
+HOOK_SECONDS = 15        # the hook timeout in settings.json
 sys.path.insert(0, TOOLS_DIR)
 from install_hooks import MARKER, hooks_directory  # noqa: E402
 
@@ -40,12 +43,25 @@ BUSY_FUNCTION = ("def busy():\n"
                  + "\n    return slot_0\n")
 
 
+def registered_command(name):
+    """The command settings.json starts this hook with, empty when unregistered."""
+    with open(SETTINGS, encoding="utf-8") as handle:
+        events = json.load(handle)["hooks"].values()
+    commands = [hook["command"] for groups in events for group in groups
+                for hook in group["hooks"] if name in hook["command"]]
+    return commands[0].replace("${CLAUDE_PROJECT_DIR}", REPO_ROOT) if commands else ""
+
+
 def run_hook(name, event, root):
-    """One hook as a subprocess against a given project root."""
+    """One hook, started the way Claude Code starts it, against a given project root."""
     environment = dict(os.environ, CLAUDE_PROJECT_DIR=root)
-    return subprocess.run(
-        [sys.executable, os.path.join(HOOKS_DIR, name)],
-        input=json.dumps(event), capture_output=True, text=True, env=environment)
+    command = registered_command(name) or "exit 1"
+    try:
+        return subprocess.run([shutil.which("bash") or "sh", "-c", command],
+                              input=json.dumps(event), capture_output=True, text=True,
+                              env=environment, timeout=HOOK_SECONDS, check=False)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return subprocess.CompletedProcess(command, 1, "", str(error))
 
 
 def denies(result):

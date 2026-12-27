@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import (advise, block, is_code, load_config, matches_any,  # noqa: E402
-                     read_event, relative, target_path)
+                     parse_event, relative, target_path)
 
 REQUIRED_KEYS = ("provides", "depends-on", "consumers", "invariants", "updated")
 HEADER_WINDOW = 60
@@ -50,7 +50,7 @@ def exempt(rel_path, config, lines):
 
 
 def main():
-    event = read_event()
+    event = parse_event()
     path = target_path(event)
     if not path or not is_code(path) or not os.path.exists(path):
         sys.exit(0)

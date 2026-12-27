@@ -7,7 +7,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import block, read_event, relative, target_path  # noqa: E402
+from _common import block, parse_event, relative, target_path  # noqa: E402
 
 PATTERNS = [
     (r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----", "private key block"),
@@ -54,7 +54,7 @@ def scan(text):
 
 
 def main():
-    event = read_event()
+    event = parse_event()
     text = written_text(event)
     if not text:
         sys.exit(0)
