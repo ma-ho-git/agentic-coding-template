@@ -64,3 +64,13 @@ def test_guard_must_know_the_bundled_switch(tmp_path, monkeypatch):
     """One refused spelling proves little: the short form once walked past the guard."""
     monkeypatch.setattr(check_armed, "BUNDLED_SKIP", "git status")
     assert not check_armed.guard_armed(str(tmp_path))
+
+
+def test_secret_files_have_a_canary(tmp_path):
+    assert "check_secret_files.py" in dict(check_armed.hook_canaries(str(tmp_path)))
+
+
+def test_refusing_every_file_does_not_count_as_armed(tmp_path, monkeypatch):
+    """The template next to the secret file must stay writable."""
+    monkeypatch.setattr(check_armed, "PASSED_NAME", ".env")
+    assert not check_armed.secret_files_armed(str(tmp_path))

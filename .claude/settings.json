@@ -35,6 +35,13 @@
             "timeout": 15,
             "onFailure": "block",
             "statusMessage": "Checking the start gate..."
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/check_secret_files.py",
+            "timeout": 15,
+            "onFailure": "block",
+            "statusMessage": "Checking the file name..."
           }
         ]
       }

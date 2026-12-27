@@ -4,12 +4,12 @@ title: Geheimnisdateien am Namen erkennen
 type: task
 implements: ["[[REQ-0030 Geheimnisdateien werden abgelehnt]]"]
 infrastruktur:
-status: ready
+status: doing
 priority: mittel
 agent: claude-code
-owner:
+owner: claude-code
 created: 2026-12-27
-started:
+started: 2026-12-27
 finished:
 tags: [topic/guardrails, stack/python]
 related: ["[[Spec Kit mit spec-gates im Vergleich]]", "[[REQ-0009 Kein Code mit bekannten Sicherheitslücken]]"]

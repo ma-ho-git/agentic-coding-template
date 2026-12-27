@@ -26,5 +26,7 @@
   "_gate_comment": "Paths the start gate never blocks: tooling, tests and examples are not the product. Everything that is not a source file is exempt anyway.",
   "gate_exempt_globs": [
     ".claude/**", "tools/**", "tests/**", "examples/**", "cowork/**"
-  ]
+  ],
+  "_secret_files_comment": "Files named like a secret that hold none, as path: reason. Example: {\"tests/data/ca.pem\": \"public test certificate\"}. Globs allowed. An entry without a reason does not count. The user decides, not the agent.",
+  "secret_file_exceptions": {}
 }

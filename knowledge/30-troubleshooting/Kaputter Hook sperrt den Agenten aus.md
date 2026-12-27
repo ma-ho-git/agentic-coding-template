@@ -34,7 +34,7 @@ PreToolUse:Bash hook error: ... failed; blocking because onFailure is "block"
 ## Ursache
 
 - `python3` fehlt oder heißt anders. Unter Windows heißt der Befehl oft `python` oder `py`
-- `git_guard.py`, `check_gate.py` oder `_common.py` ist beschädigt
+- `git_guard.py`, `check_gate.py`, `check_secret_files.py` oder `_common.py` ist beschädigt
 - Der Hook braucht länger als 15 Sekunden
 
 ## Lösung
@@ -49,7 +49,7 @@ Im eigenen Terminal, außerhalb von Claude Code, im Projektordner:
    - Änderung noch nicht committet: `git restore --staged --worktree .claude/hooks/git_guard.py`
    - Schon committet: `git log --oneline -- .claude/hooks/git_guard.py`, dann mit der Kennung
      eines früheren Stands `git restore --source=<Kennung> .claude/hooks/git_guard.py`
-   - Das Gleiche für `_common.py`, das beide Hooks benutzen
+   - Das Gleiche für `_common.py`, das alle Hooks benutzen
 4. Hilft nichts davon: in `.claude/settings.json` ganz oben `"disableAllHooks": true,`
    eintragen. Dann läuft **keine** Leitplanke mehr beim Werkzeugaufruf, nur noch Commit und CI.
    Den Agenten reparieren lassen und die Zeile **wieder entfernen**

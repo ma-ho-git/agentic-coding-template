@@ -38,6 +38,8 @@ from install_hooks import MARKER, hooks_directory
 FAKE_ACCESS_KEY = "AKIA" + "QZMJ3K7WPBXR2LDV"
 DESTRUCTIVE_COMMAND = "git push " + "--for" + "ce origin ma" + "in"
 BUNDLED_SKIP = "git com" + "mit -" + "nm x"
+REFUSED_NAME = ".env"
+PASSED_NAME = ".env.example"
 UNCONTRACTED = "\n".join("value_{0} = {0}".format(index) for index in range(12)) + "\n"
 BUSY_FUNCTION = ("def busy():\n"
                  + "\n".join("    slot_{0} = {0}".format(index) for index in range(25))
@@ -105,6 +107,14 @@ def gate_armed(root):
     return denies(run_hook("check_gate.py", event, root))
 
 
+def secret_files_armed(root):
+    """The secret file is refused, the template next to it is not."""
+    refused, passed = (
+        run_hook("check_secret_files.py", {"tool_input": {"file_path": name}}, root)
+        for name in (REFUSED_NAME, PASSED_NAME))
+    return denies(refused) and passed.returncode == 0 and not denies(passed)
+
+
 def secrets_armed(root):
     path = write_canary(root, "leak.py", 'aws_access_key_id = "' + FAKE_ACCESS_KEY + '"\n')
     return run_hook("check_secrets.py", file_event(path), root).returncode == 2
@@ -145,6 +155,7 @@ def hook_canaries(root):
     """Every guardrail against its canary, inside the given scratch root."""
     return [
         ("check_gate.py", gate_armed(root)),
+        ("check_secret_files.py", secret_files_armed(root)),
         ("check_secrets.py", secrets_armed(root)),
         ("check_contract.py", contract_armed(root)),
         ("check_task.py", task_armed(root)),

@@ -2,13 +2,15 @@
 # provides:   one command running every rule check over a set of changed files;
 #             modes --staged | --range A..B | --all | explicit paths; exit 1 on failure
 # depends-on: tools/ci_check.py#check_file, .claude/hooks/check_gate.py,
+#             .claude/hooks/check_secret_files.py#is_refused,
 #             .claude/hooks/_common.py#is_code, .claude/hooks/_common.py#load_config,
 #             tools/check_vault.py, tools/check_traceability.py, tools/check_licenses.py
 # consumers:  .git/hooks/pre-commit (written by tools/install_hooks.py),
 #             .github/workflows/rules.yml
 # invariants: read-only; blocking failures come only from rigid checks and the gate;
 #             the missing-tests hint never fails the run; a git error yields an empty
-#             file set, never a crash
+#             file set, never a crash; a file refused by name is never opened, so its
+#             content cannot reach a log
 # updated:    2026-12-27
 
 #!/usr/bin/env python3
@@ -31,7 +33,8 @@ HOOKS_DIR = os.path.normpath(os.path.join(TOOLS_DIR, "..", ".claude", "hooks"))
 sys.path.insert(0, TOOLS_DIR)
 sys.path.insert(0, HOOKS_DIR)
 import ci_check
-from _common import FLEXIBLE, is_code, load_config
+from _common import FLEXIBLE, RIGID, is_code, load_config
+from check_secret_files import WAY_FORWARD, is_refused
 
 REPO_CHECKS = ("check_vault.py", "check_traceability.py", "check_licenses.py")
 TEST_DIRS = ("tests", "__tests__", "spec")
@@ -121,6 +124,15 @@ def gate_failures(paths):
     return failures
 
 
+def report_secret_files(paths):
+    """Name the files refused by name, then the way forward once for all of them."""
+    for path in paths:
+        print("{0} SECRET FILE: {1} must not be committed.".format(RIGID, path), file=sys.stderr)
+    if paths:
+        print("\n" + WAY_FORWARD + "\nTake it out of the commit: git rm --cached <file>\n",
+              file=sys.stderr)
+
+
 def repo_failures():
     """Repo-wide checks; their output appears only when they fail."""
     failures = 0
@@ -138,7 +150,10 @@ def main():
     if collected is None:
         print(USAGE, file=sys.stderr)
         sys.exit(2)
-    paths = [path for path in collected if os.path.isfile(path)]
+    # before the isfile filter: a staged file may be gone from disk and still be committed
+    secret_files = [path for path in collected if is_refused(path)]
+    report_secret_files(secret_files)
+    paths = [path for path in collected if os.path.isfile(path) and path not in secret_files]
     failures = sum(ci_check.check_file(path) for path in paths)
     gate = gate_failures(paths)
     for line in gate:
@@ -146,7 +161,7 @@ def main():
     hint = missing_tests_hint(paths, load_config().get("flag_missing_tests", True))
     if hint:
         print(hint)
-    failures += len(gate) + repo_failures()
+    failures += len(secret_files) + len(gate) + repo_failures()
     if failures:
         print("\ncheck_all: {0} blocking finding(s).".format(failures), file=sys.stderr)
     sys.exit(1 if failures else 0)

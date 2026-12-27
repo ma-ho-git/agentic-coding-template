@@ -19,7 +19,7 @@ from hook_runner import HOOKS_DIR, REPO_ROOT
 sys.path.insert(0, HOOKS_DIR)
 import _common
 
-BLOCKING = ("git_guard.py", "check_gate.py")
+BLOCKING = ("git_guard.py", "check_gate.py", "check_secret_files.py")
 REFUSED = 2
 
 

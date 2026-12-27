@@ -13,6 +13,10 @@ or a reviewer with a security habit would catch it in one read.
 - **Secrets never enter the repo.** Not in code, tests, fixtures, comments, commit messages,
   or the knowledge base. Use environment variables and document the variable name only.
   A secrets hook blocks commits and writes that look like credentials.
+- **Secret files are the user's.** `.env`, private keys, keystores, `credentials.json` and the like
+  are refused by name, on write, at commit and in CI. The agent keeps `.env.example`, the user
+  creates the real file. A file that only looks like one (public test certificate) goes into
+  `secret_file_exceptions` in `.claude/hooks/config.json`, with the reason, by the user's decision.
 - **Validate at the boundary.** Everything from outside the process is untrusted:
   HTTP, CLI arguments, files, environment, database rows, other services.
   Validate type, range, length, and format on entry — not at the point of use.
@@ -31,7 +35,7 @@ or a reviewer with a security habit would catch it in one read.
 - Disable TLS verification, even "temporarily", even in tests.
 - `eval`, `exec`, deserialization of untrusted data, or shelling out with interpolated input.
 - Swallow an authentication or authorization error.
-- Commit a `.env` with real values.
+- Commit a `.env`, whatever is in it.
 
 ## Review checklist
 

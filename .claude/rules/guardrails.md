@@ -43,6 +43,7 @@ a wrongly flexible one costs quality.
 | Check | Class | Enforced by |
 | --- | --- | --- |
 | Credentials in a write | rigid | `check_secrets.py`, exit 2 |
+| Files that hold secrets by name (`.env`, private keys) | rigid | `check_secret_files.py`, `deny`; commit and CI via `check_all.py` |
 | Missing `@contract` block | rigid | `check_contract.py`, exit 2 |
 | Task without a requirement | rigid | `check_task.py`, exit 2 |
 | Destructive git commands | rigid | `git_guard.py`, `deny` |
@@ -129,6 +130,9 @@ The known bypasses, written down instead of wished away:
   What only takes shape at run time passes: variables, brace expansion, script files, git
   called from a Python list. So does a push without a target while the default branch is
   checked out. Branch protection on the server is the answer to those.
+- **A secret file written through Bash exists until the commit.** Only there and in CI is its
+  name seen. CI compares the two ends of a push: a secret file added and deleted again inside
+  one push passes, although the history keeps it. The commit hook is what stops that case.
 - **A fresh clone is not armed.** Git hooks live in `.git/hooks/`, which no clone carries.
   Measured, not assumed: a real clone reports every hook armed and the commit anchor missing.
   `/bootstrap` installs it and then proves it. The same applies to the template's own state -
@@ -137,8 +141,8 @@ The known bypasses, written down instead of wished away:
   had a repository added, and every thread of a claude.ai project ignore the hooks in
   `.claude/settings.json`. The rules still load, so it looks normal. Only commit and CI hold
   there. The sign: no "Project state" brief at session start.
-- **A broken hook refuses, but only before a tool call.** `git_guard.py` and `check_gate.py`
-  fail closed (`ADR-0015`): a crash or unreadable input is refused by the script itself, a
+- **A broken hook refuses, but only before a tool call.** `git_guard.py`, `check_gate.py` and
+  `check_secret_files.py` fail closed (`ADR-0015`): a crash or unreadable input is refused by the script itself, a
   missing interpreter or a timeout by `"onFailure": "block"`. Two gaps remain: Claude Code
   before v2.1.295 ignores `onFailure`, and the PostToolUse checks still fail open - the write
   has already happened, commit and CI catch it. `/bootstrap` therefore proves the hooks fire
