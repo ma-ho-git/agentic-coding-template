@@ -8,7 +8,7 @@ import sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-import task_context  # noqa: E402
+import task_context
 
 REQUIREMENT = "REQ-0001 Etwas"
 

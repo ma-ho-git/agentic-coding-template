@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "..", "examples", "slugify")
 ))
 
-from article import article_url  # noqa: E402
+from article import article_url
 
 
 def test_builds_url_from_title(): assert article_url("Hello World") == "/articles/hello-world"

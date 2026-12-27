@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import check_licenses as licences  # noqa: E402
+import check_licenses as licences
 
 HEADER = (
     "| Komponente | Version | Lizenz | Lizenztext | Pflichten | Quelle (abgerufen) |\n"

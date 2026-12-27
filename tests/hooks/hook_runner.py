@@ -22,6 +22,7 @@ def run_hook(name, event=None, project_dir=None):
         capture_output=True,
         text=True,
         env=env,
+        check=False,
         timeout=15,  # the hook timeout in settings.json; a hang must fail, not wait
     )
     return result.returncode, result.stdout, result.stderr

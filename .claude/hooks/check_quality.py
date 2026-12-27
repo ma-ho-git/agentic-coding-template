@@ -8,8 +8,15 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import (advise, is_code, load_config, matches_any, read_event,  # noqa: E402
-                     relative, target_path)
+from _common import (
+    advise,
+    is_code,
+    load_config,
+    matches_any,
+    read_event,
+    relative,
+    target_path,
+)
 
 SIGNATURE = re.compile(
     r"(?:function\s+(?P<fn>\w+)|(?:const|let|var)\s+(?P<cn>\w+)\s*=\s*(?:async\s*)?\("
@@ -180,7 +187,8 @@ def main():
     rel = relative(path)
     if matches_any(rel, SKIP_GLOBS):
         sys.exit(0)
-    source = open(path, encoding="utf-8", errors="replace").read()
+    with open(path, encoding="utf-8", errors="replace") as handle:
+        source = handle.read()
     limits = read_limits()
     findings = inspect_python(source, limits) if path.endswith(".py") \
         else inspect_generic(source, limits)

@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import check_traceability as trace  # noqa: E402
+import check_traceability as trace
 
 TASK = (
     "---\n"

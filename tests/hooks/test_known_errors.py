@@ -12,11 +12,10 @@ import sys
 import time
 
 import pytest
-
 from hook_runner import REPO_ROOT, run_hook
 
 sys.path.insert(0, REPO_ROOT + "/.claude/hooks")
-import git_guard  # noqa: E402
+import git_guard
 
 HEREDOC = "Deutsche Anführungszeichen brechen Python-Heredocs"
 WIKILINK = "Wikilink über Zeilenumbruch wird nicht erkannt"

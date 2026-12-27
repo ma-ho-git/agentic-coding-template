@@ -6,7 +6,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import block, matches_any, parse_event, relative, target_path  # noqa: E402
+from _common import block, matches_any, parse_event, relative, target_path
 
 TASK_GLOBS = ["knowledge/10-pm/tasks/*.md"]
 HINT = (

@@ -6,7 +6,7 @@
 # consumers:  .github/workflows/rules.yml, tools/check_all.py
 # invariants: read-only; never writes to the repo; reuses hook scripts via subprocess,
 #             no rule logic duplicated here
-# updated:    2026-08-20
+# updated:    2026-12-27
 #!/usr/bin/env python3
 """Run the repo's own hooks against a list of files - for CI, no stdin event.
 
@@ -41,6 +41,7 @@ def run_hook(name, event):
         input=json.dumps(event),
         capture_output=True,
         text=True,
+        check=False,
     )
     return result.returncode, result.stdout, result.stderr
 

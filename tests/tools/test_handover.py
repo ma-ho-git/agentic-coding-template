@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import handover  # noqa: E402
+import handover
 
 BASELINE = "---\ntitle: Rahmen\nbaseline_status: vereinbart\n---\n\nText\n"
 SCAN = "---\ntitle: Fremdlösungen\nscan_status: gesucht\n---\n\nText\n"

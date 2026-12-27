@@ -23,8 +23,8 @@ creep).
 | Run all tests | `uv run pytest` (or plain `pytest` until `pyproject.toml` exists) |
 | Run one test file | `pytest tests/hooks/test_known_errors.py -x` |
 | Coverage | `pytest --cov=.claude/hooks --cov=tools --cov-report=term-missing` (needs `pytest-cov`, not installed) |
-| Lint | `ruff check .` — no rule set pinned, so results shift with every ruff release (T-0050) |
-| Auto-fix | `ruff check --fix . && ruff format .` |
+| Lint | `ruff check .` — rule set and reasons in `ruff.toml`; CI pins the ruff release in `.github/workflows/rules.yml` |
+| Auto-fix | `ruff check --fix .` — no `ruff format`: never adopted here, it would rewrite nearly every file |
 | Type check | `mypy .claude/hooks tools` |
 | Dependency audit | `pip-audit` (no third-party deps currently, so low-value until any are added) |
 | Build | n/a — this repo ships as a template, not a package |
@@ -42,7 +42,8 @@ creep).
 
 - Docstring style: **Google** (`Args:`, `Returns:`, `Raises:`)
 - Rendering tool: none set up (no Sphinx) — not needed for internal tooling scripts
-- Enforced by: `ruff` rule set `D` (pydocstyle), convention `google`
+- Enforced by: `ruff` rule set `D` (pydocstyle), convention `google`, in CI. `D103` (missing
+  function docstring) is off for tooling and tests, on for product code
 
 ## Contract comment syntax
 

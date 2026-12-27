@@ -49,6 +49,7 @@ a wrongly flexible one costs quality.
 | Production code before the framework is agreed | rigid | `check_gate.py`, `deny` |
 | Production code before the existing-solutions decision | rigid | `check_gate.py`, `deny` |
 | Registered component without its licence text | CI | `check_licenses.py`, error in CI |
+| Linter findings (`ruff.toml`) | CI | `ruff check .`, error in CI |
 | Assignments, parameters, name length | flexible | `check_quality.py`, hint |
 | Nesting depth, file length | flexible | `check_quality.py`, hint |
 | Exception dropped without a reason | flexible | `check_quality.py`, hint |

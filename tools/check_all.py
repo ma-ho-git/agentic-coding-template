@@ -9,7 +9,7 @@
 # invariants: read-only; blocking failures come only from rigid checks and the gate;
 #             the missing-tests hint never fails the run; a git error yields an empty
 #             file set, never a crash
-# updated:    2026-08-20
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """Every rule check in one run - the commit choke point and CI both call this.
@@ -30,8 +30,8 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 HOOKS_DIR = os.path.normpath(os.path.join(TOOLS_DIR, "..", ".claude", "hooks"))
 sys.path.insert(0, TOOLS_DIR)
 sys.path.insert(0, HOOKS_DIR)
-import ci_check  # noqa: E402
-from _common import FLEXIBLE, is_code, load_config  # noqa: E402
+import ci_check
+from _common import FLEXIBLE, is_code, load_config
 
 REPO_CHECKS = ("check_vault.py", "check_traceability.py", "check_licenses.py")
 TEST_DIRS = ("tests", "__tests__", "spec")
@@ -41,7 +41,7 @@ USAGE = "usage: check_all.py --staged | --range A..B | --all | <file> ..."
 
 def run_git(arguments):
     """Stdout of a git command; empty on failure - a missing ref is not a crash."""
-    result = subprocess.run(["git"] + arguments, capture_output=True, text=True)
+    result = subprocess.run(["git"] + arguments, capture_output=True, text=True, check=False)
     return result.stdout if result.returncode == 0 else ""
 
 
@@ -126,7 +126,7 @@ def repo_failures():
     failures = 0
     for name in REPO_CHECKS:
         result = subprocess.run([sys.executable, os.path.join(TOOLS_DIR, name)],
-                                capture_output=True, text=True)
+                                capture_output=True, text=True, check=False)
         if result.returncode != 0:
             print(result.stdout + result.stderr, file=sys.stderr)
             failures += 1

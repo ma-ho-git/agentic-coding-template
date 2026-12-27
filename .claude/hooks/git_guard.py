@@ -9,8 +9,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import (deny, fail_closed, parse_event, project_dir,  # noqa: E402
-                     required_input)
+from _common import deny, fail_closed, parse_event, project_dir, required_input
 
 # An option counts only inside the same shell command as its opening.
 SEPARATOR = re.compile(r"[|;&]")
@@ -122,7 +121,7 @@ def known_solution(message, command):
                                 input=json.dumps([command, REFUSED + message]), capture_output=True,
                                 text=True, timeout=LOOKUP_SECONDS, check=True)
         found = json.loads(answer.stdout)
-    except Exception:  # comfort feature: whatever breaks here must not lift the refusal
+    except Exception:  # noqa: BLE001 - comfort feature, its failure must not lift the refusal
         return ""
     if not found:
         return ""

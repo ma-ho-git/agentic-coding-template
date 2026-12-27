@@ -5,7 +5,7 @@
 # consumers:  .github/workflows/rules.yml
 # invariants: read-only; a missing register means no components, not an error;
 #             checks completeness only - whether a licence fits is a human decision
-# updated:    2026-08-20
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """Validate that every registered third-party component carries its licence text.
@@ -57,7 +57,7 @@ def parse_rows(text):
         cells = table_cells(line)
         if len(cells) != len(COLUMNS) or is_heading(cells):
             continue
-        rows.append(dict(zip(COLUMNS, cells)))
+        rows.append(dict(zip(COLUMNS, cells, strict=True)))
     return rows
 
 

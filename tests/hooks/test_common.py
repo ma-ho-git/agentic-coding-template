@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", ".claude", "hooks")
 ))
 
-from _common import matches_any  # noqa: E402
+from _common import matches_any
 
 # The real exemption list from .claude/hooks/config.json.
 EXEMPT = [

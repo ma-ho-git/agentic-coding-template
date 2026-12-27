@@ -8,11 +8,11 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[T-0050 Regelsatz für ruff festschreiben]]
-
 ## Doing
 
 ## Review
+
+- [ ] [[T-0050 Regelsatz für ruff festschreiben]]
 
 ## Done
 

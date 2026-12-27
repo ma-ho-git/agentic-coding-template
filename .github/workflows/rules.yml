@@ -53,7 +53,7 @@ jobs:
           changed=$(git diff --name-only "${{ steps.range.outputs.spec }}" -- \
             .claude/hooks .claude/settings.json .claude/rules/guardrails.md \
             tools/check_all.py tools/install_hooks.py tools/ci_check.py \
-            .github/workflows)
+            ruff.toml .github/workflows)
           if [ -n "$changed" ]; then
             echo "::warning title=Guardrail change::Enforcement files changed in this range - review them deliberately."
             echo "$changed" | while read -r file; do
@@ -66,6 +66,14 @@ jobs:
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      # Fixed release: a rule family can gain rules with any ruff update.
+      # Raise it deliberately, together with whatever it then reports.
+      - name: Install the linter
+        run: python3 -m pip install --quiet ruff==0.16.9
+
+      - name: Lint
+        run: ruff check .
 
       - name: Hook and tool test suite
         run: |

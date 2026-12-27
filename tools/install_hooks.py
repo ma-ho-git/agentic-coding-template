@@ -5,7 +5,7 @@
 # consumers:  .claude/skills/bootstrap/SKILL.md (setup step)
 # invariants: idempotent for our own hook; a foreign pre-commit hook is never
 #             overwritten - refused loudly instead (fail closed); no other file touched
-# updated:    2026-08-20
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """Install the commit choke point. Run from the repository root, re-run any time."""
@@ -33,7 +33,7 @@ exec python tools/check_all.py --staged
 def hooks_directory():
     """Git's hooks directory for this checkout; empty outside a repository."""
     result = subprocess.run(["git", "rev-parse", "--git-path", "hooks"],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True, check=False)
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
@@ -61,7 +61,7 @@ def install():
     os.makedirs(folder, exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(HOOK_BODY)
-    os.chmod(target, os.stat(target).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    os.chmod(target, os.stat(target).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)  # noqa: S103 - git runs only executable hooks
     print("pre-commit installed: " + target)
     return 0
 

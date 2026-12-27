@@ -1,0 +1,48 @@
+# The rule set for `ruff check .`, the same locally and in CI.
+# Named here because ruff's defaults change between releases: without this file
+# "no new findings" means something else after every update (T-0050).
+#
+# A family is selected when a project rule stands behind it. Switching a rule off
+# needs its reason on the same line; tests/tools/test_lint_setup.py checks that.
+# ruff ignores [tool.ruff] in a pyproject.toml next to this file: keep one of them.
+
+target-version = "py311"
+line-length = 100
+
+[lint]
+select = [
+    "E", "W", "F",  # errors and dead code
+    "B",            # known Python traps, e.g. mutable default arguments
+    "S",            # security.md: no known or obvious holes
+    "BLE", "SIM",   # robustness.md: no blind except, no file left open
+    "PLW",          # robustness.md: e.g. subprocess.run without a decision on failure
+    "N",            # code-quality.md: naming
+    "D",            # docstring standard of the stack profile
+    "I", "UP",      # one import order, no outdated syntax
+    "RUF100",       # exceptions that no longer suppress anything
+]
+ignore = [
+    "UP030",  # numbered {0} placeholders are the house style; no behaviour depends on it
+    "UP032",  # same: rewriting working guardrails from format() to f-strings gains nothing
+    "S603",   # fires on every subprocess call, including those with a fixed argument list
+]
+
+[lint.per-file-ignores]
+# Tooling only. Product code under src/ gets the full set.
+".claude/hooks/*" = [
+    "D103",  # main() and one-line helpers: the name says it, a docstring would be filler
+]
+"tools/*" = [
+    "D103",  # as in .claude/hooks: a docstring repeating the name is filler
+    "E402",  # scripts put their own folder on sys.path before importing siblings; no package
+    "S607",  # git is looked up in PATH on purpose, its location differs per system
+]
+"tests/*" = [
+    "D103",  # test names are sentences describing the behaviour (ADR-0013)
+    "E402",  # as in tools: sys.path first, then the module under test
+    "S101",  # assert is how pytest checks
+    "S607",  # as in tools: git comes from PATH
+]
+
+[lint.pydocstyle]
+convention = "google"

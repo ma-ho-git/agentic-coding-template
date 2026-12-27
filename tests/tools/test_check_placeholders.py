@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import check_placeholders as placeholders  # noqa: E402
+import check_placeholders as placeholders
 
 MARKED = "# Titel\n\n> Für ein eigenes Projekt: ersetzen.\n<!-- template-placeholder -->\n"
 CLEAN = "# Titel\n\nEchter Projektinhalt ohne Platzhalter.\n"

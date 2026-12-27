@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "..", "examples", "slugify")
 ))
 
-from slugify import slugify  # noqa: E402
+from slugify import slugify
 
 
 def test_lowercases_and_hyphenates():

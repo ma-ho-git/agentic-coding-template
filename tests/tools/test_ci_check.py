@@ -7,7 +7,7 @@ import sys
 TOOLS_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "tools"))
 sys.path.insert(0, TOOLS_DIR)
 
-import ci_check  # noqa: E402
+import ci_check
 
 VALID_CONTRACT = (
     "# @contract\n"

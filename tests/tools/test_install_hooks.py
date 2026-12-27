@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import install_hooks  # noqa: E402
+import install_hooks
 
 
 def fresh_repo(tmp_path):

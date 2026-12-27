@@ -29,7 +29,7 @@ REPO_ROOT = os.path.dirname(TOOLS_DIR)
 SETTINGS = os.path.join(REPO_ROOT, ".claude", "settings.json")
 HOOK_SECONDS = 15        # the hook timeout in settings.json
 sys.path.insert(0, TOOLS_DIR)
-from install_hooks import MARKER, hooks_directory  # noqa: E402
+from install_hooks import MARKER, hooks_directory
 
 # Assembled at runtime: mention must never look like use to the scanners -
 # git_guard reads whole command texts and cannot tell a canary from an attack.

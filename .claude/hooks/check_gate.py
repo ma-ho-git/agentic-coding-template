@@ -11,9 +11,18 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import (deny, fail_closed, is_code, load_config,  # noqa: E402
-                     matches_any, parse_event, project_dir, relative, required_input,
-                     target_path)
+from _common import (
+    deny,
+    fail_closed,
+    is_code,
+    load_config,
+    matches_any,
+    parse_event,
+    project_dir,
+    relative,
+    required_input,
+    target_path,
+)
 
 GATE = os.path.join("knowledge", "05-requirements", "baseline.md")
 OPEN_MARKER = "baseline_status: vereinbart"

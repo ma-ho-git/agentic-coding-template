@@ -124,8 +124,8 @@ Feldbedeutung: `verified` = Datum der letzten Prüfung gegen die Quelle.
 - **state:** changed
 - **source:** `stacks/active.md` gegen die installierte Toolchain, PyPI und npm geprüft
 - **action:** `stacks/active.md` aktualisiert: Python 3.13.18 lokal, 3.11 in der CI; Tests existieren
-  längst; `pytest-cov` und `pip-audit` sind nicht installiert. `mypy` ist sauber. `ruff check .`
-  meldet 281 Befunde aus wechselnden Standardregeln, weil kein Regelsatz festgelegt ist:
+  längst; `pytest-cov` und `pip-audit` sind nicht installiert. `mypy` ist sauber. Der Regelsatz
+  für ruff steht jetzt in `ruff.toml`, 0 Befunde mit 0.16.9 und 0.17.8:
   [[T-0050 Regelsatz für ruff festschreiben]]. `stacks/typescript.md` nennt jetzt TypeScript 6.0
 
 ## Leitplanken — Scharfschaltung

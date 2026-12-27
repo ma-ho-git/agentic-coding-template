@@ -63,6 +63,9 @@ The values below were plausible on 2026-08-19 and were **not** re-checked since.
 
 ## Notes
 
+- The rule set lives in `ruff.toml` at the root, each exception with its reason. It covers
+  `src/` too; adjust `target-version` to the project. ruff ignores `[tool.ruff]` in a
+  `pyproject.toml` next to it.
 - `ruff` replaces flake8, isort, pyupgrade and black in one tool — do not add those separately.
 - Set `pytest` to `--strict-markers` and `-W error` so warnings cannot rot unnoticed.
 - Mutable default arguments are the classic Python trap. `None` plus an in-body default.

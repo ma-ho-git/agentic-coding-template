@@ -9,7 +9,7 @@
 # consumers:  .claude/skills/task-next/SKILL.md (step 5)
 # invariants: read-only; at most LIMIT entries printed, the rest counted, never dropped
 #             silently; an unreadable note raises - a gap must not look like "nothing known"
-# updated:    2026-12-26
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """List what the vault already knows about a task, and why each entry belongs.
@@ -26,8 +26,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check_traceability import scalar, wikilinks  # noqa: E402
-from check_vault import LINK, note_names  # noqa: E402
+from check_traceability import scalar, wikilinks
+from check_vault import LINK, note_names
 
 LIMIT = 5
 TASKS = os.path.join("knowledge", "10-pm", "tasks")

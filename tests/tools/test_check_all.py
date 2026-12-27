@@ -14,8 +14,7 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import check_all  # noqa: E402
-
+import check_all
 
 # --- the TDD signal ---
 

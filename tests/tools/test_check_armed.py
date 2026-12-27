@@ -1,7 +1,8 @@
 """Proving the guardrails fire instead of assuming it (T-0037).
 
-A silent hook looks like a passing one, and the checks after a write fail open. check_armed fires every hook with a canary and expects the
-refusal - "armed" becomes a checked state, not an assumption.
+A silent hook looks like a passing one, and the checks after a write fail open.
+check_armed fires every hook with a canary and expects the refusal - "armed"
+becomes a checked state, not an assumption.
 """
 from __future__ import annotations
 
@@ -12,8 +13,8 @@ sys.path.insert(0, os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 ))
 
-import check_armed  # noqa: E402
-import install_hooks  # noqa: E402
+import check_armed
+import install_hooks
 
 
 def test_every_canary_confirms_armed(tmp_path):

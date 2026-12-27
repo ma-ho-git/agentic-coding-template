@@ -9,7 +9,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import load_config, project_dir  # noqa: E402
+from _common import load_config, project_dir
 
 BOARD = "knowledge/10-pm/board.md"
 MANIFEST = "knowledge/90-meta/environment-manifest.md"
@@ -40,11 +40,13 @@ def bootstrap_line():
     """Whether the environment assumptions were verified recently enough."""
     dates = re.findall(r"verified:\**\s*(\d{4}-\d{2}-\d{2})", read_text(MANIFEST))
     if not dates:
-        return "BOOTSTRAP REQUIRED: no verified entry in the environment manifest. Run /bootstrap first."
+        return ("BOOTSTRAP REQUIRED: no verified entry in the environment manifest. "
+                "Run /bootstrap first.")
     newest = max(dates)
     age = (dt.date.today() - dt.date.fromisoformat(newest)).days
     if age > BOOTSTRAP_MAX_AGE:
-        return "BOOTSTRAP REQUIRED: last verified {0} ({1} days ago). Run /bootstrap first.".format(newest, age)
+        return ("BOOTSTRAP REQUIRED: last verified {0} ({1} days ago). "
+                "Run /bootstrap first.".format(newest, age))
     return "Environment last verified {0} ({1} days ago).".format(newest, age)
 
 

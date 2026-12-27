@@ -8,8 +8,16 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import (advise, block, is_code, load_config, matches_any,  # noqa: E402
-                     parse_event, relative, target_path)
+from _common import (
+    advise,
+    block,
+    is_code,
+    load_config,
+    matches_any,
+    parse_event,
+    relative,
+    target_path,
+)
 
 REQUIRED_KEYS = ("provides", "depends-on", "consumers", "invariants", "updated")
 HEADER_WINDOW = 60

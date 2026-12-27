@@ -4,12 +4,12 @@ title: Regelsatz für ruff festschreiben
 type: task
 implements: ["[[REQ-0018 Das Template hält seine eigenen Vorgaben ein]]"]
 infrastruktur: 
-status: ready
+status: review
 priority: mittel
 agent: claude-code
-owner: 
+owner: claude-code
 created: 2026-12-27
-started: 
+started: 2026-12-27
 finished: 
 tags: [topic/agents, stack/claude-code]
 related: ["[[Umgebungs-Manifest]]"]
@@ -23,10 +23,10 @@ Punkt 4 der Definition of Done („keine neuen Linter-Befunde") ist wieder prüf
 
 ## Akzeptanzkriterien
 
-- [ ] Regelsatz und Python-Version liegen in einer Konfigurationsdatei im Repo
-- [ ] `ruff check .` meldet 0 Befunde
-- [ ] Jede abgeschaltete Regel hat einen Grund
-- [ ] Die CI führt denselben Befehl aus
+- [x] Regelsatz und Python-Version liegen in einer Konfigurationsdatei im Repo
+- [x] `ruff check .` meldet 0 Befunde
+- [x] Jede abgeschaltete Regel hat einen Grund
+- [x] Die CI führt denselben Befehl aus
 
 ## Kontext
 

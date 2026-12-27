@@ -8,7 +8,7 @@
 # invariants: --check never writes; --apply archives, never deletes; a second --apply is a
 #             no-op, so it never overwrites the project's own answers with a blank form;
 #             deliberately NOT in CI - in the template repository red is correct
-# updated:    2026-08-20
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """Turn a clone of the template into a project of its own.
@@ -33,8 +33,8 @@ import sys
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS_DIR)
-from check_placeholders import CORE, markdown_files, read_documents, scan  # noqa: E402
-from handover_texts import ARCHIVE_README, EMPTY_BOARD, SKELETONS  # noqa: E402
+from check_placeholders import CORE, markdown_files, read_documents, scan
+from handover_texts import ARCHIVE_README, EMPTY_BOARD, SKELETONS
 
 REQUIREMENTS = os.path.join("knowledge", "05-requirements")
 PROJECT_MANAGEMENT = os.path.join("knowledge", "10-pm")

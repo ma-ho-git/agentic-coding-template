@@ -143,7 +143,7 @@ def fail_closed(main):
     """
     try:
         main()
-    except Exception as error:  # any crash means the call was not judged
+    except Exception as error:  # noqa: BLE001 - any crash means the call was not judged
         block("This guardrail crashed, so the call was not checked and is refused.\n"
               "Cause: {0}: {1}\n"
               "Tell the user; repairing or disabling a hook is their decision."

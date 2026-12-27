@@ -5,7 +5,7 @@
 #             .claude/hooks/_recall.py#error_texts
 # consumers:  tools/check_all.py (CLI), tools/task_context.py#find_context
 # invariants: read-only; never writes to the vault; warnings never fail the run
-# updated:    2026-12-26
+# updated:    2026-12-27
 
 #!/usr/bin/env python3
 """Validate the knowledge vault: frontmatter, wikilinks, orphans, reachability.
@@ -21,7 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", ".claude", "hooks"))
-from _recall import error_texts  # noqa: E402
+from _recall import error_texts
 
 VAULT = "knowledge"
 INDEX = "00-index.md"
@@ -123,6 +123,11 @@ def check_reachable(names, linked, errors):
             errors.append("{0}: not linked from any other note".format(os.path.basename(path)))
 
 
+def read_text(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
 def check_claude_md(warnings):
     """Warn when CLAUDE.md outgrows the length Anthropic recommends for memory files."""
     # 200 comes from Anthropic's CLAUDE.md guidance, not from this project's brief.
@@ -131,7 +136,7 @@ def check_claude_md(warnings):
         if not os.path.exists(path):
             warnings.append("{0} is missing".format(path))
             continue
-        length = len(open(path, encoding="utf-8").read().splitlines())
+        length = len(read_text(path).splitlines())
         if length > limit:
             warnings.append("{0} is {1} lines (recommended limit {2})".format(path, length, limit))
 
@@ -147,7 +152,7 @@ def report(errors, warnings):
 
 def main():
     notes = collect_notes()
-    sources = {path: open(path, encoding="utf-8").read() for path in notes}
+    sources = {path: read_text(path) for path in notes}
     names = {path: note_names(path, text) for path, text in sources.items()}
     titles = set().union(*names.values()) if names else set()
     errors, warnings, linked = [], [], set()

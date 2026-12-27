@@ -11,8 +11,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import inform, project_dir, read_event  # noqa: E402
-from _recall import NOTES, find_solutions  # noqa: E402
+from _common import inform, project_dir, read_event
+from _recall import NOTES, find_solutions
 
 HEADLINE = "This error is already known. Read the note before trying something else.\n"
 

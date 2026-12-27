@@ -13,11 +13,10 @@ import sys
 import time
 
 import pytest
-
 from hook_runner import HOOKS_DIR, REPO_ROOT
 
 sys.path.insert(0, HOOKS_DIR)
-import _common  # noqa: E402
+import _common
 
 BLOCKING = ("git_guard.py", "check_gate.py")
 REFUSED = 2
@@ -102,7 +101,8 @@ def test_check_after_write_fails_visibly(name, payload):
     assert result.stderr
 
 
-@pytest.mark.parametrize("text", ["git push origin feature ", "git clean ", "git commit ", "rm -" + "r" * 30])
+@pytest.mark.parametrize("text", ["git push origin feature ", "git clean ", "git commit ",
+                                  "rm -" + "r" * 30])
 def test_long_harmless_command_is_judged_in_time(text):
     """Past the hook timeout even a harmless command would be refused."""
     command = "echo " + text * (300_000 // len(text))
