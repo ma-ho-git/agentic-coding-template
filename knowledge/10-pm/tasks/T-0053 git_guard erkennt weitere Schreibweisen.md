@@ -4,12 +4,12 @@ title: git_guard erkennt weitere Schreibweisen
 type: task
 implements: ["[[REQ-0010 Agenten gefährden weder das Projekt noch sein Umfeld]]"]
 infrastruktur:
-status: ready
+status: doing
 priority: hoch
 agent: claude-code
-owner:
+owner: claude-code
 created: 2026-12-27
-started:
+started: 2026-12-27
 finished:
 tags: [topic/guardrails, stack/python]
 related: ["[[Spec Kit mit spec-gates im Vergleich]]", "[[ADR-0012 Durchsetzung an drei Ankerpunkten]]"]

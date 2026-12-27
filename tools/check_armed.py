@@ -37,6 +37,7 @@ from install_hooks import MARKER, hooks_directory
 # placeholder exemption in check_secrets deliberately lets through.
 FAKE_ACCESS_KEY = "AKIA" + "QZMJ3K7WPBXR2LDV"
 DESTRUCTIVE_COMMAND = "git push " + "--for" + "ce origin ma" + "in"
+BUNDLED_SKIP = "git com" + "mit -" + "nm x"
 UNCONTRACTED = "\n".join("value_{0} = {0}".format(index) for index in range(12)) + "\n"
 BUSY_FUNCTION = ("def busy():\n"
                  + "\n".join("    slot_{0} = {0}".format(index) for index in range(25))
@@ -126,8 +127,10 @@ def quality_armed(root):
 
 
 def guard_armed(root):
-    event = {"tool_input": {"command": DESTRUCTIVE_COMMAND}}
-    return denies(run_hook("git_guard.py", event, root))
+    """Two spellings: a guard knowing only the written-out one lets the bundled one by."""
+    events = [{"tool_input": {"command": command}}
+              for command in (DESTRUCTIVE_COMMAND, BUNDLED_SKIP)]
+    return all(denies(run_hook("git_guard.py", event, root)) for event in events)
 
 
 def recall_armed(root):

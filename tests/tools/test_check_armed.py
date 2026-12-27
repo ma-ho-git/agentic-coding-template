@@ -58,3 +58,9 @@ def test_hanging_hook_counts_as_failed(tmp_path, monkeypatch):
     monkeypatch.setattr(check_armed, "registered_command", lambda name: "exec sleep 30")
     monkeypatch.setattr(check_armed, "HOOK_SECONDS", 0.2)
     assert not check_armed.guard_armed(str(tmp_path))
+
+
+def test_guard_must_know_the_bundled_switch(tmp_path, monkeypatch):
+    """One refused spelling proves little: the short form once walked past the guard."""
+    monkeypatch.setattr(check_armed, "BUNDLED_SKIP", "git status")
+    assert not check_armed.guard_armed(str(tmp_path))

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -102,7 +103,8 @@ def test_check_after_write_fails_visibly(name, payload):
 
 
 @pytest.mark.parametrize("text", ["git push origin feature ", "git clean ", "git commit ",
-                                  "rm -" + "r" * 30])
+                                  "rm -" + "r" * 30, "rm -r a ", "'a b' ", '"$(a) ', "`a ", "(a ",
+                                  "cat <<'a'\n", "git commit -m 'a b' ", "git tag 'a b' "])
 def test_long_harmless_command_is_judged_in_time(text):
     """Past the hook timeout even a harmless command would be refused."""
     command = "echo " + text * (300_000 // len(text))
@@ -110,3 +112,13 @@ def test_long_harmless_command_is_judged_in_time(text):
     result = raw_run("git_guard.py", json.dumps({"tool_input": {"command": command}}).encode())
     assert (result.returncode, result.stdout) == (0, b"")
     assert time.monotonic() - started < 5
+
+
+def test_broken_rule_file_refuses(tmp_path):
+    """The rules live in their own module: failing to load it is a crash like any other."""
+    folder = tmp_path / "hooks"
+    shutil.copytree(HOOKS_DIR, folder)
+    (folder / "_commands.py").write_text("kaputt(", encoding="utf-8")
+    result = subprocess.run([sys.executable, str(folder / "git_guard.py")], timeout=15, check=False,
+                            input=b'{"tool_input": {"command": "ls"}}', capture_output=True)
+    assert result.returncode == REFUSED
