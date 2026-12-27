@@ -59,6 +59,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[ADR-0013 Testnamen sind Verhaltenssätze, keine Bezeichner]]
 - [[ADR-0014 Wissen über Fehlertext und Links finden]]
 - [[ADR-0015 Starre Hooks versagen geschlossen]]
+- [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]] — vorgeschlagen
 
 ## Projektwissen
 
@@ -70,6 +71,7 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[Hook-Ereignisse bei fehlgeschlagenen Befehlen]] — welches Ereignis einen Fehlschlag sieht
 - [[Cowork liest die Repo-Konfiguration nicht]] — die zentrale Einschränkung für das Routing
 - [[Spec-Driven-Development - was andere Projekte machen]] — Marktumschau und Abgrenzung
+- [[Spec Kit mit spec-gates im Vergleich]] — ausprobiert, je Anforderung abgeglichen
 
 ### Wissensdatenbank und Format
 

@@ -47,9 +47,17 @@ Ablauf: `/solution-scan`. Regeln: `.claude/rules/workflow.md`.
 | AWS Kiro | kommerziell, IDE | aktiv | scheidet aus: kein klonbares Repository-Template, Bindung an eine IDE |
 | OpenSpec | quelloffen | kleiner | leichtgewichtig, deckt weniger ab als Spec Kit |
 
-> **Überholt seit 2026-12-27:** Zu Spec Kit gibt es inzwischen Erweiterungen, die durchsetzen
-> (`spec-gates`, `workflow-gates`), und OpenSpec ist nicht mehr klein. Die Tabelle zeigt den Stand der
-> Entscheidung vom August. Neue Abwägung: [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
+Stand vom August, die Entscheidungsgrundlage von ADR-0010.
+
+### Neuer Abgleich vom 2026-12-27
+
+| Kandidat | Lizenz | Wartung | Anforderungsabgleich |
+| --- | --- | --- | --- |
+| Spec Kit mit `spec-gates` | MIT | aktiv, die Erweiterung hängt an einer Person | 4 erfüllt, 11 teilweise, 14 nicht; es fehlen u. a. [[REQ-0008 Contract-Kommentar macht den Wirkungsradius lesbar]] und die Wissensdatenbank |
+| Spec Kit mit `workflow-gates` | MIT | aktiv, eine Person, wenige Wochen alt | scheidet aus: PowerShell und Board als GitHub-Issues, gegen [[Randbedingungen]] |
+
+Je Anforderung und mit Messwerten: [[Spec Kit mit spec-gates im Vergleich]]. Vorschlag, noch nicht
+entschieden: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]].
 
 **Sonderfall dieses Repositories:** Die Umschau entstand vor diesem Verfahren und trägt
 deshalb nicht das vollständige Kandidatenraster aus `/solution-scan` — Abrufdaten und

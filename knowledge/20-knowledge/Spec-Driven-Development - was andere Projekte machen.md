@@ -74,9 +74,10 @@ Alleinstellungsmerkmal taugt sie nicht mehr, siehe nächster Abschnitt.
 - **`workflow-gates`** (MIT, 1.2.0, seit Dezember 2026) prüft jeden Zustandswechsel einer Aufgabe im
   Code und bindet Freigaben an einen Hash des Gezeigten. Braucht PowerShell 7.4 und die GitHub-CLI
 - Vorbehalte: Beide kommen von kleinen Drittanbietern, der Katalog prüft ihren Code nicht. `spec-gates` nennt
-  sich selbst „early and evolving“. Gelesen wurden nur die READMEs, ausprobiert wurde nichts
+  sich selbst „early and evolving“. Ausprobiert und verglichen:
+  [[Spec Kit mit spec-gates im Vergleich]]
 - **Folge:** Die Bedingung unter „Revidieren wenn“ in [[ADR-0010 Eigene Umsetzung statt Fremdbasis]] ist
-  erfüllt. Abwägung: [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
+  erfüllt. Vorschlag: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
 
 > Korrigiert am 2026-12-27: Hier stand, Spec Kit und BMAD kennten keine Durchsetzung. Für Spec Kit samt
 > Erweiterungen stimmt das nicht, und `spec-gates` ist laut Katalog schon am

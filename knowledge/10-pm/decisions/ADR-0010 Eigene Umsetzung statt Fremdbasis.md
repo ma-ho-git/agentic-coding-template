@@ -17,8 +17,8 @@ angenommen
 
 > **Zur Überprüfung fällig seit 2026-12-27:** Die erste Bedingung unter „Revidieren wenn“ ist erfüllt. Zu
 > Spec Kit gibt es Erweiterungen mit maschineller Durchsetzung, siehe
-> [[Spec-Driven-Development - was andere Projekte machen]]. Bis zur Entscheidung in
-> [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]] gilt der ADR weiter
+> [[Spec Kit mit spec-gates im Vergleich]]. Vorschlag für die Nachfolge: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]. Bis der
+> Auftraggeber entscheidet, gilt der ADR weiter
 
 > **Nachträglich festgehalten.** Die Entscheidung fiel faktisch beim Aufbau des Templates;
 > die Pflicht, sie als ADR zu führen, entstand erst mit

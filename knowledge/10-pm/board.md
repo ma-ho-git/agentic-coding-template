@@ -8,11 +8,13 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
+- [ ] [[T-0053 git_guard erkennt weitere Schreibweisen]]
 
 ## Doing
 
 ## Review
+
+- [ ] [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
 
 ## Done
 
