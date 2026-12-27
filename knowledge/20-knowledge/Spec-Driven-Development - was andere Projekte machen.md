@@ -77,7 +77,7 @@ Alleinstellungsmerkmal taugt sie nicht mehr, siehe nächster Abschnitt.
   sich selbst „early and evolving“. Ausprobiert und verglichen:
   [[Spec Kit mit spec-gates im Vergleich]]
 - **Folge:** Die Bedingung unter „Revidieren wenn“ in [[ADR-0010 Eigene Umsetzung statt Fremdbasis]] ist
-  erfüllt. Vorschlag: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
+  erfüllt. Entscheidung: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
 
 > Korrigiert am 2026-12-27: Hier stand, Spec Kit und BMAD kennten keine Durchsetzung. Für Spec Kit samt
 > Erweiterungen stimmt das nicht, und `spec-gates` ist laut Katalog schon am

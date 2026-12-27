@@ -13,7 +13,7 @@ related: ["[[ADR-0010 Eigene Umsetzung statt Fremdbasis]]", "[[Spec Kit mit spec
 
 ## Status
 
-vorgeschlagen — die Entscheidung liegt beim Auftraggeber. Bis dahin gilt
+angenommen — entschieden von Marcus (Auftraggeber) am 2026-12-27. Ersetzt
 [[ADR-0010 Eigene Umsetzung statt Fremdbasis]].
 
 ## Kontext
@@ -34,7 +34,7 @@ vorgeschlagen — die Entscheidung liegt beim Auftraggeber. Bis dahin gilt
 
 ## Entscheidung
 
-Vorschlag: Eigenbau behalten, gezielt Ideen übernehmen. **Code** wird nicht übernommen.
+Eigenbau behalten, gezielt Ideen übernehmen. **Code** wird nicht übernommen.
 
 Der Grund ist ein anderer als in ADR-0010. Durchsetzung an sich haben andere jetzt auch. Was fehlt, ist **was**
 wir durchsetzen: Anforderung vor Code, Aufgabe mit Anforderung, Contract am Code, dazu die
@@ -42,10 +42,12 @@ Wissensdatenbank und die Führung für unerfahrene Anwender.
 
 ## Konsequenzen
 
-- [[ADR-0010 Eigene Umsetzung statt Fremdbasis]] wird bei Annahme durch diesen ADR ersetzt
+- [[ADR-0010 Eigene Umsetzung statt Fremdbasis]] ist durch diesen ADR ersetzt
 - Die Lücken im eigenen Befehlsschutz werden unabhängig von dieser Entscheidung geschlossen: [[T-0053 git_guard erkennt weitere Schreibweisen]]
-- Bei Annahme als Anforderungen vorlegen: geschützte Dateinamen beim Schreiben, Prüfung beim Beenden. Später zu
-  prüfen: ausführbare Abnahmekriterien
+- Zwei Ideen werden einzeln als Anforderung vorgelegt, gebaut wird erst nach Zustimmung:
+  [[REQ-0030 Geheimnisdateien werden abgelehnt]] und
+  [[REQ-0031 Rote Prüfungen gehen vor dem Ende zurück an den Agenten]]
+- Später zu prüfen: ausführbare Abnahmekriterien
 - Wir tragen die Pflege weiter allein, während Spec Kit schnell wächst. Der Abstand kann kleiner werden
 
 ## Revidieren wenn

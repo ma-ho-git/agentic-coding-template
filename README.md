@@ -176,7 +176,7 @@ Die Lizenz gilt für das Template. Code, den du damit erzeugst, gehört dir und 
 unter dieser Lizenz.
 
 **Fremdcode:** keiner. Das Template setzt auf keiner fremden Codebasis auf
-(`knowledge/10-pm/decisions/ADR-0010 …`), das Register unter
+(`knowledge/10-pm/decisions/ADR-0016 …`), das Register unter
 `knowledge/05-requirements/fremdkomponenten.md` ist entsprechend leer.
 
 Übernimmst du in deinem Projekt eine fremde Komponente, gehören ihre Pflichten dorthin: der

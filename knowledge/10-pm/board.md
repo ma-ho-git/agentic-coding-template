@@ -14,10 +14,9 @@ kanban-plugin: board
 
 ## Review
 
-- [ ] [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
-
 ## Done
 
+- [x] [[T-0052 Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen]]
 - [x] [[T-0051 Überfällige Wissensnotizen prüfen]]
 - [x] [[T-0050 Regelsatz für ruff festschreiben]]
 - [x] [[T-0049 Starre Hooks geschlossen versagen lassen]]

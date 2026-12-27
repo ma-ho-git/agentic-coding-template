@@ -30,7 +30,7 @@ Ein eingetretenes Risiko wandert nach `knowledge/30-troubleshooting/`.
 | Obsidian-Kanban-Plugin bleibt unmaintained, Format bricht | niedrig | niedrig | Board ist reines Markdown; kein Code hängt am Plugin. Obsidian bringt ab 1.14 eine eigene Kanban-Ansicht mit | akzeptiert |
 | Claude Code ändert Hook-Events oder Konfigurationsformat | mittel | hoch | Umgebungs-Manifest mit Prüfdatum; `/bootstrap` erzwingt die Nachprüfung ab 30 Tagen | gemindert |
 | Hooks laden in manchen Cloud-Sitzungen nicht (mehrere Repos, nachträglich hinzugefügtes Repo, claude.ai-Projekt) | mittel | mittel | Commit und CI prüfen dasselbe noch einmal; Erkennungszeichen in [[Durchsetzungsschicht - Ankerpunkte und bekannte Umgehungen]] | gemindert |
-| Ein fremdes Projekt deckt den Kern inzwischen ab, der Eigenbau wird überflüssig | mittel | hoch | Abgleich je Anforderung erneuert, Vorschlag liegt vor: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]] | offen |
+| Ein fremdes Projekt deckt den Kern inzwischen ab, der Eigenbau wird überflüssig | mittel | hoch | Am 2026-12-27 neu abgewogen, Eigenbau bleibt; Bedingungen für die nächste Abwägung in [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]] | gemindert |
 | Anforderungen und Code laufen auseinander | mittel | mittel | `check_traceability.py` in der CI, `/req-change` als vorgesehener Weg | gemindert |
 | Wissen bleibt im Sitzungsverlauf statt im Vault | mittel | mittel | Auslöserliste in `knowledge-base.md`, Fortschrittslog als Pflicht der Definition of Done | gemindert |
 | Der Rahmen wird zu früh freigegeben, Sicherheits- oder Rechtsvorgabe taucht spät auf | niedrig | hoch | Startgate verlangt je Kategorie Beleg oder begründete Nichtanwendbarkeit; nur der Mensch gibt frei | gemindert |

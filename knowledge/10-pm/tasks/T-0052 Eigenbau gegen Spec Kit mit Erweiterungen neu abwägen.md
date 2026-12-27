@@ -4,13 +4,13 @@ title: Eigenbau gegen Spec Kit mit Erweiterungen neu abwägen
 type: task
 implements: ["[[REQ-0024 Vorhandene Lösungen werden vor dem Codieren geprüft]]"]
 infrastruktur:
-status: review
+status: done
 priority: hoch
 agent: claude-code
 owner: claude-code
 created: 2026-12-27
 started: 2026-12-27
-finished:
+finished: 2026-12-27
 tags: [topic/requirements, topic/agents]
 related: ["[[ADR-0010 Eigene Umsetzung statt Fremdbasis]]", "[[Spec-Driven-Development - was andere Projekte machen]]"]
 ---
@@ -34,7 +34,8 @@ heutigen Stand statt dem vom August.
 - [x] Je vereinbarter Anforderung festgehalten: erfüllt, teilweise, nicht
 - [x] Wartung, Lizenz und Abhängigkeiten je Kandidat notiert
 - [x] Mindestens drei Wege verglichen: Eigenbau behalten, einzelne Ideen übernehmen, auf Spec Kit aufsetzen
-- [ ] Der Auftraggeber hat entschieden, die Entscheidung steht in einem ADR
+- [x] Der Auftraggeber hat entschieden, die Entscheidung steht in einem ADR:
+      [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
 - [x] [[Fremdlösungen]] zeigt den neuen Stand
 
 ## Kontext
@@ -57,7 +58,7 @@ Entfällt, solange kein Quellcode geändert wird.
 
 ## Notizen
 
-- Ergebnis: [[Spec Kit mit spec-gates im Vergleich]], Vorschlag: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
+- Ergebnis: [[Spec Kit mit spec-gates im Vergleich]], Entscheidung: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
 - Vom Quelltext wurden Hooks, Installation und Geheimnisprüfung gelesen, nicht alle 18 600 Zeilen
 - Erste Kandidaten für eine Übernahme als Idee: ausführbare Abnahmekriterien je Aufgabe, dieselbe
   Prüfung mit derselben Regeldatei an allen drei Stellen

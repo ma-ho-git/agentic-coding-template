@@ -5,7 +5,7 @@ type: knowledge
 tags: [topic/requirements, topic/meta]
 status: active
 created: 2026-08-20
-updated: 2026-08-20
+updated: 2026-12-27
 review_after: 2027-02-20
 related: ["[[Fremdlösungen]]", "[[REQ-0025 Übernommene Fremdkomponenten sind rechtlich geklärt]]", "[[REQ-0015 Öffentliche Bereitstellung mit geklärten Nutzungsrechten]]", "[[00-index]]"]
 ---
@@ -63,7 +63,7 @@ Format eines Eintrags:
 | --- | --- | --- | --- | --- | --- |
 
 **Leer.** Das Template übernimmt keinen Fremdcode —
-[[ADR-0010 Eigene Umsetzung statt Fremdbasis]]. Ein leeres Register ist ein gültiger Zustand
+[[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]. Ein leeres Register ist ein gültiger Zustand
 und kein fehlender Eintrag.
 
 ## Was die Prüfung leistet — und was nicht

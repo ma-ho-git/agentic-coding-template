@@ -53,13 +53,13 @@ Der Rahmen steht vor dem ersten Code — Regeln in `.claude/rules/requirements.m
 - [[ADR-0007 Projektzuschnitt skaliert nur die Dokumentation]]
 - [[ADR-0008 Aus dem Szenario ableiten, ohne zu erfinden]]
 - [[ADR-0009 Fehlerbehandlung ändert die Form, nicht die Grenze]]
-- [[ADR-0010 Eigene Umsetzung statt Fremdbasis]]
+- [[ADR-0010 Eigene Umsetzung statt Fremdbasis]] — ersetzt durch ADR-0016
 - [[ADR-0011 Das Startgate hat zwei Bedingungen]]
 - [[ADR-0012 Durchsetzung an drei Ankerpunkten]]
 - [[ADR-0013 Testnamen sind Verhaltenssätze, keine Bezeichner]]
 - [[ADR-0014 Wissen über Fehlertext und Links finden]]
 - [[ADR-0015 Starre Hooks versagen geschlossen]]
-- [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]] — vorgeschlagen
+- [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]
 
 ## Projektwissen
 

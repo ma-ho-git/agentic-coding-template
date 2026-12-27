@@ -1,8 +1,11 @@
 ---
 title: ADR-0010 Eigene Umsetzung statt Fremdbasis
 type: decision
-tags: [topic/meta, topic/requirements]
-status: active
+tags: [topic/meta, topic/requirements, status/deprecated]
+status: deprecated
+deprecated_on: 2026-12-27
+deprecated_reason: Spec Kit hat Erweiterungen mit maschineller Durchsetzung; neue Begründung nötig
+superseded_by: "[[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]"
 created: 2026-08-20
 updated: 2026-12-27
 review_after: 2027-02-20
@@ -13,12 +16,8 @@ related: ["[[Spec-Driven-Development - was andere Projekte machen]]", "[[ADR-000
 
 ## Status
 
-angenommen
-
-> **Zur Überprüfung fällig seit 2026-12-27:** Die erste Bedingung unter „Revidieren wenn“ ist erfüllt. Zu
-> Spec Kit gibt es Erweiterungen mit maschineller Durchsetzung, siehe
-> [[Spec Kit mit spec-gates im Vergleich]]. Vorschlag für die Nachfolge: [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]]. Bis der
-> Auftraggeber entscheidet, gilt der ADR weiter
+ersetzt durch [[ADR-0016 Eigenbau behalten und Ideen aus spec-gates übernehmen]] am 2026-12-27. Der Eigenbau bleibt, die
+Begründung von hier trägt nicht mehr: Andere setzen inzwischen ebenfalls maschinell durch.
 
 > **Nachträglich festgehalten.** Die Entscheidung fiel faktisch beim Aufbau des Templates;
 > die Pflicht, sie als ADR zu führen, entstand erst mit
